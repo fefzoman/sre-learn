@@ -1,8 +1,27 @@
+<h2>From an objective to a response</h2>
+<p>Start with the action an on-call engineer can take. A missing settlement interval may be replayable for the next 20 minutes. If detecting the miss takes 12 minutes, acknowledgment takes five and diagnosis takes eight, the replay opportunity has already closed. A technically accurate alert can still be operationally useless. Shorten the observation path, automate a safe action or extend the recovery window.</p>
+<h3>Derive a burn threshold</h3>
+<p>Burn rate compares the observed bad fraction with the allowed bad fraction. At 1×, sustained performance would spend exactly the period’s budget. At 4×, it would spend that amount in one quarter of the period. The estimate assumes a representative event rate and error mix.</p>
+<p>For a 30-day period there are 720 hours. Suppose the team chooses to intervene after consuming 2% of its total error budget in one hour. Under uniform event volume, the burn threshold is 0.02 × 720 / 1 = 14.4. For a 99.5% objective that corresponds to a bad fraction of 14.4 × 0.005 = 7.2%. This is a sample policy choice. Its consequence matters more than memorizing the number.</p>
+<p>A long window asks whether the accumulated cost is material. A short window asks whether the problem is still happening. For a high-volume service you might require both a one-hour and five-minute estimate above the chosen burn threshold. If an old incident dominates the hour but the last five minutes are clean, the pair can clear earlier. A slower pair can identify a persistent low defect rate. Validate every threshold against historical incidents before relying on it.</p>
+<h3>Sparse data changes the design</h3>
+<div class="table-scroll"><table><thead><tr><th>Observation</th><th>Calculation</th><th>Interpretation</th></tr></thead><tbody>
+<tr><td>One bad out of six closed windows</td><td>16.67% bad, about 33.3× burn</td><td>A single batch dominates the hour</td></tr>
+<tr><td>No opportunity closed in five minutes</td><td>0 divided by 0</td><td>Insufficient evidence</td></tr>
+<tr><td>Two missed deadlines in a row</td><td>Two named intervals require recovery</td><td>Page if an operator can still mitigate</td></tr>
+<tr><td>No scrape from the verifier</td><td>Coverage lost</td><td>Use a separate observer-health response</td></tr>
+</tbody></table></div>
+<p>A five-minute confirmation window can be empty for a ten-minute schedule. Treating the empty window as healthy suppresses a real problem. Treating it as failure pages repeatedly on normal silence. Evaluate the most recent closed interval against its deadline. Maintain an independent signal that the scheduler and verifier themselves are operating.</p>
+<h3>Measure alert quality</h3>
+<p>Replay ten known incidents. Suppose eight triggered a timely page, two escaped and four unrelated pages fired. With one page per detected incident, recall is 8/10 and precision is 8/12. Group related alerts by incident before interpreting these measures. Also measure detection delay and reset delay. Repeated reminders for one issue can dominate a shift even with excellent recall.</p>
+<p>The receiver should learn the affected interval, consumer impact, remaining mitigation time and first safe action. Route a single missed low-priority historical backfill to a ticket if waiting has no consequence. An alert that cannot name an action is a candidate for a dashboard or removal.</p>
+<h2>Check the alert against your original contract</h2>
 <p>A checker sees five returned batches. Four are good and one is malformed. The independent schedule expected six. A success ratio calculated from observed attempts gives 4/5. The consumer experienced 4/6. Define the denominator before selecting a metrics backend.</p>
-<h2>Write the specification</h2>
+<h3>Write the specification</h3>
 <p>For each source and UTC ten-minute interval, one correct output must be visible strictly before the next interval starts. Allow identical retries before publication, reject conflicting outputs and count missing, late, duplicate or wrong deliveries once per expected interval. Evaluate only closed intervals. When the observer itself is unavailable, surface an unknown classification with a separate coverage alert and a documented reconciliation policy.</p>
 <p>For a 99.5% target over 30 complete days, 30 × 24 × 6 = 4320 windows. The fractional budget is 21.6. At most 21 whole failures satisfy the objective. A correction after the deadline repairs the data but the original failure remains in the historical ledger. Track eventual recovery separately.</p>
-<h2>Decide when to page</h2>
+<h3>Test an alert with a sustained failure</h3>
 <p>Burn rate equals observed bad fraction divided by the permitted fraction. A 2% failure rate against 0.5% allowed burns at 4×. If sustained across a fresh period, it spends a full 30-day budget in 7.5 days. For a sparse series a single failed ten-minute batch is one of only six observations per hour. Avoid treating a five-minute sample with no closed windows as 100% success. Consider paging on an actionable deadline breach and using longer windows for trend decisions.</p>
-<h2>Decision exercise</h2>
-<p>A worker and exporter both vanish. A dashboard based only on successful observations becomes blank. What can still notice? A separate scheduler or observer can enumerate missed windows. A scrape-health check detects lost telemetry. Neither signal replaces the other.</p>
+<h3>Check your reasoning</h3>
+<p>At 10:11 the 10:00 output is absent and the independent verifier has missed every scrape since 10:04. Can you assert the producer failed?</p>
+<details class="solution"><summary>Compare your answer</summary><p>You have an evidence failure and possible delivery impact. Check the reader path independently, protect the replay deadline and recover the verifier. Record unknown coverage separately. Do not fabricate a producer failure from a monitoring gap.</p></details>

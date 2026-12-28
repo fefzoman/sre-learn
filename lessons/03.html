@@ -1,9 +1,27 @@
+<h2>Choose a target that changes a decision</h2>
+<p>Suppose the buyer accepts at most two missed reports in a normal week and fewer during stocktake. One source has 1,008 ten-minute windows per week. A 99.5% weekly target permits five whole misses, so that proposal fails the buyer’s test. A 99.8% weekly target permits two. A separate stocktake rule may still be needed. Negotiate with the consumer before promising a larger number of nines. For the remaining labs use 99.5% over 30 days as a deliberately different, fixed practice contract.</p>
+<p>The permitted bad fraction is one minus the target. The fractional error budget equals the number of eligible opportunities times that fraction. For discrete outcomes retain the fractional value in calculations and round down only when asking how many complete failures fit. Compare the raw counts before rounding percentages for display.</p>
+<h3>Calculate the threshold</h3>
+<div class="table-scroll"><table><thead><tr><th>Closed windows</th><th>Bad windows</th><th>Good fraction</th><th>New failures that still fit</th></tr></thead><tbody>
+<tr><td>4,320</td><td>0</td><td>100%</td><td>21</td></tr>
+<tr><td>4,320</td><td>18</td><td>99.5833%</td><td>3</td></tr>
+<tr><td>4,320</td><td>21</td><td>99.5139%</td><td>0</td></tr>
+<tr><td>4,320</td><td>22</td><td>99.4907%</td><td>Already outside the objective</td></tr>
+</tbody></table></div>
+<p>The last two rows both display 99.5% at one decimal place. That dashboard cannot support a release decision. At 18 misses, 18 divided by 21.6 means 83.33% of the fractional budget is spent. Converting 21.6 windows into 216 minutes of downtime assumes each bad event is a continuous ten-minute outage. A complete but one-second-late report disproves that assumption.</p>
+<h3>Choose the evaluation window</h3>
+<p>A fixed calendar period makes review dates clear but creates a reset boundary. A rolling period follows recent experience. If a new bad interval enters a rolling window as an older bad interval leaves, the miss count can stay unchanged. Track both the rolling score and the current sequence of failures. A recovering score can hide a fresh incident.</p>
+<p>A budget policy turns measurement into an agreement about action. In this lab, after 18 misses require evidence of a successful canary and a tested rollback before a risky rollout. After 22 misses pause discretionary changes, name an incident owner and allow only reviewed changes that reduce risk. Require verified recovery and a budget review before reopening. These thresholds are examples for the exercise. Justify changes using observed frequency, recovery time and consumer impact.</p>
+<h3>Separate two clocks</h3>
+<p>A monthly budget guides how much change to accept. A per-request deadline guides whether the next operation is worth starting. A worker with a healthy monthly score still has to stop work that cannot help this interval. Conversely, a depleted budget may be the strongest reason to ship a narrowly tested repair.</p>
+<h2>Apply the same reasoning to the worker</h2>
 <p>A reporting request times out at the edge after 800 ms. The worker finishes successfully after 914 ms. Its timing record assigns 903 ms to opening input. Increasing CPU is a weak first response. Only 11 ms remain outside the observed wait. Start with the input path, then check whether the measurements describe the same request and use comparable clocks.</p>
-<h2>Allocate a deadline</h2>
+<h3>Allocate a deadline</h3>
 <p>A deadline is the last instant at which a result is useful. A timeout bounds one wait. With 800 ms total, 100 ms already spent and 50 ms reserved for returning an error, the next dependency has at most 650 ms. Starting two new 500 ms attempts sequentially cannot fit. Pass remaining time downward and cancel work that no longer has a useful consumer, except where consistency requires completing or rolling back a transaction.</p>
-<h2>Shutdown is a protocol</h2>
+<h3>Shutdown is a protocol</h3>
 <p>On a termination request stop taking work, resolve the active unit, publish only a verified result and exit within the remaining grace. A five-second unit plus two seconds of flush work and a three-second pre-stop step already consumes ten seconds. A 15-second allowance leaves five seconds of margin. Measure the slow path and account for work still routed during termination. A single process can stop cleanly while another replica starts the same batch, so retain the idempotency key.</p>
-<h2>Interpret evidence</h2>
+<h3>Interpret evidence</h3>
 <p>Exit 137 is compatible with a kill signal. It does not identify the initiator. Correlate the termination reason, cgroup events, workload budget and the timeline. CPU throttling may increase latency with unchanged checksums and no restart. Treat an unavailable counter as missing evidence.</p>
-<h2>Decision exercise</h2>
-<p>Which test distinguishes scheduling delay from time spent opening a file? Compare the intended schedule and process start first. Then measure the open call inside that attempt. Align both to one batch ID.</p>
+<h3>Check your reasoning</h3>
+<p>You have 21 bad windows. An engineer proposes a release that might miss one interval. Is the fractional remainder enough?</p>
+<details class="solution"><summary>Compare your answer</summary><p>No. The remaining 0.6 of a window cannot absorb another whole miss. Modify the rollout to protect the delivery, wait for more room or use the documented exception path if the release itself reduces active harm.</p></details>

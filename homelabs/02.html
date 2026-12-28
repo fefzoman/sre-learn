@@ -5,3 +5,48 @@ echo &quot;$?&quot;
 </code></pre>
 <h2>Evidence and interpretation</h2>
 <p>Expect the checker to return 1 with both offending IDs. The stale file can still pass. Specify the independent timestamp and interval comparison needed to close that gap. Retain evidence of the previous valid result after failed publication.</p>
+
+<h3>Replay the chapter ledger</h3>
+<p>Predict window 3 twice. Run this from the repository root. The first fixture has an early fourth result. The second uses the exact time in the worked example.</p>
+<pre><code class="language-bash">python3 homelabs/operations/lab.py ledger
+(
+  cd homelabs/operations || exit 1
+  python3 - &lt;&lt;'PYTHON'
+from lab import baseline, verdicts, GOOD
+expected, rows = baseline()
+rows[3] = [(expected[3], GOOD)]
+result = verdicts(expected, rows)
+print(result)
+assert result[3] == 'late' and list(result.values()).count('good') == 3
+PYTHON
+)</code></pre>
+<p>Compare 4/6 with 3/6. Restore the early timestamp, remove the observer for interval 4 and explain why the fixture alone cannot distinguish unknown coverage from a missing result.</p>
+<h3>Commands and expected results · Records and storage</h3>
+<p>In a fresh terminal start at the repository root. The following commands use the kit directory. Complete the profile checks in the course setup first.</p>
+<pre><code>cd homelabs/foundations</code></pre>
+<p>The checker accepts exactly 101, 102 and 103, once each, in any order. One optional trailing LF is allowed. Reject blank records, extra bytes, signs, spaces, embedded NUL and CR. Exit 0 means complete, 1 means rejected content, 2 means input or output failure. Require both duplicate 102 and missing 103 on stderr for the repeated fixture.</p><pre><code># Reference baseline and your own implementation
+make test
+# When your executable supports stdin and an optional file argument:
+# python3 tests/verify.py ./my-check
+kubectl --context=core create namespace m1-w2
+kubectl --context=core -n m1-w2 apply -f k8s/02-check.yaml
+kubectl --context=core -n m1-w2 get pods
+kubectl --context=core -n m1-w2 logs job/check-duplicate
+kubectl --context=core -n m1-w2 logs job/check-unreadable
+# Switch after gathering the evidence above.
+minikube stop -p core
+minikube start -p fleet --driver=docker --nodes=2 --container-runtime=containerd --cni=calico
+minikube -p fleet addons enable csi-hostpath-driver
+kubectl --context=fleet get nodes
+kubectl --context=fleet get storageclass
+# Proceed when the expected class exists and the driver is ready.
+kubectl --context=fleet create namespace m1-store
+kubectl --context=fleet -n m1-store apply -f ../../../k8s-learn/modules/networking-storage/persistent-storage/volumes.yaml
+kubectl --context=fleet -n m1-store wait --for=condition=Ready pod/marker --timeout=180s
+kubectl --context=fleet -n m1-store exec marker -- sh -c 'echo batch-17 | tee /durable/id /scratch/id'
+kubectl --context=fleet -n m1-store get pod,pvc -o wide</code></pre><p>Continue with {{ref173}} after writing the markers. Save UIDs with <code>get pod marker -o jsonpath="{.metadata.uid}"</code> and the corresponding PVC query. After Pod replacement expect /durable/id to survive and /scratch/id to disappear. If the CSI class differs, change only your working copy. A single-node default provisioner is insufficient evidence for the fleet exercise.</p><p><b>Same-Pod comparison.</b> Use this command in a fresh BusyBox Pod with a writable emptyDir mounted at /scratch and restartPolicy OnFailure. The first attempt should exit 7 and the second remain alive. Capture the previous termination record.</p><pre><code>if test -f /scratch/once; then
+    echo same-volume
+    exec sleep 600
+fi
+echo first &gt; /scratch/once
+exit 7</code></pre>

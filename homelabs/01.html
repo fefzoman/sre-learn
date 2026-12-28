@@ -6,4 +6,21 @@ for f in homelabs/foundations/data/*.txt; do
 done
 </code></pre>
 <h2>Evidence and interpretation</h2>
-<p>The duplicate fixture passes the line count and violates membership. Run the first cluster lab in foundations.html to compare process, container and Job statuses. Keep a separate result for each layer. Your decision record must identify who supplies the expected IDs.</p>
+<p>The duplicate fixture passes the line count and violates membership. Run the first cluster lab below to compare process, container and Job statuses. Keep a separate result for each layer. Your decision record must identify who supplies the expected IDs.</p>
+<h3>Commands and expected results · Process to Pod</h3>
+<p>In a fresh terminal start at the repository root. The following commands use the kit directory. Complete the profile checks in the course setup first.</p>
+<pre><code>cd homelabs/foundations</code></pre>
+<p>From the kit directory run the count exercise. Expect two successes and one failure. Capture the status immediately. Compare the last input with the expected IDs. Learn the distinction before fixing the program.</p><pre><code>make bin/count
+for name in good short duplicate; do
+    ./bin/count &lt; "data/$name.txt"
+    printf '%s exit=%s\n' "$name" "$?"
+done
+# Run once in a fresh lab namespace. Stop on any setup error.
+minikube -p core image build -t month-one:v1 .
+kubectl --context=core create namespace m1-w1
+kubectl --context=core -n m1-w1 apply -f k8s/01-count.yaml
+kubectl --context=core -n m1-w1 apply -f k8s/01-retry.yaml
+kubectl --context=core -n m1-w1 get jobs,pods
+kubectl --context=core -n m1-w1 get pods -l job-name=count-retry -o name
+kubectl --context=core -n m1-w1 logs -l job-name=count-retry --prefix=true
+kubectl --context=core -n m1-w1 get pods -o custom-columns='NAME:.metadata.name,PHASE:.status.phase,EXIT:.status.containerStatuses[0].state.terminated.exitCode'</code></pre><p>Check again after Jobs settle. The expected baseline is 0, 1, 0. A retry is another attempt on the same input. If a container never starts, inspect events and image availability first. A build, image pull or scheduling failure has no application exit code. Keep each attempt’s evidence. For subsequent image revisions use a fresh tag and match it in your working YAML.</p>

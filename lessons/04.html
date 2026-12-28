@@ -1,5 +1,6 @@
+<h2>Start where the consumer stands</h2>
 <p>A black-box probe asks whether a user-visible operation succeeds. A white-box signal reports an internal state such as pool occupancy or a failed restart. Combine the two views. A backend can be healthy and unreachable, and a route can work while the returned data is invalid.</p>
-<h2>Separate five questions</h2>
+<h3>Separate five questions</h3>
 <ol class="obj-steps" data-object="steps" data-source="week-04-probe-order">
 <li>Resolve the expected name from the actual client namespace. Compare its answer with the Service.</li>
 <li>Check the selected endpoints and their readiness.</li>
@@ -9,7 +10,23 @@
 </ol>
 <p>Record the first failed step. Mark later checks as unevaluated when their prerequisites failed.</p>
 <p>A working Pod IP plus a failing Service suggests a difference between those paths. It does not uniquely identify kube-proxy. Compare selector, port mapping and ready EndpointSlices first. A direct application port forward skips the ingress controller, so it cannot prove a routing rule matched.</p>
-<h2>Monitor the golden signals</h2>
+<h3>Monitor the golden signals</h3>
 <p>For each request class measure rate, errors, latency and saturation. Distinguish success latency from failure latency because a quick rejection can improve an overall average. On a data service add deadline misses and freshness. Keep dynamic identifiers in structured logs or traces. A time series per batch grows without a useful bound.</p>
-<h2>Decision exercise</h2>
-<p>The readiness path returns 200. The delivery URL returns 200 with a duplicate. Removing every replica from rotation cannot repair a shared invalid input. Hold publication of the bad interval, preserve the last verified report with an explicit age and correct the upstream cause.</p>
+<h2>Choose evidence for a question</h2>
+<p>A report consumer sees an old interval. Start with a hypothesis that would change the next action. “DNS failed” predicts that the intended name cannot be resolved from the consumer’s network. “Readiness removed the backend” predicts that the Service still resolves but has no eligible destination. “The file is stale” predicts that an HTTP request may succeed and still identify an earlier interval. Write the prediction before running the command. This limits the temptation to treat any noisy graph as the cause.</p>
+<h3>Use three instruments together</h3>
+<div class="table-scroll"><table><thead><tr><th>Evidence</th><th>Question it answers</th><th>Blind spot</th></tr></thead><tbody>
+<tr><td>Metrics</td><td>When did the failure rate change, and which source class is affected?</td><td>Aggregation discards individual paths</td></tr>
+<tr><td>Structured logs</td><td>Which input, attempt, deployment and result were recorded?</td><td>Crashed or silent producers may emit nothing</td></tr>
+<tr><td>Traces</td><td>Where did time accumulate in one execution?</td><td>Sampling may omit the rarest failure</td></tr>
+<tr><td>Independent probe</td><td>What did this reader actually receive?</td><td>One vantage point cannot represent all clients</td></tr>
+</tbody></table></div>
+<p>Use a stable batch key across retries and a distinct attempt ID inside each execution. A request trace can end at queue submission and resume as a linked worker operation. If you only time the worker span, a ten-minute queue wait disappears. Record queue entry and claim time explicitly. Watch for skew before subtracting timestamps recorded on different machines.</p>
+<h3>Read a latency distribution</h3>
+<p>Suppose 98 requests take 100 ms and two take 5 seconds. The mean is 198 ms. The nearest-rank p99 is 5 seconds. A user hitting a slow request experiences neither the mean nor the median. A ten-sample series cannot provide a stable estimate of a rare tail. Report the sample count and the time range. To combine instances, merge compatible histogram bucket counts and calculate a new quantile. Averaging their individual p99 values loses the underlying populations.</p>
+<p>For a concrete objective such as “finish within 800 ms,” a histogram bucket at that threshold can count compliant operations directly. Include failed requests in the denominator if the consumer treats them as bad. Plot a separate latency distribution by outcome so fast failures are visible.</p>
+<h3>Control the cost of visibility</h3>
+<p>A metric with 20 services, 10 routes and 5 status classes can produce 1,000 combinations even before replicas and histogram buckets. Adding a new batch ID every ten minutes prevents reuse of those series. Keep the batch ID in logs and traces. Keep the label set small enough that an owner can act on every dimension. Test the observer itself by deliberately removing one signal.</p>
+<h3>Check your reasoning</h3>
+<p>Service DNS resolves, the endpoint is Ready and the Pod responds on 80. The Service points at 8081. Would removing readiness help?</p>
+<details class="solution"><summary>Compare your answer</summary><p>The route selects a valid backend but invokes the wrong port. Test port 8081 on the selected Pod to challenge that diagnosis. Restore the mapping and repeat the original client request. Readiness correctly reports a different port and should remain in place.</p></details>

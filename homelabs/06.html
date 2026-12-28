@@ -1,4 +1,4 @@
-<p>Inspect the six-window ledger. Start the server in a separate terminal, then fetch its fixed snapshot. The gauges describe a closed set. Do not apply rate() to these gauges. Edit a scratch copy of baseline() to deliver the third window exactly at its deadline.</p>
+<p>Inspect the six-window ledger. Start the server in a separate terminal, then fetch its fixed snapshot. The gauges describe a closed set. Do not apply rate() to these gauges. After recording the baseline, set rows[3] = [(expected[3], GOOD)] in a scratch copy of baseline() before its return. Rerun the ledger. Expect three good, one invalid, one late and one missing. Restore the original fixture before the Prometheus exercise.</p>
 <pre><code class="language-bash">python3 homelabs/operations/lab.py ledger
 python3 homelabs/operations/lab.py serve
 # Terminal B

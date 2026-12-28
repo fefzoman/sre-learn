@@ -1,9 +1,27 @@
+<h2>A healthy average can conceal an impossible deadline</h2>
+<p>Imagine ten-minute reports waiting behind historical replays. Both queues compete for one database pool. The replay team optimizes rows per second with large transactions. The dashboard team optimizes the age of the oldest unpublished interval. Throughput can rise at the same time that freshness gets worse. Separate traffic classes and record unique completed items, queue age and deadline misses by class.</p>
+<h3>Build a load experiment that can fail</h3>
+<p>Start with one fixed input mix and a warmed-up dependency. Send a fixed number of arrivals each second, independent of how quickly earlier requests finish. A generator that waits for each response before sending more automatically eases pressure as the service slows. That can hide queue growth. Record intended arrival times, actual dispatch times and refusals so that an overloaded generator is visible.</p>
+<div class="table-scroll"><table><thead><tr><th>Illustrative stage</th><th>Offered per second</th><th>Useful completions per second</th><th>Observation</th></tr></thead><tbody>
+<tr><td>Warm baseline</td><td>25</td><td>25</td><td>Queue remains empty</td></tr>
+<tr><td>Near saturation</td><td>45</td><td>45</td><td>Tail latency grows, queue drains after bursts</td></tr>
+<tr><td>Overload for 60 seconds</td><td>65</td><td>50</td><td>900 items accumulate if nothing is dropped</td></tr>
+<tr><td>Recovery at lower demand</td><td>35</td><td>50</td><td>The accumulated work takes another 60 seconds</td></tr>
+</tbody></table></div>
+<p>Plot the oldest pending age against the deadline. The numerical model assumes homogeneous items, constant capacity and no retry traffic. If the experiment takes twice as long, measure new arrivals during recovery, startup delay and time waiting on locks. Change one variable and rerun. Report where the model fails before drawing a scaling recommendation.</p>
+<h3>Reserve capacity with an explicit tradeoff</h3>
+<p>Suppose useful service is 50 items per second and current traffic needs 40. Reserving 42 for current work guarantees two units of margin under this model. Historical repair can count on eight when the reservation is fully used. A work-conserving scheduler can lend idle slots to repair as long as the next current item can reclaim them quickly. With long uninterruptible transactions, lending can break the guarantee. Test how long the most expensive replay holds a connection.</p>
+<h3>Use operating data to change the design</h3>
+<p>A page followed by the same manual pause five times a week is a candidate for toil reduction. At 18 minutes per action the team spends 90 minutes weekly. A six-hour automation project breaks even after four weeks if it removes all those actions and has no maintenance cost. Include false positives, ongoing maintenance and the cost of an incorrect automatic pause. Start in observation mode. Compare proposed pauses with operator decisions and define an escape hatch.</p>
+<p>Write a change policy before running out of budget. Specify a review window, the owner who can approve an exception, the smallest permitted mitigation and the evidence needed to resume normal releases. A reliability fix can still be risky. Limit its exposure and demand the same rollback evidence you collected in week 8.</p>
+<h2>Connect admission to the monthly target</h2>
 <p>A backlog is an amount of unfinished work. Recovery requires useful completion rate above arrival rate. For 1,200 queued items, 40 new items per second and 50 useful completions per second, the spare rate is 10 and the ideal drain time is 120 seconds. At 40 completions per second the backlog never shrinks. Count unique successful outputs rather than retry attempts.</p>
-<h2>Add the cost of delay</h2>
+<h3>Add the cost of delay</h3>
 <p>If the service initially completes 30 per second for a 60-second scale-out delay, 600 more items accumulate. At 50 per second afterward it takes another 180 seconds to clear 1,800 items. Total recovery is 240 seconds. Doubling worker count cannot rescue a saturated database if connections are the limiting resource. Reduce in-flight demand or isolate an overloaded dependency before adding replicas.</p>
-<h2>Choose an overload policy</h2>
+<h3>Choose an overload policy</h3>
 <p>Reject work early when the caller can retry safely and bounded admission is necessary. Queue it only when waiting still fits its deadline. Reserve capacity for recovery and avoid synchronized retries through capped backoff with jitter. Three layers each making three total attempts can issue 27 leaf calls for a single request. Place retry ownership at a deliberate boundary.</p>
-<h2>Relate performance to risk</h2>
+<h3>Relate performance to risk</h3>
 <p>A single monthly objective can conceal a concentrated outage. Compare a long window with a short window to ask both whether the service has spent material budget and whether the failure continues. Separate a page requiring immediate action from a ticket for longer-term capacity. When a 99.5% objective over 4,320 windows has 21 failures, there is no room for another whole failure. The next miss crosses the threshold.</p>
-<h2>Decision exercise</h2>
-<p>The model predicts 120 seconds while observations show 240. Investigate startup delay and actual useful completion rate before changing the queue. Repeat the same offered load after one change and report the error in the prediction.</p>
+<h3>Check your reasoning</h3>
+<p>The queue is shrinking, but the oldest item is getting older. Is it safe to close the incident?</p>
+<details class="solution"><summary>Compare your answer</summary><p>Inspect age by class and follow the oldest key. A stuck item can starve while thousands of newer ones finish. Verify whether it is already past deadline, whether a consumer is blocked and whether quarantine or replay is safe. Aggregate drain alone cannot prove recovery.</p></details>

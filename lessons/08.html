@@ -1,8 +1,26 @@
+<h2>Design the comparison before rollout</h2>
+<p>A candidate changes how duplicate records are detected. The production baseline processes every source. The canary receives only one small, unusually clean source. A low canary error rate says little about input containing late corrections or repeated identifiers. Match observations by source type, batch size and time of day. For deterministic transformations, feed identical input to isolated copies and compare their resulting records directly. Prevent the shadow path from publishing a second live result.</p>
+<h3>Estimate exposure</h3>
+<p>A service has one scheduled interval every ten minutes. A 5% traffic split over one hour receives 0.3 expected intervals. Under independent random assignment, the probability of seeing no candidate intervals at all is 0.95 raised to the sixth power, about 73.5%. Six clean production intervals alongside no candidate evidence cannot justify promotion. Select a known bounded cohort or replay a representative fixture set, then verify real work.</p>
+<p>Even observing zero failures in 30 independent trials offers limited confidence. If the true failure probability were 5%, the chance of seeing zero is 0.95 raised to the thirtieth power, about 21.5%. Correlated trials offer less information. Combine representative samples with hard invariants, explicit minimum evidence and a hold state for insufficient samples.</p>
+<h3>Decide before looking at the result</h3>
+<div class="table-scroll"><table><thead><tr><th>Evidence</th><th>Decision</th><th>Next action</th></tr></thead><tbody>
+<tr><td>Candidate returns different valid ordering</td><td>Compare by contract</td><td>Ignore order only if explicitly irrelevant</td></tr>
+<tr><td>Known duplicate emitted as complete</td><td>Stop</td><td>Quarantine affected keys and verify previous build</td></tr>
+<tr><td>Zero comparable samples</td><td>Hold</td><td>Obtain representative input</td></tr>
+<tr><td>All invariants pass and agreed margin holds</td><td>Expand one stage</td><td>Continue observing and preserve rollback</td></tr>
+</tbody></table></div>
+<p>A performance regression requires comparable distributions and an agreed tolerance. A verified integrity violation can be decisive on one sample. Tie each gate to the service promise. The failure budget may tolerate a small number of late deliveries, while a corrupted published amount is prohibited.</p>
+<h3>Make rollback possible before deploying</h3>
+<p>For a schema change, first add a compatible field. Deploy code that can read the old and new forms. Backfill under bounded load and reconcile records. Switch reads only after verifying coverage. Remove the old field after the rollback window closes. If a producer writes an incompatible representation too soon, the previous executable may start successfully and silently interpret data incorrectly.</p>
+<p>Record the previous artifact, configuration identity, schema range and safe data-repair procedure together. A rollback to a compatible version and a forward repair are separate options. Prefer the fastest reversible action supported by evidence. Stop harmful writes first if both versions can produce damage.</p>
+<h2>Tie the decision to a deployable artifact</h2>
 <p>A release decision answers three questions. Which exact artifact and configuration were exercised? Which users or intervals would observe a failure? Which change restores the last verified behavior? Put the answers in the manifest before rollout. A tag is a name. Record the content identity, the source commit, compatible schema and deployment inputs as well.</p>
-<h2>Make the comparison meaningful</h2>
+<h3>Make the comparison meaningful</h3>
 <p>For a selective release, assemble the intended candidate from the current production baseline and the selected changes. CI must test that combination. A passing development build may also contain unrelated changes. Promote the candidate tested in staging. If rebuilding is unavoidable, verify the new artifact independently.</p>
 <p>A canary is an experiment with a baseline, a bounded population, explicit metrics and a decision rule. At one batch per ten minutes, a five-minute window can finish without a single observation. Require enough observations and exercise known malformed inputs. Compare like sources and intervals. If the canary performs writes, isolate its outputs or make them idempotent before replaying live-like inputs.</p>
-<h2>Recover the data too</h2>
+<h3>Recover the data too</h3>
 <p>An image rollback reverses code selection. It cannot retract a corrupt row or revive a dropped column. Preserve compatible schema until the rollback window closes. Freeze affected writes, identify the first bad batch, restore the previous artifact and replay the affected keys under the original identity. Confirm two new good deliveries before declaring recovery.</p>
-<h2>Decision exercise</h2>
-<p>The candidate has lower latency and returns 200 for all requests, but one output contains 102 twice. Hold the candidate. Data correctness is a hard release condition for this exercise. A faster invalid response offers no benefit to the reader.</p>
+<h3>Check your reasoning</h3>
+<p>The candidate payload has a different hash because the rows are reordered. The agreed contract allows any order. Should the gate fail?</p>
+<details class="solution"><summary>Compare your answer</summary><p>Treat byte identity and semantic correctness as separate checks. Verify the deployed bytes match the tested candidate. Then compare the output as an exact multiset. Reject altered multiplicities. Accept reordered equivalent records if all other conditions hold.</p></details>

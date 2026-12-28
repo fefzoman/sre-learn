@@ -1,0 +1,19 @@
+<div class="body"><p>Keep sre-learn beside your three repository folders. Open <code>sre-learn/index.html</code> and choose <b>Local lessons</b> to jump directly to a rendered section. If you keep this HTML elsewhere, GitHub source links open the reviewed commit at the relevant line. An online GitHub file view displays HTML source. The course pages themselves are easiest to study locally.</p><pre><code># From the parent directory, clone only repositories you do not already have.
+git clone https://github.com/fefzoman/linux.git
+git clone https://github.com/fefzoman/c-learn.git
+git clone https://github.com/fefzoman/k8s-learn.git
+# Expected layout after extraction
+ls linux/index.html c-learn/index.html k8s-learn/index.html sre-learn/homelabs/foundations/Makefile
+cd sre-learn/homelabs/foundations
+uname -m
+ps -p 1 -o comm=
+cc --version
+make --version
+docker info
+minikube version
+kubectl version --client
+minikube profile list</code></pre><p>Work on your Linux VM as an ordinary user. Use Bash, a C17 compiler, Make, Python 3, GDB, strace, curl, procps, iproute2 and a Docker-capable Minikube setup. Run the course commands from their own repositories, or from the lesson folder for a sibling YAML file. Start each chapter in <code>sre-learn/</code>. Switch to <code>homelabs/foundations/</code> only for the kit commands. The reference programs are separate from your own work. Read the tests first and attempt each change before opening its reference.</p><p>Use {{ref37}} for the dedicated study profiles. Verify these names belong to disposable study clusters. Start one profile at a time. All kit commands use explicit contexts. Never paste a kubeconfig, credentials or sensitive logs into study notes.</p><pre><code># Day 1. Use this for a new, dedicated core profile.
+minikube start -p core --driver=docker --container-runtime=containerd --cni=calico
+kubectl --context=core get nodes -o wide
+kubectl --context=core get pods -A
+# On a later visit to an existing profile, use: minikube start -p core</code></pre><p>Week 2 switches to <code>fleet</code> for CSI storage. Week 3 starts with <code>core</code> for rollouts and returns to <code>fleet</code> for limits. Week 4 stays on <code>fleet</code>. The handbook reserves a clean multi-node profile for lesson 06. Keep your CSI profile intact. Use a separate disposable profile such as <code>fleet-drain</code> for the later drain lab, substituting its context consistently.</p><p><b>Evidence rule.</b> Save a prediction, exact command, observed output, causal explanation, recovery check and timestamp. Use PASS, FAIL, BLOCKED or SIMULATED. Check a block only when its requested evidence exists. A missing dependency is a learning gap to revisit.</p></div>

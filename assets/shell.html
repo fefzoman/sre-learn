@@ -2,25 +2,28 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ef"><title>Site reliability engineering · Field course</title><script src="assets/theme.js"></script><link rel="stylesheet" href="assets/design-system.css"><style>/*STYLE*/</style></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a href="#home" class="brand">sre<span> / </span>field course</a><div class="course-progress"><span class="edition" id="score">0 / 12 passed</span><progress max="12" value="0" aria-label="Weeks passed"></progress><a href="#settings">Progress</a></div><button type="button" class="theme-toggle js-only" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false"><svg class="theme-sun" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg class="theme-moon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 13.1A9 9 0 0 1 10.9 3.2a9 9 0 1 0 9.9 9.9Z"/></svg></button></header>
 <div class="layout" id="wrap"><aside><div class="menu-heading"><p class="nav-title eyebrow">Course contents</p><button type="button" id="menu" aria-controls="course-menu" aria-expanded="false">Weeks</button></div><nav id="course-menu" aria-label="Course contents"><a href="#home">Course overview</a><!--NAV--><a href="#finish">Final assessment</a><a href="#settings">Links and backups</a></nav></aside>
-<main id="main" tabindex="-1"><article id="home"><header class="hero"><small class="eyebrow">Site reliability engineering &nbsp; / &nbsp; 12 weeks</small>
-<h1>Can you trust the next batch?</h1>
-<p class="lede">Build a checker, deploy it and prove what happened when data went missing. Follow one ten-minute delivery from its first Linux process to its first incident review.</p></header>
-<section class="lab"><small class="eyebrow">First investigation</small><h2>Three rows arrived. One ID is missing.</h2>
-<div class="sample"><div><span>EXPECTED</span><b>101 &nbsp; 102 &nbsp; 103</b></div><div><span>DELIVERED</span><b>101 &nbsp; 102 &nbsp; <em>102</em></b></div></div>
-<p>The checker exited zero. What evidence would justify publishing the file?</p><a class="primary" href="#week-01" id="resume">Start week 01 →</a></section>
-<h2>One project across four repositories</h2>
-<p>Keep <code>sre-learn</code>, <code>linux</code>, <code>c-learn</code> and <code>k8s-learn</code> side by side. Use <a href="#settings">Local lessons</a> for the rendered course pages, or GitHub source to see the exact revision. Each chapter includes theory, an experiment and a six-day plan.</p>
-<div class="months"><a href="#week-01"><strong>01–04</strong>Processes, files, limits and networking</a><a href="#week-05"><strong>05–08</strong>Platform operations, objectives and releases</a><a href="#week-09"><strong>09–12</strong>Go, recovery, capacity and incidents</a></div>
-<h2>36 hours per week</h2><p>Monday through Thursday, spend two hours on each of three subjects. Use 30 minutes to read, 75 to experiment and 15 to record evidence. Friday gives you six hours of lab time. Saturday adds two hours to finish the lab, two to test and two to review. The theory and starter experiments are inside those hours.</p>
-<p><a href="foundations.html">Month 1 daily workbook ↗</a> · <a href="README.md">Setup and repository map</a></p>
-<p>Begin in the repository root on a Linux VM. Run only the named lab for your week. Personal notes remain local when browser storage is available. The detailed month-one checklist and the weekly record are independent.</p></article>
+<main id="main" tabindex="-1"><article id="home">
+<header class="hero">
+<small class="eyebrow">Site reliability engineering · 12 weeks · 432 hours</small>
+<h1>Operate a reliable <em>data service</em></h1>
+<p class="lede">A report arrives every ten minutes. The worker says it succeeded. A buyer sees the wrong stock. Follow that discrepancy from the first C program to the incident review.</p>
+<div class="hero-bottom"><a class="primary" href="#week-01" id="resume">Start chapter 01 →</a><a href="#setup">Prepare your lab</a></div>
+</header>
+<section id="path"><h2>Curriculum</h2>
+<p>Follow the numbered chapters. Each one starts with an SRE decision and ends with evidence you will reuse. Open the Linux, C and Kubernetes lessons as you meet their exercises.</p>
+<!--PATH--></section>
+<section class="chapter" id="setup"><h2>Prepare your lab</h2>
+<p>Plan six days of six hours each. Monday through Thursday, use three two-hour blocks. Each block includes 30 minutes of reading, 75 minutes of practice and 15 minutes for evidence. Begin Monday with the chapter. Use Friday for integration and Saturday for the last lab work, a practical test and review. Keep Sunday free.</p>
+<p>Read only the assigned sections of the sibling courses. L, C and K refer to their original lesson numbers. Switch to <a href="#settings">local lessons</a> to open rendered HTML. The default GitHub links open source at the reviewed revisions.</p>
+<!--SETUP-->
+<p><a class="primary" href="#week-01">Start chapter 01 →</a></p></section></article>
 <!--LESSONS-->
 <article id="finish"><small>Final assessment</small><h1>Show how you recovered</h1><p>Rebuild in a clean namespace, inject one data fault and one infrastructure fault, and start a 90-minute timer. Use a new set of inputs for the retest. Document both attempts.</p>
 <h2>Five outcomes, four points each</h2><ol><li>Identify the failed interval and estimate impact from an independent schedule.</li><li>Isolate the first failing layer and rule out one alternative with evidence.</li><li>Choose a reversible mitigation, announce the decision in a draft and rehearse rollback.</li><li>Reconcile IDs and amounts, then observe two new on-time windows.</li><li>Write a timeline and assign a preventive change with an acceptance test.</li></ol>
 <p>For each outcome give zero for absent, one for an explanation, two for simulation, three for a guided live run and four for an independent live run. Suggested pass mark is 16/20 with at least three for mitigation and recovery. Rehearse a missed outcome before claiming it.</p>
 <p><a href="templates/incident.md">Incident template</a> · <a href="templates/objective.md">Objective template</a> · <a href="templates/release.md">Release record</a></p></article>
-<article id="settings"><small>Personal workspace</small><h1>Links and backups</h1><p>GitHub source links point to the audited commits. Local links use the current folders beside this repository and open the rendered lessons. Set this preference separately in the month-one workbook.</p>
+<article id="settings"><small>Personal workspace</small><h1>Links and backups</h1><p>GitHub source links point to the audited commits. Local links use the current folders beside this repository and open the rendered lessons. One preference applies to every day and chapter.</p>
 <label>Lesson links <select id="mode"><option value="web">GitHub source</option><option value="local">Local lessons</option></select></label>
-<h2>Weekly evidence</h2><p>Use a downloaded copy for tracking. Browser storage can vary for local files. Export before moving the repository. Keep credentials and raw logs outside notes.</p><button id="export">Export JSON</button> <button id="import">Import JSON</button> <button id="print">Print course</button><input type="file" accept=".json" hidden id="file">
+<h2>Progress and evidence</h2><p>One backup includes all 72 days and 12 weekly records. The old course and foundations JSON files can each be imported here. Each legacy import updates only its own records. If week 1–4 tasks are missing, open <a href="foundations.html">the old workbook address</a> in your original folder and export its data. Browser storage can vary for local files. Export before moving the repository. Keep credentials and raw logs outside notes.</p><button id="export">Export JSON</button> <button id="import">Import JSON</button> <button id="print">Print course</button><input type="file" accept=".json" hidden id="file">
 <div id="list"></div></article>
 <div id="message" role="status"></div></main></div><script>/*SCRIPT*/</script></body></html>

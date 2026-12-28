@@ -1,8 +1,26 @@
+<h2>Capacity is measured against useful work</h2>
+<p>You need to serve 80 checks per second. A replica can complete 50 per second in a benchmark, but its p99 latency exceeds the agreed threshold above 35. Use 35 as the initial sustainable rate. Dividing 80 by 50 suggests two replicas. Dividing by the sustainable rate gives three. If any one replica may fail, provision at least four, then check whether the others can carry the traffic after that failure. The rate is an experimental result tied to a particular mix of inputs.</p>
+<p>Now place four replicas across two nodes, two per node. Losing either node leaves 70 checks per second. The replica calculation looked safe because it assumed one failed replica. The actual failure unit removes two. A third node and appropriate spreading, or more usable capacity per surviving node, may change the outcome. Explicitly test each proposed placement.</p>
+<h3>Write a failure envelope</h3>
+<div class="table-scroll"><table><thead><tr><th>Condition</th><th>Serving replicas</th><th>Sustainable rate</th><th>Result at 80 per second</th></tr></thead><tbody>
+<tr><td>Four healthy</td><td>4</td><td>140/s</td><td>60/s spare</td></tr>
+<tr><td>One process unavailable</td><td>3</td><td>105/s</td><td>25/s spare</td></tr>
+<tr><td>One of two equal nodes lost</td><td>2</td><td>70/s</td><td>10/s deficit</td></tr>
+<tr><td>Two lost for three minutes</td><td>2</td><td>70/s</td><td>1,800 queued if nothing is shed</td></tr>
+</tbody></table></div>
+<p>A three-minute disruption can have a longer user-visible effect. After restoration, 60 spare completions per second clear the queue in 30 seconds under the simplified model. If the consumer deadline was already missed, that catch-up repairs freshness without erasing the incident. A queue is temporary storage for delay. Document how much delay the consumer can tolerate.</p>
+<h3>Map demand to resources</h3>
+<p>Throughput is constrained by the narrowest stage at the current workload mix. If every check performs two database queries and the database sustains 140 queries per second, the end-to-end ceiling is 70 checks per second even with four healthy replicas. Adding workers now increases competition. Test one resource at a time. Measure queue age, database wait, CPU throttling and useful output on the same interval.</p>
+<p>Kubernetes requests affect placement. Limits constrain runtime. Actual headroom also depends on resource sharing, network bandwidth and downstream quotas. The scheduling model below intentionally covers only CPU requests. Separate a Pending Pod, which never started, from a running but throttled Pod. Their dashboards can show the same backlog while the repairs differ.</p>
+<h3>Design an honest experiment</h3>
+<p>Warm the application first. Fix payload size, error mix and concurrency, then sweep offered rate and repeat around the first threshold crossing. Record the highest rate that satisfies both latency and correctness, together with resource costs. A load generator that waits for each response reduces demand when the service slows. Record offered and completed work separately to reveal that bias.</p>
+<h2>Translate the model to a cluster</h2>
 <p>Three replicas on one failure domain can disappear together. Determine what must continue after losing a process, a node or a shared dependency. Count independent placement options and remaining useful capacity. A replica count describes desired state. It cannot tell you whether a surge Pod will fit.</p>
-<h2>Resource fragmentation</h2>
+<h3>Resource fragmentation</h3>
 <p>Two nodes each have 900m free CPU. A Pod requests 600m. There is 1800m in aggregate, yet only two replicas fit because a single Pod must fit on one node. A rolling update requiring a third concurrent replica stalls. With 1200m and 900m free there are three slots. This simple model ignores memory, volume locality, affinity and existing quotas. Recover those dimensions when the scheduler disagrees with the model.</p>
-<h2>Quantify dependency risk</h2>
+<h3>Quantify dependency risk</h3>
 <p>Two serial dependencies with independent availability 99.9% each give 0.999 × 0.999 = 99.8001% for a path requiring both. Two redundant paths would appear much stronger if either could handle all traffic independently. Shared DNS, an identity provider, a database or the physical VM invalidates that assumption. Write down common causes before assigning a reliability number.</p>
 <p>A disruption budget constrains eligible voluntary evictions. It cannot supply spare resources or prevent an unexpected machine loss. Local Minikube nodes share a machine, so a node drill only tests a subset of real failure modes.</p>
-<h2>Decision exercise</h2>
-<p>A rollout stalls with healthy old replicas. Deleting one may unblock placement at the expense of serving capacity. Compare creating headroom, reducing surge and accepting reduced availability against the service objective. Measure demand before trading availability.</p>
+<h3>Check your reasoning</h3>
+<p>All four replicas are ready. Each can serve 35 checks per second. Can you promise 100 per second after one process failure?</p>
+<details class="solution"><summary>Compare your answer</summary><p>The replica-only envelope suggests 105 per second. The database limit above caps useful work at 70. You cannot make the promise without reducing queries per check or increasing measured downstream capacity and confirming the entire path.</p></details>

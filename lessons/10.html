@@ -1,8 +1,24 @@
+<h2>The gap between a durable write and a durable receipt</h2>
+<p>Suppose a consumer reads a payment event for 90 units, writes a credit and acknowledges the message. A network failure hides the acknowledgement. The producer cannot infer whether the credit exists. Repeating an increment can pay twice. Silently discarding the message can lose the credit. Give each business operation a stable identity that both sides can query after a restart. An attempt identifier is useful for tracing, but it changes on redelivery.</p>
+<div class="table-scroll"><table><thead><tr><th>Stop the worker here</th><th>What survives</th><th>What the replacement must do</th></tr></thead><tbody>
+<tr><td>After read, before transaction</td><td>No committed effect</td><td>Process using the original key</td></tr>
+<tr><td>After insert, before commit</td><td>No durable result from this transaction</td><td>Wait for resolution, then retry safely</td></tr>
+<tr><td>After commit, before acknowledgement</td><td>Effect and completion row</td><td>Read and compare, return the prior result</td></tr>
+<tr><td>After acknowledgement</td><td>Completed work</td><td>Retain the identity through the possible replay horizon</td></tr>
+</tbody></table></div>
+<h3>Decide what the key means</h3>
+<p>A useful key might include producer, account, interval and source event ID. The same event ID on two producers may describe different events. Hash the canonical business fields or compare their values to detect a collision or a correction. Include the schema version when it changes interpretation. A matching key with an amended amount demands a correction workflow and an audit trail. An unconditional “ignore on conflict” silently hides it.</p>
+<p>Two workers can both observe absence before either writes. Enforce uniqueness where the effect is committed. If a concurrent transaction wins, read its committed value under the database’s isolation rules and compare it to the proposed value. Exercise this with two sessions. A sequential replay only tests one ordering. If a downstream effect is performed outside the transaction, draw the second acknowledgement boundary and repeat the crash analysis there.</p>
+<h3>Measure the recovery gap</h3>
+<p>Suppose corruption is detected at 09:24. The last verified snapshot is from 09:00 and an independent log covers every event through 09:20. If later input is unrecoverable, the recoverable point is four minutes behind detection assuming detection coincides with failure. A snapshot age of 24 minutes alone would overstate the gap. Record the actual time of disruption separately if corruption began earlier. Measure how far back you must rewind and how much data remains permanently missing as distinct quantities.</p>
+<p>Start a recovery timer at disruption. Mount a separate target, verify the snapshot, restore it, replay validated events in key order where ordering matters, reconcile with the producer and inspect the result as a reader. Include cutover in the timer. Reopening the database early can release partially repaired totals. Keep the reader on a labeled last-known-good result until the checks pass.</p>
+<h2>Enforce identity across process failures</h2>
 <p>A worker commits a row, then crashes before acknowledging the queue message. The replacement receives the work again. Acknowledging first risks silent loss if the database write fails. Committing first can cause redelivery. Put the business effect and its completion record inside one transaction and make the logical key unique. A receiver must distinguish identical replay from changed content.</p>
-<h2>What is actually atomic?</h2>
+<h3>What is actually atomic?</h3>
 <p>The transaction can cover rows in a single database. A separate broker, webhook or e-mail provider lies outside that boundary. A transactional outbox records the intent durably alongside the result. A dispatcher can still send twice after a lost acknowledgement. Make the receiving operation idempotent or reconcile duplicates explicitly.</p>
 <p>A lease prevents healthy workers from claiming the same item at once. If a paused worker resumes after its lease expires, a newer worker may already own it. Compare a fencing token or current version in the write transaction to reject stale owners. A timer by itself cannot enforce exclusive writes.</p>
-<h2>Restore against an independent truth</h2>
+<h3>Restore against an independent truth</h3>
 <p>The lab snapshots eight committed records, adds two more and retries three. Restoring the file into a clean database should initially leave two gaps. Obtain the missing keys from an independent manifest, replay just those keys and reconcile both amounts and identities. Matching totals can conceal one missing record offset by another duplicate.</p>
-<h2>Decision exercise</h2>
-<p>What happens if you restore to the latest point after a corrupt release? The restore may reproduce the corruption. Select a known-good point and replay only validated inputs. Confirm both downstream correctness and measured recovery time.</p>
+<h3>Check your reasoning</h3>
+<p>The restored table has ten rows and sums to 550. Can you authorize publication?</p>
+<details class="solution"><summary>Compare your answer</summary><p>No. Replace 90 and 100 with 80 and 110 and both aggregate tests still pass. Compare expected and actual keys in both directions, check multiplicity, compare each value and validate the interval. Then verify what the consumer can read.</p></details>
