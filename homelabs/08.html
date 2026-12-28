@@ -1,0 +1,6 @@
+<p>Run both candidate decisions. Compare the previous, candidate and deployed content identifiers. Use K04 to repeat a rollout under traffic, and add an independent validation step before promoting a selected release.</p>
+<pre><code class="language-bash">python3 homelabs/operations/lab.py release --candidate bad
+python3 homelabs/operations/lab.py release --candidate good
+</code></pre>
+<h2>Evidence and interpretation</h2>
+<p>The bad case retains the previous artifact. The good case selects the candidate. Both return simulated HTTP 200. These identifiers refer to local fixture bytes. In the real exercise capture the image digest separately. Record the exact rollback target and the data repair action.</p>

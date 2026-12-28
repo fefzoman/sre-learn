@@ -1,0 +1,157 @@
+{
+  "L05": {
+    "name": "linux",
+    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
+    "path": "05-linux-processes.html"
+  },
+  "C03": {
+    "name": "c-learn",
+    "sha": "e91b100572a2c09cbeda5c588031841bc0a22142",
+    "path": "lessons/03-expressions.html"
+  },
+  "K05": {
+    "name": "k8s-learn",
+    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
+    "path": "modules/workload-operations/batch-and-node-workloads/index.html"
+  },
+  "L03": {
+    "name": "linux",
+    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
+    "path": "03-filesystems.html"
+  },
+  "L17": {
+    "name": "linux",
+    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
+    "path": "17-linux-systems-deep-dive.html"
+  },
+  "C11": {
+    "name": "c-learn",
+    "sha": "e91b100572a2c09cbeda5c588031841bc0a22142",
+    "path": "lessons/11-io-errors.html"
+  },
+  "C18": {
+    "name": "c-learn",
+    "sha": "e91b100572a2c09cbeda5c588031841bc0a22142",
+    "path": "lessons/18-project.html"
+  },
+  "K12": {
+    "name": "k8s-learn",
+    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
+    "path": "modules/networking-storage/persistent-storage/index.html"
+  },
+  "L09": {
+    "name": "linux",
+    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
+    "path": "09-boot-services-and-logs.html"
+  },
+  "L15": {
+    "name": "linux",
+    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
+    "path": "15-linux-processes-and-threads-in-c.html"
+  },
+  "L20": {
+    "name": "linux",
+    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
+    "path": "20-resource-and-cloud-performance.html"
+  },
+  "C24": {
+    "name": "c-learn",
+    "sha": "e91b100572a2c09cbeda5c588031841bc0a22142",
+    "path": "lessons/24-control-concurrency.html"
+  },
+  "K04": {
+    "name": "k8s-learn",
+    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
+    "path": "modules/control-loop/deployments/index.html"
+  },
+  "K07": {
+    "name": "k8s-learn",
+    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
+    "path": "modules/workload-operations/capacity-and-autoscaling/index.html"
+  },
+  "L10": {
+    "name": "linux",
+    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
+    "path": "10-networking.html"
+  },
+  "L16": {
+    "name": "linux",
+    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
+    "path": "16-linux-ipc-sockets-and-terminals.html"
+  },
+  "C28": {
+    "name": "c-learn",
+    "sha": "e91b100572a2c09cbeda5c588031841bc0a22142",
+    "path": "lessons/28-systems-boundaries.html"
+  },
+  "K09": {
+    "name": "k8s-learn",
+    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
+    "path": "modules/networking-storage/service-discovery/index.html"
+  },
+  "K11": {
+    "name": "k8s-learn",
+    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
+    "path": "modules/networking-storage/ingress-gateway-tls/index.html"
+  },
+  "K06": {
+    "name": "k8s-learn",
+    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
+    "path": "modules/workload-operations/placement-and-eviction/index.html"
+  },
+  "K13": {
+    "name": "k8s-learn",
+    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
+    "path": "modules/administration-recovery/helm-kustomize-operators/index.html"
+  },
+  "K08": {
+    "name": "k8s-learn",
+    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
+    "path": "modules/workload-operations/identity-and-access/index.html"
+  },
+  "K10": {
+    "name": "k8s-learn",
+    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
+    "path": "modules/networking-storage/network-policy/index.html"
+  },
+  "L24": {
+    "name": "linux",
+    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
+    "path": "24-monitoring-and-alerting.html"
+  },
+  "K17": {
+    "name": "k8s-learn",
+    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
+    "path": "modules/cka-readiness/pipeline-recovery/index.html"
+  },
+  "L23": {
+    "name": "linux",
+    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
+    "path": "23-storage-and-file-service-operations.html"
+  },
+  "K22": {
+    "name": "k8s-learn",
+    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
+    "path": "modules/platform-security/supply-chain/index.html"
+  },
+  "K20": {
+    "name": "k8s-learn",
+    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
+    "path": "modules/platform-security/linux-and-pod-security/index.html"
+  },
+  "L19": {
+    "name": "linux",
+    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
+    "path": "19-benchmarking-and-capacity.html"
+  },
+  "K16": {
+    "name": "k8s-learn",
+    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
+    "path": "modules/administration-recovery/troubleshooting/index.html"
+  },
+  "K23": {
+    "name": "k8s-learn",
+    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
+    "path": "modules/platform-security/incident-response/index.html"
+  }
+}

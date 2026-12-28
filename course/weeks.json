@@ -1,0 +1,153 @@
+[
+  {
+    "number": "01",
+    "title": "Define the promise before reading the logs",
+    "links": [
+      "L05",
+      "C03",
+      "K05"
+    ],
+    "reading": "https://sre.google/sre-book/embracing-risk/",
+    "case": "count"
+  },
+  {
+    "number": "02",
+    "title": "Idempotency, atomic publication and operational toil",
+    "links": [
+      "L03",
+      "L17",
+      "C11",
+      "C18",
+      "K12"
+    ],
+    "reading": "https://sre.google/sre-book/eliminating-toil/",
+    "case": "check"
+  },
+  {
+    "number": "03",
+    "title": "Deadlines, shutdown and failure attribution",
+    "links": [
+      "L09",
+      "L15",
+      "L20",
+      "C24",
+      "K04",
+      "K07"
+    ],
+    "reading": "https://sre.google/sre-book/monitoring-distributed-systems/",
+    "case": "worker"
+  },
+  {
+    "number": "04",
+    "title": "Black-box monitoring and the first failing layer",
+    "links": [
+      "L10",
+      "L16",
+      "C28",
+      "K09",
+      "K11"
+    ],
+    "reading": "https://sre.google/workbook/implementing-slos/",
+    "case": "tcp"
+  },
+  {
+    "number": "05",
+    "title": "Capacity, redundancy and correlated failures",
+    "links": [
+      "L17",
+      "L20",
+      "K06",
+      "K07",
+      "K13",
+      "K08",
+      "K10"
+    ],
+    "reading": "https://sre.google/sre-book/addressing-cascading-failures/",
+    "case": "placement"
+  },
+  {
+    "number": "06",
+    "title": "Design SLIs, error budgets and useful alerts",
+    "links": [
+      "L24",
+      "K07",
+      "K17"
+    ],
+    "reading": "https://sre.google/workbook/alerting-on-slos/",
+    "case": "ledger"
+  },
+  {
+    "number": "07",
+    "title": "Cloud failure boundaries and recovery objectives",
+    "links": [
+      "L10",
+      "L23",
+      "K08",
+      "K12"
+    ],
+    "reading": "https://sre.google/sre-book/reliable-product-launches/",
+    "case": "cloud"
+  },
+  {
+    "number": "08",
+    "title": "Release engineering, canaries and safe rollback",
+    "links": [
+      "L17",
+      "K04",
+      "K13",
+      "K22",
+      "K20"
+    ],
+    "reading": "https://sre.google/workbook/canarying-releases/",
+    "case": "release"
+  },
+  {
+    "number": "09",
+    "title": "Bound concurrency and propagate cancellation",
+    "links": [
+      "L16",
+      "C28",
+      "K09",
+      "K17"
+    ],
+    "reading": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+    "case": "serve"
+  },
+  {
+    "number": "10",
+    "title": "Durable effects, retries and restoration",
+    "links": [
+      "L23",
+      "K05",
+      "K12",
+      "K17"
+    ],
+    "reading": "https://sre.google/sre-book/data-integrity/",
+    "case": "replay"
+  },
+  {
+    "number": "11",
+    "title": "Capacity, burn rate and overload control",
+    "links": [
+      "L19",
+      "L20",
+      "K07",
+      "K17"
+    ],
+    "reading": "https://sre.google/sre-book/handling-overload/",
+    "case": "capacity"
+  },
+  {
+    "number": "12",
+    "title": "Lead an incident and verify recovery",
+    "links": [
+      "L17",
+      "L24",
+      "K16",
+      "K17",
+      "K23"
+    ],
+    "reading": "https://sre.google/workbook/incident-response/",
+    "case": "incident"
+  }
+]

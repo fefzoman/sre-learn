@@ -1,0 +1,8 @@
+<p>Three replicas on one failure domain can disappear together. Determine what must continue after losing a process, a node or a shared dependency. Count independent placement options and remaining useful capacity. A replica count describes desired state. It cannot tell you whether a surge Pod will fit.</p>
+<h2>Resource fragmentation</h2>
+<p>Two nodes each have 900m free CPU. A Pod requests 600m. There is 1800m in aggregate, yet only two replicas fit because a single Pod must fit on one node. A rolling update requiring a third concurrent replica stalls. With 1200m and 900m free there are three slots. This simple model ignores memory, volume locality, affinity and existing quotas. Recover those dimensions when the scheduler disagrees with the model.</p>
+<h2>Quantify dependency risk</h2>
+<p>Two serial dependencies with independent availability 99.9% each give 0.999 × 0.999 = 99.8001% for a path requiring both. Two redundant paths would appear much stronger if either could handle all traffic independently. Shared DNS, an identity provider, a database or the physical VM invalidates that assumption. Write down common causes before assigning a reliability number.</p>
+<p>A disruption budget constrains eligible voluntary evictions. It cannot supply spare resources or prevent an unexpected machine loss. Local Minikube nodes share a machine, so a node drill only tests a subset of real failure modes.</p>
+<h2>Decision exercise</h2>
+<p>A rollout stalls with healthy old replicas. Deleting one may unblock placement at the expense of serving capacity. Compare creating headroom, reducing surge and accepting reduced availability against the service objective. Measure demand before trading availability.</p>

@@ -1,0 +1,9 @@
+<p>Calculate the expected slots before running the model. In K06 use an isolated clean multi-node profile. Inspect allocatable resources and scheduled requests. Attempt one deliberately oversized request in a disposable namespace. Do not drain your storage profile.</p>
+<pre><code class="language-bash">python3 homelabs/operations/lab.py placement
+minikube profile list
+# After creating your own clean profile per the handbook
+kubectl --context=fleet-drain get nodes
+kubectl --context=fleet-drain describe nodes
+</code></pre>
+<h2>Evidence and interpretation</h2>
+<p>Expected slots are 2, 3 and 2. The last case concentrates all capacity on one survivor. Save a scheduler event and record an additional constraint omitted from the model. Remove only your exercise workload and restore the original scheduling state.</p>

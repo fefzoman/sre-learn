@@ -1,0 +1,42 @@
+html { scroll-behavior:auto; }
+.course-progress, .links { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; }
+.course-progress a, nav .group { font-size:.75rem; }
+progress { width:7rem; accent-color:var(--green); }
+#course-menu a:not([data-week]) { padding-left:.7rem; }
+#course-menu .group { padding:.8rem .7rem .2rem; }
+#course-menu a.passed span::after { content:" ✓"; }
+#menu, .paper { display:none; }
+html.enhanced article:not(.active) { display:none; }
+.hero { padding-bottom:1.5rem; }
+.lab h2:not(:first-of-type) { font-size:1.35rem; margin:1.5rem 0 .75rem; }
+.sample, .months { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-3); }
+.sample div, .months a { background:var(--card); border:1px solid var(--line); border-radius:var(--radius-md); padding:var(--space-4); }
+.sample span, .sample b, .months strong { display:block; font-family:var(--mono); }
+.sample span { font-size:.75rem; color:var(--muted); }
+.sample em { color:var(--orange); font-style:normal; }
+.months { grid-template-columns:repeat(3,minmax(0,1fr)); margin:1.5rem 0 2.5rem; }
+.months a { text-decoration:none; }
+.ref { text-decoration:none; }
+.obj-steps { padding-left:1.5rem; }
+.obj-steps li { padding-left:.4rem; margin-block:var(--space-3); }
+.obj-steps li::marker { color:var(--green); font-weight:650; }
+select, textarea { font:inherit; color:var(--ink); border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--card); padding:.5rem; }
+textarea { width:100%; display:block; min-height:6rem; margin-top:.65rem; }
+#list { margin-top:1rem; }
+#list a { display:block; padding:.45rem .7rem; border-bottom:1px solid var(--line); }
+#message { color:var(--orange); }
+@media (max-width:760px) {
+  .site-header { gap:.5rem; }
+  .course-progress progress { display:none; }
+  .sample, .months { grid-template-columns:1fr; }
+  html.enhanced #menu { display:block; }
+  html.enhanced aside:not(.show) nav { display:none; }
+  aside { margin-bottom:.5rem; }
+}
+@media print {
+  html.enhanced article:not(#settings) { display:block; }
+  article { break-before:page; }
+  #home { break-before:auto; }
+  .end, .record textarea, .record select, #settings, #resume { display:none; }
+  .paper { display:block; white-space:pre-wrap; }
+}

@@ -1,0 +1,16 @@
+<p>Inspect the six-window ledger. Start the server in a separate terminal, then fetch its fixed snapshot. The gauges describe a closed set. Do not apply rate() to these gauges. Edit a scratch copy of baseline() to deliver the third window exactly at its deadline.</p>
+<pre><code class="language-bash">python3 homelabs/operations/lab.py ledger
+python3 homelabs/operations/lab.py serve
+# Terminal B
+curl -fsS http://127.0.0.1:8765/metrics
+</code></pre>
+<h2>Evidence and interpretation</h2>
+<p>Recover 4 good, 1 invalid and 1 missing. A value at the exclusive deadline is late if otherwise correct. Stop the observer and show the difference between a failed scrape and a zero count. Draft an alert with an owner, suspected impact, immediate action and clear condition.</p>
+<h2>Live extension · Prometheus on the same VM</h2>
+<p>Use a local Prometheus binary and promtool. Start the observer first. In a second terminal at the repository root, check the configuration and use an isolated local data directory. Keep the server and observer on the same host loopback interface. A container's own loopback has a different meaning.</p>
+<pre><code class="language-bash">promtool check rules homelabs/metrics/rules.yml
+promtool check config homelabs/metrics/prometheus.yml
+store=$(mktemp -d) || exit 1
+prometheus --config.file=homelabs/metrics/prometheus.yml --storage.tsdb.path=&quot;$store&quot; --web.listen-address=127.0.0.1:9090
+</code></pre>
+<p>Open the local Prometheus expression browser. Query <code>lab:delivery_good_fraction</code>, <code>up{job=&quot;batch-observer&quot;}</code> and <code>ALERTS{alertstate=&quot;firing&quot;}</code>. Allow for scraping, evaluation and the configured hold period. Expect a fraction near 0.667 and a missing-window alert. Stop the Python observer, wait for the separate unreachable alert and record the transition. Restart the observer, then stop both processes. The synthetic missing window stays missing across restarts. These rules exercise local alert state without paging anyone.</p>

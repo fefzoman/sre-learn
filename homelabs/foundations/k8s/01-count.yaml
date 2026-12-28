@@ -1,0 +1,71 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: count-good
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+      - name: app
+        image: month-one:v1
+        imagePullPolicy: Never
+        command:
+        - sh
+        - -c
+        - exec /opt/lab/count < /data/good.txt
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: count-short
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+      - name: app
+        image: month-one:v1
+        imagePullPolicy: Never
+        command:
+        - sh
+        - -c
+        - exec /opt/lab/count < /data/short.txt
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: count-duplicate
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+      - name: app
+        image: month-one:v1
+        imagePullPolicy: Never
+        command:
+        - sh
+        - -c
+        - exec /opt/lab/count < /data/duplicate.txt
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false

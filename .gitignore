@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+homelabs/foundations/bin/
+homelabs/observer/observer
+**/.terraform/
+*.tfstate*
+*.tfplan
+.env*
+*.pem
+*.key
+kubeconfig*
+local-evidence/
+*-progress.json

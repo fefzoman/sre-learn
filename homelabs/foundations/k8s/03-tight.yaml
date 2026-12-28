@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: tight
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+      - name: app
+        image: month-one:v1
+        imagePullPolicy: Never
+        command:
+        - /opt/lab/pressure
+        - mem
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false
+        resources:
+          requests:
+            memory: 8Mi
+            cpu: 50m
+          limits:
+            memory: 16Mi
+            cpu: 500m

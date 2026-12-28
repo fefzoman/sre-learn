@@ -1,0 +1,25 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: delivery
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+      - name: app
+        image: month-one:v1
+        imagePullPolicy: Never
+        command:
+        - sh
+        - -c
+        - |-
+          wget -T 4 -O /tmp/input http://web/batch.txt || exit 3
+          exec /opt/lab/check /tmp/input
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false

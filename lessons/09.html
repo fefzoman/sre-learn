@@ -1,0 +1,8 @@
+<p>If an observer waits indefinitely on a dependency, a single unhealthy source can silence every subsequent check. Give each logical operation a total deadline and bound the number of concurrent operations. Cancellation is part of normal control flow. A timed-out observer must release its connections and avoid reporting a successful check.</p>
+<h2>Account for waiting work</h2>
+<p>Little’s law relates average work in the system, arrival rate and average time in a stable system. At 40 requests per second and 250 ms average duration, about 10 requests are in flight on average. At 2 seconds, the same offered rate would require about 80. A 20-worker limit prevents unbounded simultaneous work but a queue still needs a ceiling, a deadline and an overload policy. The average is not a safe maximum during bursts.</p>
+<p>The sample Go probe limits the body size and gives the whole request a two-second context. It rejects redirects and inspects exact lines. Its timeout verdict groups several transport errors. To investigate, preserve the stage and elapsed time in logs. Add low-cardinality labels to metrics. Keep the interval ID in the trace.</p>
+<h2>Pick the right abstraction</h2>
+<p>A request that succeeds after the caller’s deadline may still have caused an effect. Canceling an HTTP request cannot prove the server rolled back a write. Combine cancellation with idempotency and an explicit status check before retrying a side-effecting request.</p>
+<h2>Decision exercise</h2>
+<p>Would you retry an invalid body? A known schema mismatch needs correction. For a transient read timeout, attempt a retry only if the operation is safe, the deadline allows it and the failure budget for retries has capacity.</p>

@@ -1,0 +1,9 @@
+<p>Predict exit statuses for good, short and duplicate inputs. Compile the starter. Write one sentence that would make the original implementation correct, then rewrite it to match the downstream reader.</p>
+<pre><code class="language-bash">make -C homelabs/foundations bin/count
+for f in homelabs/foundations/data/*.txt; do
+  homelabs/foundations/bin/count &lt; &quot;$f&quot;
+  printf '%s exit=%s\n' &quot;$f&quot; &quot;$?&quot;
+done
+</code></pre>
+<h2>Evidence and interpretation</h2>
+<p>The duplicate fixture passes the line count and violates membership. Run the first cluster lab in foundations.html to compare process, container and Job statuses. Keep a separate result for each layer. Your decision record must identify who supplies the expected IDs.</p>

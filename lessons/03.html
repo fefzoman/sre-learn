@@ -1,0 +1,9 @@
+<p>A reporting request times out at the edge after 800 ms. The worker finishes successfully after 914 ms. Its timing record assigns 903 ms to opening input. Increasing CPU is a weak first response. Only 11 ms remain outside the observed wait. Start with the input path, then check whether the measurements describe the same request and use comparable clocks.</p>
+<h2>Allocate a deadline</h2>
+<p>A deadline is the last instant at which a result is useful. A timeout bounds one wait. With 800 ms total, 100 ms already spent and 50 ms reserved for returning an error, the next dependency has at most 650 ms. Starting two new 500 ms attempts sequentially cannot fit. Pass remaining time downward and cancel work that no longer has a useful consumer, except where consistency requires completing or rolling back a transaction.</p>
+<h2>Shutdown is a protocol</h2>
+<p>On a termination request stop taking work, resolve the active unit, publish only a verified result and exit within the remaining grace. A five-second unit plus two seconds of flush work and a three-second pre-stop step already consumes ten seconds. A 15-second allowance leaves five seconds of margin. Measure the slow path and account for work still routed during termination. A single process can stop cleanly while another replica starts the same batch, so retain the idempotency key.</p>
+<h2>Interpret evidence</h2>
+<p>Exit 137 is compatible with a kill signal. It does not identify the initiator. Correlate the termination reason, cgroup events, workload budget and the timeline. CPU throttling may increase latency with unchanged checksums and no restart. Treat an unavailable counter as missing evidence.</p>
+<h2>Decision exercise</h2>
+<p>Which test distinguishes scheduling delay from time spent opening a file? Compare the intended schedule and process start first. Then measure the open call inside that attempt. Align both to one batch ID.</p>

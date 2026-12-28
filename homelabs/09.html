@@ -1,0 +1,11 @@
+<p>Run the loopback server from week 6 in terminal A. Use the Go module in terminal B. Inspect both implementations of the three-ID check. Then add a worker pool with four workers, a bounded input channel and a shared context in your own branch.</p>
+<pre><code class="language-bash">python3 homelabs/operations/lab.py serve
+# Terminal B
+cd homelabs/observer
+go test -v ./...
+go test -race ./...
+go run . http://127.0.0.1:8765/good
+go run . http://127.0.0.1:8765/duplicate
+</code></pre>
+<h2>Evidence and interpretation</h2>
+<p>The invalid body produces a rejected verdict. Demonstrate that the timeout test finishes and that your extension never exceeds four concurrent handlers. The sample is a single request probe. Preserve separate results for the added concurrency work and any unsupported race-detector platform.</p>

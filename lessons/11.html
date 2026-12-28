@@ -1,0 +1,9 @@
+<p>A backlog is an amount of unfinished work. Recovery requires useful completion rate above arrival rate. For 1,200 queued items, 40 new items per second and 50 useful completions per second, the spare rate is 10 and the ideal drain time is 120 seconds. At 40 completions per second the backlog never shrinks. Count unique successful outputs rather than retry attempts.</p>
+<h2>Add the cost of delay</h2>
+<p>If the service initially completes 30 per second for a 60-second scale-out delay, 600 more items accumulate. At 50 per second afterward it takes another 180 seconds to clear 1,800 items. Total recovery is 240 seconds. Doubling worker count cannot rescue a saturated database if connections are the limiting resource. Reduce in-flight demand or isolate an overloaded dependency before adding replicas.</p>
+<h2>Choose an overload policy</h2>
+<p>Reject work early when the caller can retry safely and bounded admission is necessary. Queue it only when waiting still fits its deadline. Reserve capacity for recovery and avoid synchronized retries through capped backoff with jitter. Three layers each making three total attempts can issue 27 leaf calls for a single request. Place retry ownership at a deliberate boundary.</p>
+<h2>Relate performance to risk</h2>
+<p>A single monthly objective can conceal a concentrated outage. Compare a long window with a short window to ask both whether the service has spent material budget and whether the failure continues. Separate a page requiring immediate action from a ticket for longer-term capacity. When a 99.5% objective over 4,320 windows has 21 failures, there is no room for another whole failure. The next miss crosses the threshold.</p>
+<h2>Decision exercise</h2>
+<p>The model predicts 120 seconds while observations show 240. Investigate startup delay and actual useful completion rate before changing the queue. Repeat the same offered load after one change and report the error in the prediction.</p>

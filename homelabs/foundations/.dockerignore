@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!Makefile
+!src/
+!src/*.c
+!data/
+!data/*.txt

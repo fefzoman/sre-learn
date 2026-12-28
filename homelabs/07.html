@@ -1,0 +1,8 @@
+<p>Predict the first failed step in the model. Create a table for principal, route, resource, action, key and audit evidence. Run Terraform’s local contract tests when available. Change the input prefix, then isolate the failed validation.</p>
+<pre><code class="language-bash">python3 homelabs/operations/lab.py cloud
+terraform -chdir=homelabs/platform init -backend=false
+terraform -chdir=homelabs/platform validate
+terraform -chdir=homelabs/platform test
+</code></pre>
+<h2>Evidence and interpretation</h2>
+<p>The nominal path succeeds, the timeout model stops at routing and the last case stops at key authorization. The Terraform exercise uses local values with no provider. Add an AWS module design and a list of live tests still required. No cloud resources are created by these commands.</p>

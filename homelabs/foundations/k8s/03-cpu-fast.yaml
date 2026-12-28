@@ -1,0 +1,33 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cpu-fast
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+      - name: app
+        image: month-one:v1
+        imagePullPolicy: Never
+        command:
+        - sh
+        - -c
+        - |-
+          cat /sys/fs/cgroup/cpu.stat || true
+          time /opt/lab/pressure cpu || exit 2
+          cat /sys/fs/cgroup/cpu.stat || true
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false
+        resources:
+          requests:
+            memory: 8Mi
+            cpu: 50m
+          limits:
+            memory: 96Mi
+            cpu: '1'

@@ -1,0 +1,19 @@
+groups:
+  - name: closed_window_exercise
+    rules:
+      - record: lab:delivery_good_fraction
+        expr: sum(batch_verdicts{job="batch-observer",verdict="good"}) / sum(batch_windows{job="batch-observer"})
+      - alert: LabObserverUnreachable
+        expr: up{job="batch-observer"} == 0 or absent(up{job="batch-observer"})
+        for: 30s
+        labels:
+          severity: exercise
+        annotations:
+          summary: "Check the loopback observer before interpreting its batch data."
+      - alert: LabMissingWindow
+        expr: (batch_verdicts{job="batch-observer",verdict="missing"} > 0) and on(job,instance) (up{job="batch-observer"} == 1)
+        for: 20s
+        labels:
+          severity: exercise
+        annotations:
+          summary: "Reconcile missing intervals against the independent test schedule."

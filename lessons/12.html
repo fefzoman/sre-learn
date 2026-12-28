@@ -1,0 +1,10 @@
+<p>An incident starts when users are affected, which can precede detection. Keep impact start, detection, mitigation, restoration and final reconciliation as different events. A green deployment can coincide with missing historical data. Communicate what has been verified and the next update time while the cause remains uncertain.</p>
+<h2>Assign responsibility</h2>
+<p>Use an incident lead to set priorities, an operator to make controlled changes and a communicator to maintain updates. In a solo drill explicitly switch roles and record decisions before acting. Declare severity from affected consumers, data integrity and time sensitivity. Protect evidence, then choose a reversible mitigation. Pause publication when continued writes could expand corruption.</p>
+<h2>Investigate competing explanations</h2>
+<p>An unhealthy downstream dependency and invalid input can happen together. Ask what each hypothesis predicts. A saturated database pool explains a waiting writer. It cannot explain duplicated IDs in an already published file by itself. Split the investigation. Avoid claiming that the last deployment caused both symptoms solely because it preceded them.</p>
+<h2>Define recovery</h2>
+<p>Prove both the ability to deliver new data and the repair of affected intervals. Reconcile each original key, inspect downstream visibility and wait for two consecutive correct new windows. Keep late recoveries in the historical error budget. Compare actual recovery duration with the objective and document what the observer could not see.</p>
+<p>A blameless review describes how information and system behavior made decisions reasonable at the time. Each corrective action needs an owner, a due date and a test that could disprove the fix. “Be more careful” has no test. “Reject a duplicate in the release gate and rehearse rollback every month” does.</p>
+<h2>Decision exercise</h2>
+<p>What can you tell a consumer at 09:21? Name both affected intervals, state whether the data is safe to use, describe mitigation underway and promise a specific next update. Leave unverified causality out of the message.</p>

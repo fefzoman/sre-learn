@@ -1,0 +1,7 @@
+<p>Run the fixture tests and independently capture duplicate diagnostics. Draw a table showing the file name, inode, Pod UID and claim UID before and after the week 2 storage lab. Add a stale but otherwise valid file as a negative control.</p>
+<pre><code class="language-bash">make -C homelabs/foundations test
+homelabs/foundations/bin/check homelabs/foundations/data/duplicate.txt
+echo &quot;$?&quot;
+</code></pre>
+<h2>Evidence and interpretation</h2>
+<p>Expect the checker to return 1 with both offending IDs. The stale file can still pass. Specify the independent timestamp and interval comparison needed to close that gap. Retain evidence of the previous valid result after failed publication.</p>

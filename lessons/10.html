@@ -1,0 +1,8 @@
+<p>A worker commits a row, then crashes before acknowledging the queue message. The replacement receives the work again. Acknowledging first risks silent loss if the database write fails. Committing first can cause redelivery. Put the business effect and its completion record inside one transaction and make the logical key unique. A receiver must distinguish identical replay from changed content.</p>
+<h2>What is actually atomic?</h2>
+<p>The transaction can cover rows in a single database. A separate broker, webhook or e-mail provider lies outside that boundary. A transactional outbox records the intent durably alongside the result. A dispatcher can still send twice after a lost acknowledgement. Make the receiving operation idempotent or reconcile duplicates explicitly.</p>
+<p>A lease prevents healthy workers from claiming the same item at once. If a paused worker resumes after its lease expires, a newer worker may already own it. Compare a fencing token or current version in the write transaction to reject stale owners. A timer by itself cannot enforce exclusive writes.</p>
+<h2>Restore against an independent truth</h2>
+<p>The lab snapshots eight committed records, adds two more and retries three. Restoring the file into a clean database should initially leave two gaps. Obtain the missing keys from an independent manifest, replay just those keys and reconcile both amounts and identities. Matching totals can conceal one missing record offset by another duplicate.</p>
+<h2>Decision exercise</h2>
+<p>What happens if you restore to the latest point after a corrupt release? The restore may reproduce the corruption. Select a known-good point and replay only validated inputs. Confirm both downstream correctness and measured recovery time.</p>

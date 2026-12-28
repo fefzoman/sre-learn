@@ -1,0 +1,144 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: batches
+data:
+  duplicate.txt: |
+    101
+    102
+    102
+  good.txt: |
+    101
+    102
+    103
+  short.txt: |
+    101
+    102
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: check-good
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+      - name: app
+        image: month-one:v1
+        imagePullPolicy: Never
+        command:
+        - /opt/lab/check
+        - /batch/good.txt
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false
+        volumeMounts:
+        - name: input
+          mountPath: /batch
+          readOnly: true
+      volumes:
+      - name: input
+        configMap:
+          name: batches
+          defaultMode: 292
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: check-short
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+      - name: app
+        image: month-one:v1
+        imagePullPolicy: Never
+        command:
+        - /opt/lab/check
+        - /batch/short.txt
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false
+        volumeMounts:
+        - name: input
+          mountPath: /batch
+          readOnly: true
+      volumes:
+      - name: input
+        configMap:
+          name: batches
+          defaultMode: 292
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: check-duplicate
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+      - name: app
+        image: month-one:v1
+        imagePullPolicy: Never
+        command:
+        - /opt/lab/check
+        - /batch/duplicate.txt
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false
+        volumeMounts:
+        - name: input
+          mountPath: /batch
+          readOnly: true
+      volumes:
+      - name: input
+        configMap:
+          name: batches
+          defaultMode: 292
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: check-unreadable
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+      - name: app
+        image: month-one:v1
+        imagePullPolicy: Never
+        command:
+        - /opt/lab/check
+        - /batch/good.txt
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false
+        volumeMounts:
+        - name: input
+          mountPath: /batch
+          readOnly: true
+      volumes:
+      - name: input
+        configMap:
+          name: batches
+          defaultMode: 256

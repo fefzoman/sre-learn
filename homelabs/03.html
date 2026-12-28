@@ -1,0 +1,6 @@
+<p>Run a bounded CPU sample and the worker integration test. Use a private directory for manual worker runs because the worker replaces result.txt. Apply the separate limited Jobs from week 3 only in your disposable profile.</p>
+<pre><code class="language-bash">make -C homelabs/foundations test
+homelabs/foundations/bin/pressure cpu
+</code></pre>
+<h2>Evidence and interpretation</h2>
+<p>Show one completed unit after mid-unit TERM and no subsequent unit. In the cluster comparison demand a time series or counter delta for a CPU claim. A missing observation is a legitimate blocked result.</p>

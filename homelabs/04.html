@@ -1,0 +1,10 @@
+<p>Start the synthetic HTTP service in terminal A. Run the remaining lines in terminal B. Compare a connected socket, the HTTP status and the independent validation verdict. Stop the server with Ctrl+C.</p>
+<pre><code class="language-bash">python3 homelabs/operations/lab.py serve
+# Terminal B
+make -C homelabs/foundations all
+timeout 5 homelabs/foundations/bin/tcp 127.0.0.1 8765
+curl -i http://127.0.0.1:8765/duplicate
+curl -fsS http://127.0.0.1:8765/duplicate | homelabs/foundations/bin/check
+</code></pre>
+<h2>Evidence and interpretation</h2>
+<p>The final pipeline is a demonstration of bad content on a successful fetch. For a real check, fetch to a fresh temporary path and test curl’s status before invoking the checker. Complete the five-fault matrix in foundations.html and include one disconfirming observation per diagnosis.</p>

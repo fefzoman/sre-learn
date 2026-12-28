@@ -1,0 +1,12 @@
+<p>Run the local SQLite experiment. Inspect the transaction and snapshot in lab.py. Move the backup earlier by one record in a scratch branch. Predict the missing IDs before execution. Repeat the scenario against the K17 PostgreSQL design when ready.</p>
+<pre><code class="language-bash">python3 homelabs/operations/lab.py replay
+python3 -m unittest discover -s tests -v
+</code></pre>
+<h2>Evidence and interpretation</h2>
+<p>Expect three replays, one conflict, missing IDs 9 and 10 before repair, ten restored results and a total of 550. The local exercise models redelivery sequentially. It does not establish PostgreSQL lock semantics, broker durability or safety under concurrent claims.</p>
+<h2>Live extension · PostgreSQL reconciliation</h2>
+<p>Run the following in a disposable local database with psql configured for that database. Review the connection before starting. The script creates only temporary tables in one session and rolls back.</p>
+<pre><code class="language-bash">psql -X -c '\conninfo'
+psql -X -v ON_ERROR_STOP=1 -f homelabs/operations/ledger.sql
+</code></pre>
+<p>Expect missing keys 9 and 10, one changed amount for key 10, and ten rows totaling 550. In a working copy add one incorrect value just before the final assertion. Predict why the assertion fails even if the row count remains ten. This SQL exercise checks reconciliation. For an actual restore test, restore a dump of a throwaway database into a separately named empty database and compare the restored keys against the independently saved manifest. Record begin time, first readable result and first verified complete result. Never point a lab restore at the source.</p>

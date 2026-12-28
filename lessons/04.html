@@ -1,0 +1,15 @@
+<p>A black-box probe asks whether a user-visible operation succeeds. A white-box signal reports an internal state such as pool occupancy or a failed restart. Combine the two views. A backend can be healthy and unreachable, and a route can work while the returned data is invalid.</p>
+<h2>Separate five questions</h2>
+<ol class="obj-steps" data-object="steps" data-source="week-04-probe-order">
+<li>Resolve the expected name from the actual client namespace. Compare its answer with the Service.</li>
+<li>Check the selected endpoints and their readiness.</li>
+<li>Attempt TCP using the intended port.</li>
+<li>Issue the HTTP request with the correct hostname and protocol.</li>
+<li>Finally validate the returned batch against the independent manifest.</li>
+</ol>
+<p>Record the first failed step. Mark later checks as unevaluated when their prerequisites failed.</p>
+<p>A working Pod IP plus a failing Service suggests a difference between those paths. It does not uniquely identify kube-proxy. Compare selector, port mapping and ready EndpointSlices first. A direct application port forward skips the ingress controller, so it cannot prove a routing rule matched.</p>
+<h2>Monitor the golden signals</h2>
+<p>For each request class measure rate, errors, latency and saturation. Distinguish success latency from failure latency because a quick rejection can improve an overall average. On a data service add deadline misses and freshness. Keep dynamic identifiers in structured logs or traces. A time series per batch grows without a useful bound.</p>
+<h2>Decision exercise</h2>
+<p>The readiness path returns 200. The delivery URL returns 200 with a duplicate. Removing every replica from rotation cannot repair a shared invalid input. Hold publication of the bad interval, preserve the last verified report with an explicit age and correct the upstream cause.</p>

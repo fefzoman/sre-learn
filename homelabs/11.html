@@ -1,0 +1,7 @@
+<p>Calculate the answers by hand. Compare the two results and change service to 45. Use K07 B to measure a real scale-out and cooldown, then replace the model’s rates with the observed numbers in a separate worksheet.</p>
+<pre><code class="language-bash">python3 homelabs/operations/lab.py capacity --service 50 --bad 21
+python3 homelabs/operations/lab.py capacity --service 40 --bad 22
+python3 homelabs/operations/lab.py capacity --service 45 --bad 21
+</code></pre>
+<h2>Evidence and interpretation</h2>
+<p>Expect 120 seconds, no finite drain time and 240 seconds respectively. The 22-failure case breaches the SLO. Write the release decision, one exception for a reliability fix and a measurable condition for resuming normal changes.</p>
