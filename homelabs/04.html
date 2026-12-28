@@ -7,4 +7,57 @@ curl -i http://127.0.0.1:8765/duplicate
 curl -fsS http://127.0.0.1:8765/duplicate | homelabs/foundations/bin/check
 </code></pre>
 <h2>Evidence and interpretation</h2>
-<p>The final pipeline is a demonstration of bad content on a successful fetch. For a real check, fetch to a fresh temporary path and test curl’s status before invoking the checker. Complete the five-fault matrix in foundations.html and include one disconfirming observation per diagnosis.</p>
+<p>The final pipeline is a demonstration of bad content on a successful fetch. For a real check, fetch to a fresh temporary path and test curl’s status before invoking the checker. Complete the five-fault matrix below and include one disconfirming observation per diagnosis.</p>
+<h3>Commands and expected results · Network and delivery</h3>
+<p>In a fresh terminal start at the repository root. The following commands use the kit directory. Complete the profile checks in the course setup first.</p>
+<pre><code>cd homelabs/foundations</code></pre>
+<p>Start with exact bytes in C28, then compare the local Unix pair with a real Service connection. Use the kit client inside the lab. Its resolver, connect and check results are separate observations.</p><pre><code>(
+    cd ../../../c-learn || exit 1
+    make build/28_copy || exit 1
+    printf 'ABC\n' | ./build/28_copy | cmp - &lt;(printf 'ABC\n')
+    printf 'cmp status=%s\n' "$?"
+)
+kubectl --context=fleet create namespace m1-web
+kubectl --context=fleet -n m1-web apply -f k8s/04-site.yaml
+kubectl --context=fleet -n m1-web rollout status deployment/web --timeout=180s
+kubectl --context=fleet -n m1-web wait --for=condition=Ready pod/client --timeout=180s
+# Short shell function for this namespace only. Define it in each new terminal.
+month_web() { kubectl --context=fleet -n m1-web "$@"; }
+month_web get pods -o wide
+month_web get endpointslices -l kubernetes.io/service-name=web -o yaml
+month_web exec client -- nslookup web
+month_web exec client -- timeout 5 /opt/lab/tcp web 80
+month_web exec client -- wget -T 4 -SO- http://web/batch.txt
+month_web apply -f k8s/04-fetch.yaml
+month_web get jobs,pods
+month_web logs job/delivery</code></pre><p>The client lasts six hours. At the start of a later session, recreate only your finished client Pod, then reapply the baseline and wait for readiness. Preserve the earlier Job. Give each new Job a unique name in a working copy. A completed Job will not rerun just because input changed.</p><pre><code># Run one fault at a time. Observe before the corresponding repair.
+# A. Nonexistent Service name
+month_web exec client -- nslookup web-missing
+# B. Selector mismatch, then restore
+month_web patch svc web --type=merge -p '{"spec":{"selector":{"app":"no-backend"}}}'
+# Collect observations here.
+month_web patch svc web --type=merge -p '{"spec":{"selector":{"app":"web"}}}'
+# C. Wrong numeric target port, then restore
+month_web patch svc web --type=json -p '[{"op":"replace","path":"/spec/ports/0/targetPort","value":8081}]'
+# Collect observations here.
+month_web patch svc web --type=json -p '[{"op":"replace","path":"/spec/ports/0/targetPort","value":"http"}]'
+# D. Remove the readiness file. Wait for projected volume refresh.
+month_web patch configmap page --type=merge -p '{"data":{"ready":null}}'
+# Check Pod readiness, restart count and endpoints before restoring.
+month_web patch configmap page --type=merge -p '{"data":{"ready":"yes"}}'
+# E. With readiness restored, change only the contents.
+month_web patch configmap page --type=merge -p '{"data":{"batch.txt":"101\n102\n102\n"}}'
+# Repeat until the expected changed bytes actually arrive, then run a NEW Job.
+month_web exec client -- wget -T 4 -SO- http://web/batch.txt
+sed 's/name: delivery$/name: delivery-bad/' k8s/04-fetch.yaml | month_web create -f -
+# Wait for termination and capture logs before restoring the baseline.
+month_web logs job/delivery-bad
+month_web apply -f k8s/04-site.yaml
+# Confirm projected data is good and the backend is Ready before the final Job.
+sed 's/name: delivery$/name: delivery-restored/' k8s/04-fetch.yaml | month_web create -f -</code></pre><p>Use <code>kubectl get endpointslices</code> with readiness conditions. An address can remain listed while unusable. A failed request can surface as a timeout or a refusal. The table predicts layers, not an exact network error string. Verify your own dataplane.</p><div class="twrap"><table><tr><th>Condition</th><th>Name</th><th>Ready endpoints</th><th>Transport or HTTP</th><th>Content verdict</th></tr>
+<tr><td>Baseline</td><td>Resolves</td><td>One</td><td>200</td><td>Complete</td></tr>
+<tr><td>Missing name</td><td>Fails</td><td>Original Service unaffected</td><td>No connection to that name</td><td>Not evaluated</td></tr>
+<tr><td>Bad selector</td><td>Resolves</td><td>None selected</td><td>Service request fails</td><td>Not evaluated</td></tr>
+<tr><td>Bad port</td><td>Resolves</td><td>Ready, wrong port</td><td>No listener at target</td><td>Not evaluated</td></tr>
+<tr><td>Not ready</td><td>Resolves</td><td>No ready backend</td><td>Direct Pod may still serve data</td><td>Service path unavailable</td></tr>
+<tr><td>Duplicate</td><td>Resolves</td><td>One</td><td>200</td><td>Exit 1, missing 103</td></tr></table></div><p>For the edge exercise follow {{ref174}} separately. Confirm controller ownership and a route to the Service. Test the expected host and a nonmatching host through the controller. A direct application port-forward bypasses that test. Keep private keys and raw credentials outside both the notes and repositories.</p>

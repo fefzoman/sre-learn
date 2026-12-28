@@ -1,10 +1,29 @@
+<h2>Run the response as a series of decisions</h2>
+<p>During an incident the scarce resource is often shared attention. Three people restarting different components simultaneously can remove the only evidence that distinguished their hypotheses. Maintain a single live record. For every change write the current symptom, intended effect, owner, time limit and undo condition. Announce who can authorize a second change if the first one fails. In a solo exercise write the decision before switching from lead to operator.</p>
+<h3>Worked rehearsal · a delayed inventory report</h3>
+<p>Use a separate afternoon scenario to practice before the assessed morning case. A buyer must decide by 14:10. The reader still shows 13:50 data. The latest worker claims success. The shadow reader sees a current object at a different path. A publication configuration changed at 14:03. The configuration is a plausible explanation. It is still possible that the reader cached a valid old response.</p>
+<div class="table-scroll"><table><thead><tr><th>UTC</th><th>Evidence or action</th><th>Decision</th></tr></thead><tbody>
+<tr><td>14:10</td><td>Deadline missed for the 14:00 batch</td><td>Declare impact and mark the displayed data stale</td></tr>
+<tr><td>14:12</td><td>The independent reader alerts</td><td>Assign lead, operator and communications</td></tr>
+<tr><td>14:14</td><td>A direct read of the configured origin also returns old data</td><td>A browser cache alone cannot explain the symptom</td></tr>
+<tr><td>14:16</td><td>A verified earlier configuration points to the intended path</td><td>Pause promotion and restore that mapping for one reader</td></tr>
+<tr><td>14:19</td><td>The reader sees the exact expected 14:00 keys</td><td>Expand the fix and record the late repair</td></tr>
+<tr><td>14:19:50 and 14:29:50</td><td>Two new windows pass strictly before their deadlines</td><td>Close active response after verifying all affected readers</td></tr>
+</tbody></table></div>
+<p>Detection took two minutes after the first proven missed promise. A verified repair took nine minutes from that miss. Confidence in sustained recovery took another ten minutes and fifty seconds. The customer report should say which clock it uses. Neither the worker’s completion time nor the start of a rollback is a defensible end to impact without reader evidence.</p>
+<h3>Communicate under uncertainty</h3>
+<p>At 14:15 a useful draft reads “The 14:00 inventory update is late. The dashboard currently shows 13:50 stock. Please defer replenishment decisions. We are checking the publication path and will update by 14:25 UTC.” This gives a user a safe action. If the original deadline for an update arrives before the investigation finishes, publish a new draft with confirmed scope and the next time. Avoid promising an untested recovery estimate.</p>
+<h3>Design a review that changes the next incident</h3>
+<p>Ask what made the faulty mapping plausible. Perhaps the release test read the new path directly, while customers followed a stable alias. The deployment evidence was true within its boundary. Add a test through the same alias and an independent age check. Assign the release owner to demonstrate that a wrong mapping blocks promotion before the next rollout. Assign the on-call owner to replay the fault and measure detection delay next week. Close actions only when the regression evidence exists.</p>
+<h2>Run the assessment as a team of one</h2>
 <p>An incident starts when users are affected, which can precede detection. Keep impact start, detection, mitigation, restoration and final reconciliation as different events. A green deployment can coincide with missing historical data. Communicate what has been verified and the next update time while the cause remains uncertain.</p>
-<h2>Assign responsibility</h2>
+<h3>Assign responsibility</h3>
 <p>Use an incident lead to set priorities, an operator to make controlled changes and a communicator to maintain updates. In a solo drill explicitly switch roles and record decisions before acting. Declare severity from affected consumers, data integrity and time sensitivity. Protect evidence, then choose a reversible mitigation. Pause publication when continued writes could expand corruption.</p>
-<h2>Investigate competing explanations</h2>
+<h3>Investigate competing explanations</h3>
 <p>An unhealthy downstream dependency and invalid input can happen together. Ask what each hypothesis predicts. A saturated database pool explains a waiting writer. It cannot explain duplicated IDs in an already published file by itself. Split the investigation. Avoid claiming that the last deployment caused both symptoms solely because it preceded them.</p>
-<h2>Define recovery</h2>
+<h3>Define recovery</h3>
 <p>Prove both the ability to deliver new data and the repair of affected intervals. Reconcile each original key, inspect downstream visibility and wait for two consecutive correct new windows. Keep late recoveries in the historical error budget. Compare actual recovery duration with the objective and document what the observer could not see.</p>
 <p>A blameless review describes how information and system behavior made decisions reasonable at the time. Each corrective action needs an owner, a due date and a test that could disprove the fix. “Be more careful” has no test. “Reject a duplicate in the release gate and rehearse rollback every month” does.</p>
-<h2>Decision exercise</h2>
-<p>What can you tell a consumer at 09:21? Name both affected intervals, state whether the data is safe to use, describe mitigation underway and promise a specific next update. Leave unverified causality out of the message.</p>
+<h3>Check your reasoning</h3>
+<p>At 14:19, can you erase the miss and close the incident?</p>
+<details class="solution"><summary>Compare your answer</summary><p>The repaired result is usable but late. Preserve its original verdict. Tell users which reader has been verified and keep monitoring the others. Apply the agreed two-window recovery rule and separately track completion of preventive work.</p></details>

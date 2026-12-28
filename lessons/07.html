@@ -1,8 +1,27 @@
+<h2>Separate the live path from the recovery path</h2>
 <p>A local lab can prove a decision rule and still leave cloud behavior unknown. Start by writing down the path from a workload identity to a specific object. Separate service discovery, network path, identity, authorization, encryption permissions and application mapping. Verification becomes easier when each test changes only one premise.</p>
-<h2>Find the first missing dependency</h2>
+<h3>Find the first missing dependency</h3>
 <p>For a Pod reading an encrypted S3 object, ask which regional endpoint its name resolves to, what route and network controls apply, which role the application obtained, which object action and resource it requested and whether key access is permitted. An HTTP authorization response demonstrates a responding endpoint. It cannot by itself identify the failing policy or prove the intended role was used. Record a sanitized request identifier and the effective identity in authorized tests.</p>
 <p>A mock plan can catch a typo in a resource name and validate an expected prefix. It cannot establish effective policy evaluation, provider behavior or device reachability. Keep evidence from design review, local validation and a real account in separate columns.</p>
-<h2>RTO and RPO answer different questions</h2>
+<h3>RTO and RPO answer different questions</h3>
 <p>A recovery time objective bounds the intended service interruption. A recovery point objective bounds tolerable data loss measured back from failure. At 14:00 you lose a service with a usable snapshot at 13:35. Restoring by 14:12 reaches a 15-minute time objective if user validation finishes by then. The 25-minute potential loss misses a ten-minute point objective unless a replay source closes the gap. Measure the age of the recovered records after reconciliation.</p>
-<h2>Decision exercise</h2>
-<p>If a database snapshot and replay queue share the same failure domain, what restores the latest intervals? Identify an independent durable source, retention period and tested read path before promising the RPO.</p>
+<h2>Start with a recovery scenario</h2>
+<p>Suppose the compute cluster is healthy but the latest storage credentials cannot read the manifest. The application retries until its deadline. Replacing compute would reproduce exactly the same denial. Begin a dependency map at the consumer and work backward through publication, storage, identity, network and the source. Mark each edge as required immediately, deferrable or replaceable. A dashboard can display the last verified interval with an age warning. A settlement writer may have to stop entirely.</p>
+<p>Separate the data path that serves existing requests from the control path that creates replacements. A running replica might continue during a control-plane outage. Scaling out or rolling back may then be impossible. Ask which recovery step depends on the failed component. Keep a minimal offline runbook and a known-good manifest outside the system it repairs.</p>
+<h3>Budget the critical path</h3>
+<div class="table-scroll"><table><thead><tr><th>Recovery task</th><th>Duration</th><th>Must wait for</th></tr></thead><tbody>
+<tr><td>Detect and decide</td><td>3 min</td><td>Impact begins</td></tr>
+<tr><td>Restore store</td><td>8 min</td><td>Decision</td></tr>
+<tr><td>Prepare replacement workers</td><td>5 min</td><td>Decision</td></tr>
+<tr><td>Replay and reconcile</td><td>4 min</td><td>Both branches ready</td></tr>
+<tr><td>Verify from the reader</td><td>2 min</td><td>Reconciliation</td></tr>
+</tbody></table></div>
+<p>If the store and workers can be prepared in parallel, the forecast is 3 + max(8, 5) + 4 + 2 = 17 minutes. Adding the tasks serially gives 22. A 15-minute objective still fails even with perfect overlap. Reducing worker startup from five minutes to two saves nothing on the current critical path. Reducing store recovery to six minutes saves two. Test the assumption that worker initialization can proceed before the store is available.</p>
+<h3>Test actual data loss</h3>
+<p>The last snapshot is often earlier than the last recoverable write. Determine how far an independent log can advance the restored state. If a log segment is missing, later records may still exist while a contiguous prefix cannot be reconstructed. Report both the latest contiguous verified interval and specific outstanding keys. An empty backlog can also mean a queue was lost entirely.</p>
+<p>Estimate recovery point using the business timestamps of durable outputs after replay. If the failure occurs at 14:00 and the latest complete recoverable interval ends at 13:55, the observed gap is five minutes. If 13:30 is absent, disclose that historical gap too. Time since the most recent row alone can conceal it.</p>
+<h3>Compare investments</h3>
+<p>A cold rebuild minimizes idle cost and lengthens preparation. A warm standby shortens that step, while continuous replication can copy bad updates immediately. Preserve independently restorable history and rehearse a logical corruption case separately from a lost-node case.</p>
+<h3>Check your reasoning</h3>
+<p>The restore meets the time objective and row counts match, but one source is absent and another source is duplicated. Is the recovery complete?</p>
+<details class="solution"><summary>Compare your answer</summary><p>No. The validation condition was too weak. Compare the expected business keys with actual keys in both directions, verify amounts and spot-check the consumer path. Include this validation time in the measured interruption.</p></details>

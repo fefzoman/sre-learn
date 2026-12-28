@@ -10,3 +10,5 @@ python3 -m unittest discover -s tests -v
 psql -X -v ON_ERROR_STOP=1 -f homelabs/operations/ledger.sql
 </code></pre>
 <p>Expect missing keys 9 and 10, one changed amount for key 10, and ten rows totaling 550. In a working copy add one incorrect value just before the final assertion. Predict why the assertion fails even if the row count remains ten. This SQL exercise checks reconciliation. For an actual restore test, restore a dump of a throwaway database into a separately named empty database and compare the restored keys against the independently saved manifest. Record begin time, first readable result and first verified complete result. Never point a lab restore at the source.</p>
+<h3>Transfer to the running pipeline</h3>
+<p>Open {{Kcap}} and follow its reference recovery drill in a dedicated profile. Use the reference’s own ten amounts and retry three IDs. The reference needs Kubernetes 1.32+ and CSI storage. Its amounts 1 through 10 total 55. The SQLite amounts 10 through 100 total 550. Both represent ten effects. Restart the worker and verify both an identical retry and a conflicting value. Track elapsed time through the consumer read.</p>

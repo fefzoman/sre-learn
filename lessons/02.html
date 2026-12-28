@@ -1,9 +1,28 @@
+<h2>Choose the unit before writing the query</h2>
+<p>An API request, a worker attempt and a scheduled delivery are three different populations. For this service choose one opportunity per source per UTC interval. Construct the expected keys from the schedule first. Join observations onto that list. An inner join silently removes missing results. A left join preserves them, but counting joined rows directly can still inflate the denominator when there are several attempts. Reduce evidence to one decision per key before aggregating.</p>
+<p>An indicator specification explains what counts as good. An implementation explains which table, probe or log represents that rule. Changing a storage engine should leave the specification intact. Test the implementation with a known ledger every time the collection path changes.</p>
+<h3>Work one hour by hand</h3>
+<div class="table-scroll"><table><thead><tr><th>Start UTC</th><th>Reader evidence</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>08:00</td><td>Exactly the expected records at 08:03</td><td>Good</td></tr>
+<tr><td>08:10</td><td>Two failed attempts, one correct publication at 08:18</td><td>Good</td></tr>
+<tr><td>08:20</td><td>One ID repeated at 08:21</td><td>Invalid</td></tr>
+<tr><td>08:30</td><td>Correct at exactly 08:40</td><td>Late under an exclusive deadline</td></tr>
+<tr><td>08:40</td><td>Healthy observer, no publication</td><td>Missing</td></tr>
+<tr><td>08:50</td><td>Correct at 08:55</td><td>Good</td></tr>
+</tbody></table></div>
+<p>Three of six intervals meet the contract. Three of five observed publications meet it. The second fraction is higher because it excludes the absent delivery. Changing the deadline from strictly before to at or before changes another verdict. Record the choice and its timezone in the specification. A retrospective change made only after seeing the misses makes comparisons unreliable.</p>
+<p>The executable six-window fixture deliberately has a different fourth row. Its correct output arrives early. Predict how this changes the numerator, run the ledger, then move that time to the boundary. The fixture evaluates supplied timestamps. A live implementation also needs evidence that no earlier version was exposed to readers.</p>
+<h3>Silence is ambiguous</h3>
+<p>An observer outage can hide a successful publication. Distinguish a missing output with healthy coverage from an interval whose evidence is unavailable. If the 08:40 observer failed, the known outcomes would be three good, two bad and one unknown. Report coverage of 5/6 and a possible success range from 3/6 to 4/6. Decide in advance whether unknowns consume budget provisionally. Keep a reconciliation trail when late evidence resolves them. A missing measurement must never silently improve the score.</p>
+<p>A per-window indicator weights each opportunity equally. A per-record indicator emphasizes large batches. One missed delivery of ten records and one successful delivery of 990 records gives 50% by window and 99% by record. Both are arithmetically correct. The appropriate primary measure depends on whether the user needs a complete file or values each record independently.</p>
+<h2>Protect the properties the indicator assumes</h2>
 <p>A consumer can read the same data twice, read half of a file, or read a valid file from yesterday. Each problem calls for a different invariant. Define identity, visibility and freshness before writing a recovery script.</p>
-<h2>Three guarantees</h2>
+<h3>Three guarantees</h3>
 <p><strong>Identity</strong> belongs to the logical operation. A useful batch key is the source and scheduled UTC interval. A retry gets a new attempt identifier and retains that key. Store enough of the normalized payload to recognize a conflicting repeat. Ignoring every duplicate key would conceal changed amounts.</p>
 <p><strong>Visibility</strong> describes what readers may observe. For the local file exercise, write a complete temporary file in the destination directory, check all errors and rename after validation. A fresh open sees the old or new name target. A reader holding a descriptor can still read the old inode. Atomic name replacement alone makes no guarantee about persistence after power loss. Durable writes and metadata recovery need explicit design and testing.</p>
 <p><strong>Freshness</strong> compares the scheduled interval with the published identity. A report can contain exactly the expected three IDs and still be stale. The small checker tests content only. Add interval identity to the ledger before reporting a delivery SLI.</p>
-<h2>Decide what to automate</h2>
+<h3>Decide what to automate</h3>
 <p>An operator spends 12 minutes repeating a recovery eight times each week. A testable replay tool costs six hours to build and 15 minutes each week to maintain. Net time saved is 81 minutes a week. The simple break-even is 360 / 81, about 4.4 weeks. Include the risk of automating a dangerous action. Start with a dry run listing eligible keys, refuse conflicting payloads and bound the number of retries. Routine manual work that scales with volume is a useful toil candidate.</p>
-<h2>Decision exercise</h2>
-<p>A batch with key A and amount 500 was committed. A retry arrives for A with amount 550. Should the worker overwrite? Quarantine the conflict and ask for an explicit correction workflow. An identical replay can return the existing result.</p>
+<h3>Check your reasoning</h3>
+<p>The only file visible by 08:10 contains the expected three IDs but the interval field says 07:50. What do you count?</p>
+<details class="solution"><summary>Compare your answer</summary><p>The 08:00 key has no valid delivery. Identify the stale publication as diagnostic evidence. Check the producer key, publisher and cache. Do not award two successes to the prior interval. An ID-only program cannot answer this question without independent interval metadata.</p></details>

@@ -1,6 +1,6 @@
 # Month one • Linux, C and Kubernetes
 
-Open [the foundations guide](../../foundations.html). It includes the repository review, 24 study days, the four lab command sheets and the final assessment. Expand each green lab section for the actual commands. To read the lesson pages in a browser, keep the sre-learn directory beside your linux, c-learn and k8s-learn directories and select **Local lessons**. GitHub source links point at the reviewed commits. The three original repositories are separate.
+Open [chapter 01](../../CURRICULUM.md#week-01) on GitHub or open the local index.html in your browser. Each of the first four chapters includes six study days, the command sheet and an assessment. Use Progress to choose local lessons and export one backup.
 
 ## Start on Linux
 

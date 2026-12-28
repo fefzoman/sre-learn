@@ -4,3 +4,42 @@ homelabs/foundations/bin/pressure cpu
 </code></pre>
 <h2>Evidence and interpretation</h2>
 <p>Show one completed unit after mid-unit TERM and no subsequent unit. In the cluster comparison demand a time series or counter delta for a CPU claim. A missing observation is a legitimate blocked result.</p>
+
+<h3>Test the budget boundary</h3>
+<pre><code class="language-bash">python3 homelabs/operations/lab.py capacity --bad 21
+python3 homelabs/operations/lab.py capacity --bad 22</code></pre>
+<p>Compare the within_slo flags. The program reports remaining whole windows. Calculate the fractional balance alongside it. Leave the queue model for week 11.</p>
+<h3>Commands and expected results · Limits and shutdown</h3>
+<p>In a fresh terminal start at the repository root. The following commands use the kit directory. Complete the profile checks in the course setup first.</p>
+<pre><code>cd homelabs/foundations</code></pre>
+<p>Use the independent worker model to isolate shutdown behavior. It writes a simulated result to its own working directory and renames it after a bounded unit. It does not call the checker or persist reports across Pod replacement. Test in a fresh directory.</p><pre><code>make bin/worker
+worker="$PWD/bin/worker"
+(
+    dir=$(mktemp -d) || exit 1
+    cd "$dir" || exit 1
+    "$worker" 2&gt;events &amp;
+    pid=$!
+    sleep 1
+    kill -TERM "$pid"
+    wait "$pid"
+    cat events result.txt
+)
+minikube stop -p fleet
+minikube start -p core
+kubectl --context=core create namespace m1-worker
+kubectl --context=core -n m1-worker apply -f k8s/03-worker.yaml
+kubectl --context=core -n m1-worker rollout status deployment/worker --timeout=180s
+# Terminal A. Start before the restart. Wait for a start message.
+kubectl --context=core -n m1-worker logs -f deployment/worker
+# Terminal B. Observe the old stream until it closes.
+kubectl --context=core -n m1-worker rollout restart deployment/worker
+kubectl --context=core -n m1-worker rollout status deployment/worker --timeout=180s</code></pre><p>The signal handler only sets a flag. The active unit should finish, then the process exits. Compare the publication time with the 15-second grace period. A rolling replacement can overlap with the old process. Single-writer behavior per container alone cannot prevent duplicate work in a shared database.</p><pre><code>minikube stop -p core
+minikube start -p fleet
+minikube -p fleet image build --all -t month-one:v1 .
+kubectl --context=fleet create namespace m1-limits
+# Repeat individually with tight, cpu-fast and cpu-slow after each prior run ends.
+case_name=normal
+kubectl --context=fleet -n m1-limits apply -f "k8s/03-$case_name.yaml"
+kubectl --context=fleet -n m1-limits get pods -l "job-name=$case_name"
+kubectl --context=fleet -n m1-limits describe pods -l "job-name=$case_name"
+kubectl --context=fleet -n m1-limits logs "job/$case_name"</code></pre><p>The memory run touches 32 MiB under 96 MiB or 16 MiB limits. A low-limit run may be killed, fail allocation or exhibit different behavior under the available controller. Inspect actual state. For CPU compare 1 core and 100m on the same checksum calculation. Use deltas in cpu.stat when visible. Never substitute machine-wide statistics for an unavailable container counter.</p>

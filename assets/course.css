@@ -40,3 +40,52 @@ textarea { width:100%; display:block; min-height:6rem; margin-top:.65rem; }
   .end, .record textarea, .record select, #settings, #resume { display:none; }
   .paper { display:block; white-space:pre-wrap; }
 }
+
+/* Keep the reading column and the course index comfortable on a laptop. */
+main { max-width: 52rem; overflow-wrap:anywhere; }
+aside { max-height:calc(100vh - 3rem); overflow-y:auto; top:1rem; }
+#course-menu a { padding-block:.47rem; }
+#course-menu a span { top:.47rem; }
+#course-menu .group { letter-spacing:.075em; }
+#main:focus { outline:0; }
+[id] { scroll-margin-top:1rem; }
+.hero h1 { max-width:23ch; font-size:clamp(2.1rem,4.1vw,3.55rem); }
+.hero-bottom { margin:1.4rem 0 .5rem; }
+.part { padding:1.6rem 0; border-top:1px solid var(--line); }
+.part h3 { font-size:1.75rem; margin:.3rem 0; }
+.part p { margin:.35rem 0 1rem; color:var(--muted); }
+.row { display:flex; gap:1.1rem; padding:.8rem .5rem; text-decoration:none; border-top:1px solid var(--line); }
+.row:hover, .row:focus-visible { background:var(--mint); }
+.row span { font: .9rem/1.9 var(--mono); color:var(--orange); }
+.row small { display:block; color:var(--muted); font-size:.9rem; }
+.jump { display:flex; flex-wrap:wrap; gap:.5rem 1.3rem; font-size:.9rem; }
+.theory { font-size:1.04rem; }
+.theory p { max-width:74ch; }
+.theory h2:not(:first-child), .lab h3 { margin-top:2rem; }
+.solution { background:var(--mint); }
+.day summary span { font-family:var(--mono); color:var(--green); padding-left:.6rem; font-size:.8rem; white-space:nowrap; }
+.block { padding:.9rem 0; border-bottom:1px solid var(--line); }
+.block label { cursor:pointer; display:block; }
+.block input { accent-color:var(--green); width:1rem; height:1rem; vertical-align:middle; }
+.block label span { display:block; margin:.35rem 0; }
+.references, .quiet { font-size:.87rem; color:var(--muted); }
+.ref { text-decoration:underline; text-underline-offset:.15em; }
+.day textarea { min-height:4.5rem; margin-bottom:.9rem; }
+.twrap, pre { max-width:100%; overflow-x:auto; }
+#message:not(:empty) { position:fixed; bottom:1rem; right:1rem; max-width:min(90%,26rem); padding:.7rem 1rem; background:var(--card); border:1px solid var(--line); border-radius:.6rem; }
+@media (max-width:760px) {
+  aside { max-height:none; overflow:visible; }
+  #course-menu a { white-space:normal; }
+  .course-progress .edition { display:none; }
+  .course-progress a { font-size:.82rem; }
+  .site-header { flex-wrap:wrap; }
+  details { padding:.8rem; }
+  .row { gap:.55rem; }
+  .chapter { padding:1.4rem 0; }
+  .twrap table, .table-scroll table { min-width:31rem; }
+}
+@media print {
+  .day textarea, .jump, #message, .primary, .footer, .day a[href^="#"] { display:none; }
+  details { break-inside:auto; }
+  .twrap, .table-scroll { overflow:visible; }
+}

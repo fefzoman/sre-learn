@@ -1,58 +1,87 @@
 [
   {
     "number": "01",
-    "title": "Define the promise before reading the logs",
+    "title": "Service ownership and reliability",
     "links": [
       "L05",
       "C03",
-      "K05"
+      "K05",
+      "Kkit"
     ],
     "reading": "https://sre.google/sre-book/embracing-risk/",
-    "case": "count"
+    "short": "Define the service",
+    "question": "Who relies on the result, and where can you observe a broken promise?",
+    "deliverable": "A service contract with a consumer, boundary, deadline and named owner.",
+    "bridge": "An output can look complete yet represent the wrong interval. Next, turn this contract into a measurable rule.",
+    "criteria": "Write one sentence identifying who depends on this service, what they can observe and when. Show a counterexample where the process succeeds and the service fails. Assign a mitigation owner.",
+    "assignment": "Start a service record",
+    "application": "Copy the objective template to your evidence folder. Fill in only the consumer, schedule owner, source, deadline and observation point. Leave the target blank. Run the line counter on the duplicate fixture. Attach the exit code and the buyer’s conflicting verdict. Use this pair to explain why you need a separate reader."
   },
   {
     "number": "02",
-    "title": "Idempotency, atomic publication and operational toil",
+    "title": "Service level indicators and data correctness",
     "links": [
       "L03",
       "L17",
       "C11",
       "C18",
-      "K12"
+      "K12",
+      "C29"
     ],
-    "reading": "https://sre.google/sre-book/eliminating-toil/",
-    "case": "check"
+    "reading": "https://sre.google/workbook/implementing-slos/",
+    "short": "Measure the outcome",
+    "question": "How can a worker improve its own success rate while users receive fewer usable batches?",
+    "deliverable": "A six-window ledger with a reproducible denominator and explicit verdicts.",
+    "bridge": "The ledger tells you which windows failed. Next, decide how much risk to accept and how to allocate each deadline.",
+    "criteria": "Annotate each of the six rows, write the indicator formula and produce one fixture that would fool an attempt-based counter. Explain how the result changes during an observer outage.",
+    "assignment": "Turn the contract into a ledger",
+    "application": "Take the promise from week 1 and write the six expected keys before you run the fixture. For each key, record publication time, content verdict, coverage and final outcome. Change only the fourth timestamp in the lab. Attach the two numerators and explain why both denominators remain six."
   },
   {
     "number": "03",
-    "title": "Deadlines, shutdown and failure attribution",
+    "title": "Service objectives, error budgets and deadlines",
     "links": [
       "L09",
       "L15",
       "L20",
       "C24",
       "K04",
-      "K07"
+      "K07",
+      "C30"
     ],
-    "reading": "https://sre.google/sre-book/monitoring-distributed-systems/",
-    "case": "worker"
+    "reading": "https://sre.google/workbook/error-budget-policy/",
+    "short": "Set the objective",
+    "question": "How much failure can the service absorb, and which work still fits before a deadline?",
+    "deliverable": "A signed-off practice objective, a budget calculation and a shutdown timeline.",
+    "bridge": "Once the objective is explicit, instrumentation must tell you which mechanism is about to violate it.",
+    "criteria": "Compute both the fractional and whole-window budgets without a calculator script. Draft an explicit change policy. Demonstrate that the shutdown path stays within its own grace allowance.",
+    "assignment": "Make a release decision",
+    "application": "Apply the practice objective to the ledger rules you wrote in week 2. A release is expected to block publication for one complete interval. Decide whether you would allow it at 18, 21 and 22 prior misses. State whether the rollout can be rescheduled. Keep the 800 ms request timeout separate from the batch deadline."
   },
   {
     "number": "04",
-    "title": "Black-box monitoring and the first failing layer",
+    "title": "Observability and fault isolation",
     "links": [
       "L10",
       "L16",
       "C28",
       "K09",
-      "K11"
+      "K11",
+      "C31",
+      "Ldiag"
     ],
-    "reading": "https://sre.google/workbook/implementing-slos/",
-    "case": "tcp"
+    "reading": "https://sre.google/sre-book/monitoring-distributed-systems/",
+    "short": "Find the failing layer",
+    "question": "How do you decide which signal deserves attention when different dashboards disagree?",
+    "deliverable": "A fault matrix with a control observation that can disprove each suspected cause.",
+    "bridge": "A healthy path under one request may fail under load. Measure how much demand fits after a component disappears.",
+    "criteria": "Build a matrix for name, selection, port, readiness and bad content. For each row identify one passing signal that could mislead you and the first observation that isolates the failure.",
+    "assignment": "Prove one hypothesis wrong",
+    "application": "Choose a deadline miss from week 3. Write the first observation that would implicate DNS and one that would rule it out. Repeat for routing, application health and content. Run the five variations in the command sheet. Keep one failed prediction and explain how the evidence changed your next command."
   },
   {
     "number": "05",
-    "title": "Capacity, redundancy and correlated failures",
+    "title": "Capacity planning and failure domains",
     "links": [
       "L17",
       "L20",
@@ -63,22 +92,34 @@
       "K10"
     ],
     "reading": "https://sre.google/sre-book/addressing-cascading-failures/",
-    "case": "placement"
+    "short": "Model capacity",
+    "question": "What promise survives the loss of the busiest node during a rollout?",
+    "deliverable": "A capacity worksheet for normal operation, deployment and a lost node.",
+    "bridge": "The next problem is deciding how early to wake someone when the measured margin disappears.",
+    "criteria": "Present the sustainable rate, placement assumptions, correlated failure and backlog calculation. Use a scheduler event or a live throughput observation to show one place where the model is incomplete.",
+    "assignment": "Find the smallest safe deployment",
+    "application": "Use the signals from week 4. Draw four replicas spread 2 + 2 across nodes. Estimate the oldest queued age after a node loss at 80 arrivals per second. Try 2 + 2 + 1 on three nodes. Compare the surviving replicas after the largest loss, then impose the shared database ceiling. State which constraint you would change first."
   },
   {
     "number": "06",
-    "title": "Design SLIs, error budgets and useful alerts",
+    "title": "Alert design and error-budget burn",
     "links": [
       "L24",
       "K07",
       "K17"
     ],
     "reading": "https://sre.google/workbook/alerting-on-slos/",
-    "case": "ledger"
+    "short": "Decide when to page",
+    "question": "Which failure calls for someone to act now, and which belongs in the next workday?",
+    "deliverable": "An actionable page, a slower ticket and a test for missing telemetry.",
+    "bridge": "An alert tells the operator to act. Next, identify which dependencies must be restored and how quickly.",
+    "criteria": "Write the alert condition, owner, time to act, initial check and clear condition. Demonstrate an invalid batch, an absent batch and a stopped observer. Explain why each requires a different response.",
+    "assignment": "Design an on-call response",
+    "application": "Reuse week 2’s six keys and the 20-minute recovery opportunity from this lesson. For each non-good outcome decide whether to page, ticket or collect more evidence. Subtract acknowledgement and diagnosis time to obtain the last useful alert time. Stop the observer and verify that the on-call engineer can tell lost coverage from a real missing batch."
   },
   {
     "number": "07",
-    "title": "Cloud failure boundaries and recovery objectives",
+    "title": "Dependency design and disaster recovery",
     "links": [
       "L10",
       "L23",
@@ -86,11 +127,17 @@
       "K12"
     ],
     "reading": "https://sre.google/sre-book/reliable-product-launches/",
-    "case": "cloud"
+    "short": "Plan recovery",
+    "question": "Which part of the service can you lose and still meet the recovery objectives?",
+    "deliverable": "A dependency map with recovery order, assumptions and two measured recovery objectives.",
+    "bridge": "You can now reason about a dependency failure. Next, consider the failure the team introduces by shipping a change.",
+    "criteria": "Draw serial and parallel steps for a lost store. Identify the critical path, test one restore assumption and state which claims still require a live AWS environment.",
+    "assignment": "Rehearse the critical path",
+    "application": "Begin with the alert delay from week 6. Replace the three-minute detection and decision estimate in the recovery table with that delay plus the time you need to decide. Time a local recovery using the week 4 routing fault. Label the steps you measured and the storage times you still assume. Keep this target for week 10."
   },
   {
     "number": "08",
-    "title": "Release engineering, canaries and safe rollback",
+    "title": "Release engineering and canary analysis",
     "links": [
       "L17",
       "K04",
@@ -99,11 +146,17 @@
       "K20"
     ],
     "reading": "https://sre.google/workbook/canarying-releases/",
-    "case": "release"
+    "short": "Control a release",
+    "question": "How can you expose a change to enough real work while bounding its consequences?",
+    "deliverable": "A release decision containing candidate identity, promotion evidence and a rollback plan.",
+    "bridge": "The next chapter looks at why even a correct release can amplify failures through concurrency and retries.",
+    "criteria": "Publish a practice release manifest with an explicit HOLD condition for insufficient data. Produce evidence that a bad candidate leaves the previous output intact, then demonstrate a clean rollback.",
+    "assignment": "Write a promotion rule",
+    "application": "Take your week 7 dependency map and mark which backwards-incompatible change could block rollback. Copy the release template. Evaluate three runs against your decision rule before you promote anything. First use zero candidate observations. Then run the invalid and valid fixture cases. Distinguish HOLD from a proven failure and record the last safe artifact."
   },
   {
     "number": "09",
-    "title": "Bound concurrency and propagate cancellation",
+    "title": "Deadlines, backpressure and retries",
     "links": [
       "L16",
       "C28",
@@ -111,23 +164,36 @@
       "K17"
     ],
     "reading": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
-    "case": "serve"
+    "short": "Bound the work",
+    "question": "When does a second attempt turn a transient error into an outage?",
+    "deliverable": "A tested Go observer with a bounded queue, cancellation and a retry policy.",
+    "bridge": "A deadline can stop waiting without undoing a write. Next, recover when the effect of an attempt is unknown.",
+    "criteria": "Show a maximum of four active checks under saturation, an explicit verdict for every scheduled check and prompt shutdown with queued work. State which failures are eligible for retry and who owns that decision.",
+    "assignment": "Build a bounded release check",
+    "application": "Use the release gate from week 8 as a client of your observer. Submit thirteen checks to four busy workers and an eight-place queue. Record admissions, rejections, cancellations and completed results. Make the input list and the terminal verdicts reconcile. Document which verdicts should hold a release when the observer itself is impaired."
   },
   {
     "number": "10",
-    "title": "Durable effects, retries and restoration",
+    "title": "Durable effects and verified restoration",
     "links": [
       "L23",
       "K05",
       "K12",
-      "K17"
+      "K17",
+      "Kcap"
     ],
     "reading": "https://sre.google/sre-book/data-integrity/",
-    "case": "replay"
+    "short": "Recover the data",
+    "question": "How can a system safely repeat work after losing an acknowledgement?",
+    "deliverable": "A crash matrix and a timed restore reconciled against an independent manifest.",
+    "bridge": "Recovery usually shares finite capacity with current traffic. Next, decide what to admit while repairing a backlog.",
+    "criteria": "Predict the gaps and conflicts, restore to an isolated target, reconcile every amount, and demonstrate a repeated replay with zero added effects. Compare measured time and remaining loss to week 7.",
+    "assignment": "Measure the effect of a lost response",
+    "application": "Force the uncertainty from week 9 at the commit boundary. In the lab, compare the keys before restore, immediately after restore and after replay. Reconcile values, repeat the replay and compare elapsed time with your week 7 target. Decide how much recovery capacity is needed to catch up while new batches arrive."
   },
   {
     "number": "11",
-    "title": "Capacity, burn rate and overload control",
+    "title": "Overload, toil and operating policy",
     "links": [
       "L19",
       "L20",
@@ -135,19 +201,32 @@
       "K17"
     ],
     "reading": "https://sre.google/sre-book/handling-overload/",
-    "case": "capacity"
+    "short": "Control overload",
+    "question": "Which work should you protect when the service cannot keep every promise?",
+    "deliverable": "A tested admission rule and a decision on whether normal releases can resume.",
+    "bridge": "Your policy sets priorities in advance. The final drill tests whether you can apply them with incomplete evidence.",
+    "criteria": "Measure arrival and useful service rates, predict recovery time and explain the observed difference. Demonstrate a class reservation or admission cap and defend a release decision at both 21 and 22 misses.",
+    "assignment": "Choose an operating policy",
+    "application": "Use the measured replay throughput from week 10. Subtract current demand and predict whether the backlog drains. Compare with the fixed model in the lab. Write a policy for normal releases and reliability repairs at 21 and 22 misses. Give the operator a precise trigger for stopping replay if new deliveries start to slip."
   },
   {
     "number": "12",
-    "title": "Lead an incident and verify recovery",
+    "title": "Incident command and blameless review",
     "links": [
       "L17",
       "L24",
       "K16",
       "K17",
-      "K23"
+      "K23",
+      "Kcap"
     ],
     "reading": "https://sre.google/workbook/incident-response/",
-    "case": "incident"
+    "short": "Lead an incident",
+    "question": "What can you safely change and communicate before you know the cause?",
+    "deliverable": "An incident record with independent recovery evidence and two tested preventive changes.",
+    "bridge": "Complete the final assessment with unfamiliar inputs. Keep the incident record as a baseline for the next rehearsal.",
+    "criteria": "Lead a timed two-fault drill, record what was known at each decision and show a safe mitigation. Reconcile both affected windows and two new windows, then rerun both preventive tests on changed inputs.",
+    "assignment": "Lead the final shift",
+    "application": "Start with your week 11 decision rule, release record, alert instructions and restore checklist. During the morning incident, write the first user update using only evidence available through 09:21. After the next observations, record which claims need revision. Preserve the original update. Review the incident against your very first service promise."
   }
 ]

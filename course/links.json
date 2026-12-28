@@ -1,157 +1,1134 @@
 {
-  "L05": {
-    "name": "linux",
-    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
-    "path": "05-linux-processes.html"
+  "revisions": {
+    "linux": "ca536db95bbcd011d5d1ea53d417cf435885128c",
+    "c-learn": "551fb65622644b5a888488e3d5cab3757e185a85",
+    "k8s-learn": "e65ac7f3aaef21a32b3e601b19d7d76113848fab"
   },
-  "C03": {
-    "name": "c-learn",
-    "sha": "e91b100572a2c09cbeda5c588031841bc0a22142",
-    "path": "lessons/03-expressions.html"
-  },
-  "K05": {
-    "name": "k8s-learn",
-    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
-    "path": "modules/workload-operations/batch-and-node-workloads/index.html"
-  },
-  "L03": {
-    "name": "linux",
-    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
-    "path": "03-filesystems.html"
-  },
-  "L17": {
-    "name": "linux",
-    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
-    "path": "17-linux-systems-deep-dive.html"
-  },
-  "C11": {
-    "name": "c-learn",
-    "sha": "e91b100572a2c09cbeda5c588031841bc0a22142",
-    "path": "lessons/11-io-errors.html"
-  },
-  "C18": {
-    "name": "c-learn",
-    "sha": "e91b100572a2c09cbeda5c588031841bc0a22142",
-    "path": "lessons/18-project.html"
-  },
-  "K12": {
-    "name": "k8s-learn",
-    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
-    "path": "modules/networking-storage/persistent-storage/index.html"
-  },
-  "L09": {
-    "name": "linux",
-    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
-    "path": "09-boot-services-and-logs.html"
-  },
-  "L15": {
-    "name": "linux",
-    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
-    "path": "15-linux-processes-and-threads-in-c.html"
-  },
-  "L20": {
-    "name": "linux",
-    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
-    "path": "20-resource-and-cloud-performance.html"
-  },
-  "C24": {
-    "name": "c-learn",
-    "sha": "e91b100572a2c09cbeda5c588031841bc0a22142",
-    "path": "lessons/24-control-concurrency.html"
-  },
-  "K04": {
-    "name": "k8s-learn",
-    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
-    "path": "modules/control-loop/deployments/index.html"
-  },
-  "K07": {
-    "name": "k8s-learn",
-    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
-    "path": "modules/workload-operations/capacity-and-autoscaling/index.html"
-  },
-  "L10": {
-    "name": "linux",
-    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
-    "path": "10-networking.html"
-  },
-  "L16": {
-    "name": "linux",
-    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
-    "path": "16-linux-ipc-sockets-and-terminals.html"
-  },
-  "C28": {
-    "name": "c-learn",
-    "sha": "e91b100572a2c09cbeda5c588031841bc0a22142",
-    "path": "lessons/28-systems-boundaries.html"
-  },
-  "K09": {
-    "name": "k8s-learn",
-    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
-    "path": "modules/networking-storage/service-discovery/index.html"
-  },
-  "K11": {
-    "name": "k8s-learn",
-    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
-    "path": "modules/networking-storage/ingress-gateway-tls/index.html"
-  },
-  "K06": {
-    "name": "k8s-learn",
-    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
-    "path": "modules/workload-operations/placement-and-eviction/index.html"
-  },
-  "K13": {
-    "name": "k8s-learn",
-    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
-    "path": "modules/administration-recovery/helm-kustomize-operators/index.html"
-  },
-  "K08": {
-    "name": "k8s-learn",
-    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
-    "path": "modules/workload-operations/identity-and-access/index.html"
-  },
-  "K10": {
-    "name": "k8s-learn",
-    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
-    "path": "modules/networking-storage/network-policy/index.html"
-  },
-  "L24": {
-    "name": "linux",
-    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
-    "path": "24-monitoring-and-alerting.html"
-  },
-  "K17": {
-    "name": "k8s-learn",
-    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
-    "path": "modules/cka-readiness/pipeline-recovery/index.html"
-  },
-  "L23": {
-    "name": "linux",
-    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
-    "path": "23-storage-and-file-service-operations.html"
-  },
-  "K22": {
-    "name": "k8s-learn",
-    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
-    "path": "modules/platform-security/supply-chain/index.html"
-  },
-  "K20": {
-    "name": "k8s-learn",
-    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
-    "path": "modules/platform-security/linux-and-pod-security/index.html"
-  },
-  "L19": {
-    "name": "linux",
-    "sha": "57c3235bf64749bb13982f91a971775c380ccc25",
-    "path": "19-benchmarking-and-capacity.html"
-  },
-  "K16": {
-    "name": "k8s-learn",
-    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
-    "path": "modules/administration-recovery/troubleshooting/index.html"
-  },
-  "K23": {
-    "name": "k8s-learn",
-    "sha": "40e34b9094158ec2c1116ba6d506c754264b977b",
-    "path": "modules/platform-security/incident-response/index.html"
+  "lessons": {
+    "L05": {
+      "name": "linux",
+      "path": "05-linux-processes.html",
+      "label": "L05 · linux processes"
+    },
+    "C03": {
+      "name": "c-learn",
+      "path": "lessons/03-expressions.html",
+      "label": "C03 · expressions"
+    },
+    "K05": {
+      "name": "k8s-learn",
+      "path": "modules/workload-operations/batch-and-node-workloads/index.html",
+      "label": "K05 · batch and node workloads"
+    },
+    "L03": {
+      "name": "linux",
+      "path": "03-filesystems.html",
+      "label": "L03 · filesystems"
+    },
+    "L17": {
+      "name": "linux",
+      "path": "17-linux-systems-deep-dive.html",
+      "label": "L17 · linux systems deep dive"
+    },
+    "C11": {
+      "name": "c-learn",
+      "path": "lessons/11-io-errors.html",
+      "label": "C11 · io errors"
+    },
+    "C18": {
+      "name": "c-learn",
+      "path": "lessons/18-project.html",
+      "label": "C18 · project"
+    },
+    "K12": {
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/persistent-storage/index.html",
+      "label": "K12 · persistent storage"
+    },
+    "L09": {
+      "name": "linux",
+      "path": "09-boot-services-and-logs.html",
+      "label": "L09 · boot services and logs"
+    },
+    "L15": {
+      "name": "linux",
+      "path": "15-linux-processes-and-threads-in-c.html",
+      "label": "L15 · linux processes and threads in c"
+    },
+    "L20": {
+      "name": "linux",
+      "path": "20-resource-and-cloud-performance.html",
+      "label": "L20 · resource and cloud performance"
+    },
+    "C24": {
+      "name": "c-learn",
+      "path": "lessons/24-control-concurrency.html",
+      "label": "C24 · control concurrency"
+    },
+    "K04": {
+      "name": "k8s-learn",
+      "path": "modules/control-loop/deployments/index.html",
+      "label": "K04 · deployments"
+    },
+    "K07": {
+      "name": "k8s-learn",
+      "path": "modules/workload-operations/capacity-and-autoscaling/index.html",
+      "label": "K07 · capacity and autoscaling"
+    },
+    "L10": {
+      "name": "linux",
+      "path": "10-networking.html",
+      "label": "L10 · networking"
+    },
+    "L16": {
+      "name": "linux",
+      "path": "16-linux-ipc-sockets-and-terminals.html",
+      "label": "L16 · linux ipc sockets and terminals"
+    },
+    "C28": {
+      "name": "c-learn",
+      "path": "lessons/28-systems-boundaries.html",
+      "label": "C28 · systems boundaries"
+    },
+    "K09": {
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/service-discovery/index.html",
+      "label": "K09 · service discovery"
+    },
+    "K11": {
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/ingress-gateway-tls/index.html",
+      "label": "K11 · ingress gateway tls"
+    },
+    "K06": {
+      "name": "k8s-learn",
+      "path": "modules/workload-operations/placement-and-eviction/index.html",
+      "label": "K06 · placement and eviction"
+    },
+    "K13": {
+      "name": "k8s-learn",
+      "path": "modules/administration-recovery/helm-kustomize-operators/index.html",
+      "label": "K13 · helm kustomize operators"
+    },
+    "K08": {
+      "name": "k8s-learn",
+      "path": "modules/workload-operations/identity-and-access/index.html",
+      "label": "K08 · identity and access"
+    },
+    "K10": {
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/network-policy/index.html",
+      "label": "K10 · network policy"
+    },
+    "L24": {
+      "name": "linux",
+      "path": "24-monitoring-and-alerting.html",
+      "label": "L24 · monitoring and alerting"
+    },
+    "K17": {
+      "name": "k8s-learn",
+      "path": "modules/cka-readiness/pipeline-recovery/index.html",
+      "label": "K17 · pipeline recovery"
+    },
+    "L23": {
+      "name": "linux",
+      "path": "23-storage-and-file-service-operations.html",
+      "label": "L23 · storage and file service operations"
+    },
+    "K22": {
+      "name": "k8s-learn",
+      "path": "modules/platform-security/supply-chain/index.html",
+      "label": "K22 · supply chain"
+    },
+    "K20": {
+      "name": "k8s-learn",
+      "path": "modules/platform-security/linux-and-pod-security/index.html",
+      "label": "K20 · linux and pod security"
+    },
+    "L19": {
+      "name": "linux",
+      "path": "19-benchmarking-and-capacity.html",
+      "label": "L19 · benchmarking and capacity"
+    },
+    "K16": {
+      "name": "k8s-learn",
+      "path": "modules/administration-recovery/troubleshooting/index.html",
+      "label": "K16 · troubleshooting"
+    },
+    "K23": {
+      "name": "k8s-learn",
+      "path": "modules/platform-security/incident-response/index.html",
+      "label": "K23 · incident response"
+    },
+    "C29": {
+      "label": "C29 · Record validation",
+      "name": "c-learn",
+      "path": "lessons/29-file-records.html"
+    },
+    "C30": {
+      "label": "C30 · Signal worker",
+      "name": "c-learn",
+      "path": "lessons/30-signal-worker.html"
+    },
+    "C31": {
+      "label": "C31 · DNS and TCP",
+      "name": "c-learn",
+      "path": "lessons/31-address-resolution-tcp.html"
+    },
+    "Ldiag": {
+      "label": "Linux · Service diagnosis",
+      "name": "linux",
+      "path": "labs/report-service/diagnose.py"
+    },
+    "Kkit": {
+      "label": "Kubernetes · Lab tools",
+      "name": "k8s-learn",
+      "path": "labs/README.md"
+    },
+    "Kcap": {
+      "label": "Kubernetes · Pipeline reference",
+      "name": "k8s-learn",
+      "path": "capstone/README.md"
+    },
+    "ref37": {
+      "label": "Kubernetes lab setup",
+      "name": "k8s-learn",
+      "path": "index.html",
+      "anchor": "start",
+      "line": 281
+    },
+    "ref38": {
+      "label": "K06 node maintenance",
+      "name": "k8s-learn",
+      "path": "modules/workload-operations/placement-and-eviction/index.html",
+      "anchor": "maintenance",
+      "line": 80
+    },
+    "ref39": {
+      "label": "K07 autoscaling",
+      "name": "k8s-learn",
+      "path": "modules/workload-operations/capacity-and-autoscaling/index.html",
+      "anchor": "lab-b",
+      "line": 176
+    },
+    "ref40": {
+      "label": "ten-minute capstone",
+      "name": "k8s-learn",
+      "path": "capstone/README.md"
+    },
+    "ref41": {
+      "label": "L01 · Before your first command",
+      "name": "linux",
+      "path": "01-linux-overview.html",
+      "anchor": "start",
+      "line": 6
+    },
+    "ref42": {
+      "label": "L05 · Exercise 1 — Identify the current shell a…",
+      "name": "linux",
+      "path": "05-linux-processes.html",
+      "anchor": "exercise-1--identify-the-current-shell-and-pid-1",
+      "line": 656
+    },
+    "ref43": {
+      "label": "C00 · Find your source and tools",
+      "name": "c-learn",
+      "path": "lessons/00-getting-started.html",
+      "anchor": "workspace",
+      "line": 7
+    },
+    "ref44": {
+      "label": "C01 · Follow one execution from source to exit",
+      "name": "c-learn",
+      "path": "lessons/01-model-and-tools.html",
+      "anchor": "follow-one-execution-from-source-to-exit",
+      "line": 26
+    },
+    "ref45": {
+      "label": "K00 · Run your first lab",
+      "name": "k8s-learn",
+      "path": "index.html",
+      "anchor": "start",
+      "line": 281
+    },
+    "ref46": {
+      "label": "K01 · A. Inspect the process and network",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/linux-and-containers/index.html",
+      "anchor": "lab-a",
+      "line": 142
+    },
+    "ref47": {
+      "label": "L02 · Standard streams, redirects, pipes",
+      "name": "linux",
+      "path": "02-shell-and-text-tools.html",
+      "anchor": "4-standard-streams-redirects-pipes",
+      "line": 179
+    },
+    "ref48": {
+      "label": "L05 · Exercise 8 — See stdin, stdout, stderr an…",
+      "name": "linux",
+      "path": "05-linux-processes.html",
+      "anchor": "exercise-8--see-stdin-stdout-stderr-and-a-pipeline",
+      "line": 712
+    },
+    "ref49": {
+      "label": "C02 · Size and Representation",
+      "name": "c-learn",
+      "path": "lessons/02-numbers.html",
+      "anchor": "size-and-representation",
+      "line": 8
+    },
+    "ref50": {
+      "label": "C03 · Functions and Values",
+      "name": "c-learn",
+      "path": "lessons/03-expressions.html",
+      "anchor": "functions-and-values",
+      "line": 8
+    },
+    "ref51": {
+      "label": "C11 · EOF follows a read attempt",
+      "name": "c-learn",
+      "path": "lessons/11-io-errors.html",
+      "anchor": "eof-follows-a-read-attempt",
+      "line": 31
+    },
+    "ref52": {
+      "label": "K01 · B. Separate exit failure from image failure",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/linux-and-containers/index.html",
+      "anchor": "lab-b",
+      "line": 153
+    },
+    "ref53": {
+      "label": "K02 · The API is a contract, not a shell on a m…",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/api-and-reconciliation/index.html",
+      "anchor": "api-contract",
+      "line": 12
+    },
+    "ref54": {
+      "label": "L05 · How Linux starts a process: fork, exec an…",
+      "name": "linux",
+      "path": "05-linux-processes.html",
+      "anchor": "2-how-linux-starts-a-process-fork-exec-and-wait",
+      "line": 81
+    },
+    "ref55": {
+      "label": "L13 · Compile separately, then link",
+      "name": "linux",
+      "path": "13-building-software.html",
+      "anchor": "compile",
+      "line": 5
+    },
+    "ref56": {
+      "label": "C04 · What is an object?",
+      "name": "c-learn",
+      "path": "lessons/04-objects-addresses.html",
+      "anchor": "what-is-an-object",
+      "line": 8
+    },
+    "ref57": {
+      "label": "C05 · Swapping values versus redirecting pointers",
+      "name": "c-learn",
+      "path": "lessons/05-pointers.html",
+      "anchor": "swapping-values-versus-redirecting-pointers",
+      "line": 86
+    },
+    "ref58": {
+      "label": "K02 · Describe what should stay true",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/api-and-reconciliation/index.html",
+      "anchor": "first-deployment",
+      "line": 84
+    },
+    "ref59": {
+      "label": "K02 · A. Follow a reconcile loop",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/api-and-reconciliation/index.html",
+      "anchor": "lab-a",
+      "line": 190
+    },
+    "ref60": {
+      "label": "L13 · Lab — prove which files Make rebuilds",
+      "name": "linux",
+      "path": "13-building-software.html",
+      "anchor": "make-lab",
+      "line": 14
+    },
+    "ref61": {
+      "label": "L05 · Exercise 6 — Exit codes and the previous …",
+      "name": "linux",
+      "path": "05-linux-processes.html",
+      "anchor": "exercise-6--exit-codes-and-the-previous-commands-status",
+      "line": 696
+    },
+    "ref62": {
+      "label": "C06 · Function Parameters and Length",
+      "name": "c-learn",
+      "path": "lessons/06-arrays.html",
+      "anchor": "function-parameters-and-length",
+      "line": 50
+    },
+    "ref63": {
+      "label": "C07 · Three Different Questions",
+      "name": "c-learn",
+      "path": "lessons/07-lifetime.html",
+      "anchor": "three-different-questions",
+      "line": 8
+    },
+    "ref64": {
+      "label": "C12 · Trace the Contract Across Three Files",
+      "name": "c-learn",
+      "path": "lessons/12-compilation-units.html",
+      "anchor": "trace-the-contract-across-three-files",
+      "line": 39
+    },
+    "ref65": {
+      "label": "K03 · From bound Pod to serving process",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/pod-lifecycle/index.html",
+      "anchor": "sandbox",
+      "line": 12
+    },
+    "ref66": {
+      "label": "K05 · A batch has attempts, not just a process",
+      "name": "k8s-learn",
+      "path": "modules/workload-operations/batch-and-node-workloads/index.html",
+      "anchor": "job",
+      "line": 17
+    },
+    "ref67": {
+      "label": "11_io.c",
+      "name": "c-learn",
+      "path": "src/11_io.c"
+    },
+    "ref68": {
+      "label": "Makefile",
+      "name": "c-learn",
+      "path": "Makefile"
+    },
+    "ref69": {
+      "label": "K01 · From image to running nginx",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/linux-and-containers/index.html",
+      "anchor": "image-launch",
+      "line": 52
+    },
+    "ref70": {
+      "label": "L17 · Shell: predict data flow and failure repo…",
+      "name": "linux",
+      "path": "17-linux-systems-deep-dive.html",
+      "anchor": "shell",
+      "line": 94
+    },
+    "ref71": {
+      "label": "L17 · Lab — preserve the last good report",
+      "name": "linux",
+      "path": "17-linux-systems-deep-dive.html",
+      "anchor": "publish-lab",
+      "line": 128
+    },
+    "ref72": {
+      "label": "K16 · Turn symptoms into hypotheses",
+      "name": "k8s-learn",
+      "path": "modules/administration-recovery/troubleshooting/index.html",
+      "anchor": "method",
+      "line": 12
+    },
+    "ref73": {
+      "label": "K05 · Assessment criteria",
+      "name": "k8s-learn",
+      "path": "modules/workload-operations/batch-and-node-workloads/index.html",
+      "anchor": "assessment",
+      "line": 188
+    },
+    "ref74": {
+      "label": "main.c",
+      "name": "c-learn",
+      "path": "src/project/main.c"
+    },
+    "ref75": {
+      "label": "README.md",
+      "name": "k8s-learn",
+      "path": "capstone/README.md"
+    },
+    "ref76": {
+      "label": "L03 · Inode vs file descriptor",
+      "name": "linux",
+      "path": "03-filesystems.html",
+      "anchor": "inode-vs-file-descriptor",
+      "line": 127
+    },
+    "ref77": {
+      "label": "L03 · Deep dive: Linux directories, directory e…",
+      "name": "linux",
+      "path": "03-filesystems.html",
+      "anchor": "filesystem-deep-dive",
+      "line": 399
+    },
+    "ref78": {
+      "label": "C06 · An Array is an Object",
+      "name": "c-learn",
+      "path": "lessons/06-arrays.html",
+      "anchor": "an-array-is-an-object",
+      "line": 8
+    },
+    "ref79": {
+      "label": "C07 · How to check the returned pointer",
+      "name": "c-learn",
+      "path": "lessons/07-lifetime.html",
+      "anchor": "how-to-check-the-returned-pointer",
+      "line": 68
+    },
+    "ref80": {
+      "label": "C08 · Memory Allocation Contract",
+      "name": "c-learn",
+      "path": "lessons/08-allocation.html",
+      "anchor": "memory-allocation-contract",
+      "line": 8
+    },
+    "ref81": {
+      "label": "K03 · A. Build a shared-volume startup dependency",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/pod-lifecycle/index.html",
+      "anchor": "lab-a",
+      "line": 155
+    },
+    "ref82": {
+      "label": "site.yaml",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/pod-lifecycle/site.yaml"
+    },
+    "ref83": {
+      "label": "L06 · Exercise 3 — Prepare your isolated labora…",
+      "name": "linux",
+      "path": "06-users-groups-permissions.html",
+      "anchor": "exercise-3--prepare-your-isolated-laboratory",
+      "line": 532
+    },
+    "ref84": {
+      "label": "L06 · Exercise 5 — Test denied file reads",
+      "name": "linux",
+      "path": "06-users-groups-permissions.html",
+      "anchor": "exercise-5--test-denied-file-reads",
+      "line": 553
+    },
+    "ref85": {
+      "label": "C09 · Library contracts",
+      "name": "c-learn",
+      "path": "lessons/09-strings.html",
+      "anchor": "library-contracts",
+      "line": 22
+    },
+    "ref86": {
+      "label": "C10 · Structures and Copying",
+      "name": "c-learn",
+      "path": "lessons/10-struct-layout.html",
+      "anchor": "structures-and-copying",
+      "line": 8
+    },
+    "ref87": {
+      "label": "K03 · B. Measure two configuration paths",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/pod-lifecycle/index.html",
+      "anchor": "lab-b",
+      "line": 164
+    },
+    "ref88": {
+      "label": "K20 · Build a small working workload",
+      "name": "k8s-learn",
+      "path": "modules/platform-security/linux-and-pod-security/index.html",
+      "anchor": "restricted-workload",
+      "line": 53
+    },
+    "ref89": {
+      "label": "L14 · Lab — copy a byte stream without dropping…",
+      "name": "linux",
+      "path": "14-linux-file-io-in-c.html",
+      "anchor": "copy-lab",
+      "line": 16
+    },
+    "ref90": {
+      "label": "L02 · Shell scripts are programs composed of co…",
+      "name": "linux",
+      "path": "02-shell-and-text-tools.html",
+      "anchor": "6-shell-scripts-are-programs-composed-of-commands",
+      "line": 414
+    },
+    "ref91": {
+      "label": "C11 · Parse rather than converting silently",
+      "name": "c-learn",
+      "path": "lessons/11-io-errors.html",
+      "anchor": "parse-rather-than-converting-silently",
+      "line": 35
+    },
+    "ref92": {
+      "label": "parse.c",
+      "name": "c-learn",
+      "path": "src/project/parse.c"
+    },
+    "ref93": {
+      "label": "C18 · Design the file-input extension on paper …",
+      "name": "c-learn",
+      "path": "lessons/18-project.html",
+      "anchor": "design-the-file-input-extension-on-paper-first",
+      "line": 91
+    },
+    "ref94": {
+      "label": "K03 · Configuration crosses a boundary before i…",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/pod-lifecycle/index.html",
+      "anchor": "configuration",
+      "line": 43
+    },
+    "ref95": {
+      "label": "K20 · Read the running process, not just the ma…",
+      "name": "k8s-learn",
+      "path": "modules/platform-security/linux-and-pod-security/index.html",
+      "anchor": "effective-controls",
+      "line": 91
+    },
+    "ref96": {
+      "label": "L03 · Inspect mounts and capacity",
+      "name": "linux",
+      "path": "03-filesystems.html",
+      "anchor": "inspect-mounts-and-capacity",
+      "line": 322
+    },
+    "ref97": {
+      "label": "L08 · Identify the device before touching it",
+      "name": "linux",
+      "path": "08-storage-and-devices.html",
+      "anchor": "inventory",
+      "line": 5
+    },
+    "ref98": {
+      "label": "test_project.c",
+      "name": "c-learn",
+      "path": "src/project/test_project.c"
+    },
+    "ref99": {
+      "label": "C18 · Checks and their limits",
+      "name": "c-learn",
+      "path": "lessons/18-project.html",
+      "anchor": "checks-and-their-limits",
+      "line": 85
+    },
+    "ref100": {
+      "label": "K12 · Separate a filesystem view from the data …",
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/persistent-storage/index.html",
+      "anchor": "storage-chain",
+      "line": 12
+    },
+    "ref101": {
+      "label": "K12 · A. Compare two replacement paths",
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/persistent-storage/index.html",
+      "anchor": "lab-a",
+      "line": 178
+    },
+    "ref102": {
+      "label": "volumes.yaml",
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/persistent-storage/volumes.yaml"
+    },
+    "ref103": {
+      "label": "K12 · Find the handoff that failed",
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/persistent-storage/index.html",
+      "anchor": "storage-differential",
+      "line": 148
+    },
+    "ref104": {
+      "label": "C18 · Extend the project",
+      "name": "c-learn",
+      "path": "lessons/18-project.html",
+      "anchor": "extend-the-project",
+      "line": 100
+    },
+    "ref105": {
+      "label": "L06 · Exercise 10 — Diagnose access using the f…",
+      "name": "linux",
+      "path": "06-users-groups-permissions.html",
+      "anchor": "exercise-10--diagnose-access-using-the-full-path",
+      "line": 591
+    },
+    "ref106": {
+      "label": "K12 · Assessment criteria",
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/persistent-storage/index.html",
+      "anchor": "assessment",
+      "line": 184
+    },
+    "ref107": {
+      "label": "K17 · Define the contract at each boundary",
+      "name": "k8s-learn",
+      "path": "modules/cka-readiness/pipeline-recovery/index.html",
+      "anchor": "pipeline",
+      "line": 12
+    },
+    "ref108": {
+      "label": "L09 · Understand a real .service file",
+      "name": "linux",
+      "path": "09-boot-services-and-logs.html",
+      "anchor": "6-understand-a-real-service-file",
+      "line": 284
+    },
+    "ref109": {
+      "label": "L09 · journalctl : ask narrow, reproducible que…",
+      "name": "linux",
+      "path": "09-boot-services-and-logs.html",
+      "anchor": "11-journalctl-ask-narrow-reproducible-questions",
+      "line": 572
+    },
+    "ref110": {
+      "label": "L05 · Signals and shutdown behavior",
+      "name": "linux",
+      "path": "05-linux-processes.html",
+      "anchor": "9-signals-and-shutdown-behavior",
+      "line": 430
+    },
+    "ref111": {
+      "label": "C14 · What the language guarantees",
+      "name": "c-learn",
+      "path": "lessons/14-undefined-behavior.html",
+      "anchor": "what-the-language-guarantees",
+      "line": 8
+    },
+    "ref112": {
+      "label": "C19 · Shared memory, separate execution",
+      "name": "c-learn",
+      "path": "lessons/19-threads-atomics.html",
+      "anchor": "shared-memory-separate-execution",
+      "line": 8
+    },
+    "ref113": {
+      "label": "C24 · A signal handler notifies the main code",
+      "name": "c-learn",
+      "path": "lessons/24-control-concurrency.html",
+      "anchor": "a-signal-handler-notifies-the-main-code",
+      "line": 34
+    },
+    "ref114": {
+      "label": "K03 · Predict a sidecar's lifecycle before choo…",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/pod-lifecycle/index.html",
+      "anchor": "ordered-shutdown",
+      "line": 115
+    },
+    "ref115": {
+      "label": "K04 · Version populations, not mutable servers",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/deployments/index.html",
+      "anchor": "release-model",
+      "line": 12
+    },
+    "ref116": {
+      "label": "LA4 · Experiment 2 — Reserve, touch, measure",
+      "name": "linux",
+      "path": "A4-memory-addressing-and-virtual-memory.html",
+      "anchor": "experiment-2--reserve-touch-measure",
+      "line": 95
+    },
+    "ref117": {
+      "label": "L17 · Memory: distinguish reservation, residenc…",
+      "name": "linux",
+      "path": "17-linux-systems-deep-dive.html",
+      "anchor": "memory",
+      "line": 27
+    },
+    "ref118": {
+      "label": "C08 · Owner and Borrowed Pointer",
+      "name": "c-learn",
+      "path": "lessons/08-allocation.html",
+      "anchor": "owner-and-borrowed-pointer",
+      "line": 12
+    },
+    "ref119": {
+      "label": "C15 · Sanitizers",
+      "name": "c-learn",
+      "path": "lessons/15-debugging.html",
+      "anchor": "sanitizers",
+      "line": 13
+    },
+    "ref120": {
+      "label": "K04 · A. Measure a rolling change",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/deployments/index.html",
+      "anchor": "lab-a",
+      "line": 229
+    },
+    "ref121": {
+      "label": "web.yaml",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/deployments/web.yaml"
+    },
+    "ref122": {
+      "label": "L17 · Isolation: compare what a workload sees w…",
+      "name": "linux",
+      "path": "17-linux-systems-deep-dive.html",
+      "anchor": "isolation",
+      "line": 83
+    },
+    "ref123": {
+      "label": "L20 · Lab — separate guest quota, host contenti…",
+      "name": "linux",
+      "path": "20-resource-and-cloud-performance.html",
+      "anchor": "guest",
+      "line": 54
+    },
+    "ref124": {
+      "label": "L17 · CPU: distinguish runnable work, waiting, …",
+      "name": "linux",
+      "path": "17-linux-systems-deep-dive.html",
+      "anchor": "cpu",
+      "line": 39
+    },
+    "ref125": {
+      "label": "L15 · Handle signals and choose a clock",
+      "name": "linux",
+      "path": "15-linux-processes-and-threads-in-c.html",
+      "anchor": "signals-and-time",
+      "line": 8
+    },
+    "ref126": {
+      "label": "K04 · B. Stop and undo a stalled revision",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/deployments/index.html",
+      "anchor": "lab-b",
+      "line": 231
+    },
+    "ref127": {
+      "label": "K04 · Three questions for the kubelet",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/deployments/index.html",
+      "anchor": "health-contract",
+      "line": 22
+    },
+    "ref128": {
+      "label": "L18 · Lab — reproduce slow work with little CPU",
+      "name": "linux",
+      "path": "18-profiling-and-tracing.html",
+      "anchor": "measure",
+      "line": 21
+    },
+    "ref129": {
+      "label": "report.py",
+      "name": "linux",
+      "path": "labs/report-service/report.py"
+    },
+    "ref130": {
+      "label": "requests.tsv",
+      "name": "linux",
+      "path": "labs/report-service/requests.tsv"
+    },
+    "ref131": {
+      "label": "C15 · Inspect a stack frame in a debugger",
+      "name": "c-learn",
+      "path": "lessons/15-debugging.html",
+      "anchor": "inspect-a-stack-frame-in-a-debugger",
+      "line": 59
+    },
+    "ref132": {
+      "label": "C14 · Conditions for valid access",
+      "name": "c-learn",
+      "path": "lessons/14-undefined-behavior.html",
+      "anchor": "conditions-for-valid-access",
+      "line": 48
+    },
+    "ref133": {
+      "label": "K06 · Feasibility first, preference second",
+      "name": "k8s-learn",
+      "path": "modules/workload-operations/placement-and-eviction/index.html",
+      "anchor": "placement",
+      "line": 12
+    },
+    "ref134": {
+      "label": "K07 · Three authorities can say “no”",
+      "name": "k8s-learn",
+      "path": "modules/workload-operations/capacity-and-autoscaling/index.html",
+      "anchor": "admission-vs-runtime",
+      "line": 17
+    },
+    "ref135": {
+      "label": "K07 · A. Observe three enforcement layers",
+      "name": "k8s-learn",
+      "path": "modules/workload-operations/capacity-and-autoscaling/index.html",
+      "anchor": "lab-a",
+      "line": 174
+    },
+    "ref136": {
+      "label": "K07 · From physical hardware to placements",
+      "name": "k8s-learn",
+      "path": "modules/workload-operations/capacity-and-autoscaling/index.html",
+      "anchor": "budget",
+      "line": 12
+    },
+    "ref137": {
+      "label": "L20 · Distinguish CPU work, memory locality, an…",
+      "name": "linux",
+      "path": "20-resource-and-cloud-performance.html",
+      "anchor": "cpu-memory",
+      "line": 13
+    },
+    "ref138": {
+      "label": "L17 · Define the symptom before choosing a tool",
+      "name": "linux",
+      "path": "17-linux-systems-deep-dive.html",
+      "anchor": "performance-baseline",
+      "line": 105
+    },
+    "ref139": {
+      "label": "K16 · Investigation one: timeout with healthy P…",
+      "name": "k8s-learn",
+      "path": "modules/administration-recovery/troubleshooting/index.html",
+      "anchor": "incidents",
+      "line": 46
+    },
+    "ref140": {
+      "label": "L17 · Capstone: investigate a slow, empty report",
+      "name": "linux",
+      "path": "17-linux-systems-deep-dive.html",
+      "anchor": "capstone",
+      "line": 104
+    },
+    "ref141": {
+      "label": "K07 · Assessment criteria",
+      "name": "k8s-learn",
+      "path": "modules/workload-operations/capacity-and-autoscaling/index.html",
+      "anchor": "assessment",
+      "line": 180
+    },
+    "ref142": {
+      "label": "C15 · Make a regression test before fixing the …",
+      "name": "c-learn",
+      "path": "lessons/15-debugging.html",
+      "anchor": "make-a-regression-test-before-fixing-the-loop",
+      "line": 71
+    },
+    "ref143": {
+      "label": "L10 · Lab 3 — Decode real routes",
+      "name": "linux",
+      "path": "10-networking.html",
+      "anchor": "lab-3--decode-real-routes",
+      "line": 816
+    },
+    "ref144": {
+      "label": "L10 · Lab 5 — Verify subnet calculations",
+      "name": "linux",
+      "path": "10-networking.html",
+      "anchor": "lab-5--verify-subnet-calculations",
+      "line": 825
+    },
+    "ref145": {
+      "label": "L10 · Lab 11 — Compare resolver layers",
+      "name": "linux",
+      "path": "10-networking.html",
+      "anchor": "lab-8--compare-resolver-layers",
+      "line": 860
+    },
+    "ref146": {
+      "label": "C13 · What the Linker Does",
+      "name": "c-learn",
+      "path": "lessons/13-linker-abi.html",
+      "anchor": "what-the-linker-does",
+      "line": 8
+    },
+    "ref147": {
+      "label": "C21 · Formatted input and stream orientation",
+      "name": "c-learn",
+      "path": "lessons/21-stream-formats.html",
+      "anchor": "formatted-input-and-stream-orientation",
+      "line": 9
+    },
+    "ref148": {
+      "label": "C28 · Streams, descriptors and system calls",
+      "name": "c-learn",
+      "path": "lessons/28-systems-boundaries.html",
+      "anchor": "layers",
+      "line": 7
+    },
+    "ref149": {
+      "label": "K09 · Name resolution is another connection",
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/service-discovery/index.html",
+      "anchor": "name-resolution",
+      "line": 98
+    },
+    "ref150": {
+      "label": "K09 · A. Trace a successful request",
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/service-discovery/index.html",
+      "anchor": "lab-a",
+      "line": 176
+    },
+    "ref151": {
+      "label": "L10 · Lab 9 — Start a controlled local HTTP ser…",
+      "name": "linux",
+      "path": "10-networking.html",
+      "anchor": "lab-10--start-a-controlled-local-http-service",
+      "line": 853
+    },
+    "ref152": {
+      "label": "L10 · Lab 10 — Observe an intentional connectio…",
+      "name": "linux",
+      "path": "10-networking.html",
+      "anchor": "lab-11--observe-an-intentional-connection-refusal",
+      "line": 858
+    },
+    "ref153": {
+      "label": "L16 · Lab — observe readiness and EOF without a…",
+      "name": "linux",
+      "path": "16-linux-ipc-sockets-and-terminals.html",
+      "anchor": "socket-lab",
+      "line": 17
+    },
+    "ref154": {
+      "label": "C28 · Lab: Copy bytes without assuming full tra…",
+      "name": "c-learn",
+      "path": "lessons/28-systems-boundaries.html",
+      "anchor": "copy",
+      "line": 15
+    },
+    "ref155": {
+      "label": "28_copy.c",
+      "name": "c-learn",
+      "path": "src/28_copy.c"
+    },
+    "ref156": {
+      "label": "K09 · The virtual frontend and its backend list",
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/service-discovery/index.html",
+      "anchor": "virtual-address",
+      "line": 61
+    },
+    "ref157": {
+      "label": "K09 · Worked investigation: answer from DNS, no…",
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/service-discovery/index.html",
+      "anchor": "port-incident",
+      "line": 127
+    },
+    "ref158": {
+      "label": "L10 · Lab 12 — Separate name lookup, TCP, TLS, …",
+      "name": "linux",
+      "path": "10-networking.html",
+      "anchor": "lab-12--separate-name-lookup-tcp-tls-and-http",
+      "line": 872
+    },
+    "ref159": {
+      "label": "L10 · 10.5 A successful request can still be slow",
+      "name": "linux",
+      "path": "10-networking.html",
+      "anchor": "request-latency",
+      "line": 792
+    },
+    "ref160": {
+      "label": "C28 · Keep a portable core and a target-specifi…",
+      "name": "c-learn",
+      "path": "lessons/28-systems-boundaries.html",
+      "anchor": "platform",
+      "line": 48
+    },
+    "ref161": {
+      "label": "L16 · Design a stream server around message bou…",
+      "name": "linux",
+      "path": "16-linux-ipc-sockets-and-terminals.html",
+      "anchor": "servers",
+      "line": 13
+    },
+    "ref162": {
+      "label": "K09 · B. Build a fault matrix",
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/service-discovery/index.html",
+      "anchor": "lab-b",
+      "line": 178
+    },
+    "ref163": {
+      "label": "L10 · Lab 13 — Investigate routes versus HTTP f…",
+      "name": "linux",
+      "path": "10-networking.html",
+      "anchor": "lab-13--investigate-routes-versus-http-failures",
+      "line": 878
+    },
+    "ref164": {
+      "label": "L10 · Lab 14 — Recognize service-binding scope …",
+      "name": "linux",
+      "path": "10-networking.html",
+      "anchor": "lab-14--recognize-service-binding-scope-from-examples",
+      "line": 885
+    },
+    "ref165": {
+      "label": "K11 · The path to the page",
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/ingress-gateway-tls/index.html",
+      "anchor": "edge-path",
+      "line": 12
+    },
+    "ref166": {
+      "label": "K11 · A. Route with trusted test TLS",
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/ingress-gateway-tls/index.html",
+      "anchor": "lab-a",
+      "line": 199
+    },
+    "ref167": {
+      "label": "K11 · Separate certificate choice, trust, and r…",
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/ingress-gateway-tls/index.html",
+      "anchor": "tls-checks",
+      "line": 137
+    },
+    "ref168": {
+      "label": "K04 · Worked release: all containers start, rol…",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/deployments/index.html",
+      "anchor": "broken-readiness",
+      "line": 53
+    },
+    "ref169": {
+      "label": "K17 · Worked ledger: detect missing work withou…",
+      "name": "k8s-learn",
+      "path": "modules/cka-readiness/pipeline-recovery/index.html",
+      "anchor": "reconciliation-ledger",
+      "line": 97
+    },
+    "ref170": {
+      "label": "K16 · Assessment criteria",
+      "name": "k8s-learn",
+      "path": "modules/administration-recovery/troubleshooting/index.html",
+      "anchor": "assessment",
+      "line": 119
+    },
+    "ref171": {
+      "label": "K09 · Assessment criteria",
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/service-discovery/index.html",
+      "anchor": "assessment",
+      "line": 182
+    },
+    "ref172": {
+      "label": "K04 · Assessment criteria",
+      "name": "k8s-learn",
+      "path": "modules/control-loop/deployments/index.html",
+      "anchor": "assessment",
+      "line": 235
+    },
+    "ref173": {
+      "label": "K12 A",
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/persistent-storage/index.html",
+      "anchor": "lab-a",
+      "line": 178
+    },
+    "ref174": {
+      "label": "K11 A",
+      "name": "k8s-learn",
+      "path": "modules/networking-storage/ingress-gateway-tls/index.html",
+      "anchor": "lab-a",
+      "line": 199
+    }
   }
 }
