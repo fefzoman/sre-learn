@@ -49,3 +49,26 @@ class Curriculum(unittest.TestCase):
         for lesson in links['lessons'].values():
             if 'anchor' in lesson:
                 self.assertGreater(lesson['line'], 0)
+
+    def test_three_repository_plan(self):
+        plan = (ROOT / 'STUDY-PLAN.md').read_text()
+        tracks = json.loads((ROOT / 'course/tracks.json').read_text())
+        sources = json.loads((ROOT / 'course/links.json').read_text())['lessons']
+        self.assertEqual(len(tracks), 12)
+        for i, row in enumerate(tracks):
+            anchor = f'id="plan-{i+1:02}"'
+            self.assertIn(anchor, self.page)
+            self.assertIn(anchor, plan)
+            if i < 4:
+                self.assertEqual(len(row['focus']), 6)
+                self.assertTrue(all(len(day) == 3 for day in row['focus']))
+            for name, track in zip(('linux', 'c-learn', 'k8s-learn'), row['tracks'], strict=True):
+                self.assertTrue(track['refs'])
+                for key in track['refs']:
+                    self.assertEqual(sources[key]['name'], name)
+        for day, entry in enumerate(self.days, 1):
+            self.assertIn(f'(CURRICULUM.md#day-{day})', plan)
+            self.assertIn(f'id="day-{day}"', self.book)
+            self.assertTrue(any(block['refs'] for block in entry['blocks']))
+        for anchor in re.findall(r'\(CURRICULUM.md#([\w-]+)\)', plan):
+            self.assertIn(f'id="{anchor}"', self.book)

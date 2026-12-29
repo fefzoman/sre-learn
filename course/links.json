@@ -1129,6 +1129,151 @@
       "path": "modules/networking-storage/ingress-gateway-tls/index.html",
       "anchor": "lab-a",
       "line": 199
+    },
+    "L01": {
+      "name": "linux",
+      "path": "01-linux-overview.html",
+      "label": "L01 · linux overview"
+    },
+    "L02": {
+      "name": "linux",
+      "path": "02-shell-and-text-tools.html",
+      "label": "L02 · shell and text tools"
+    },
+    "L13": {
+      "name": "linux",
+      "path": "13-building-software.html",
+      "label": "L13 · building software"
+    },
+    "C00": {
+      "name": "c-learn",
+      "path": "lessons/00-getting-started.html",
+      "label": "C00 · getting started"
+    },
+    "C01": {
+      "name": "c-learn",
+      "path": "lessons/01-model-and-tools.html",
+      "label": "C01 · model and tools"
+    },
+    "C02": {
+      "name": "c-learn",
+      "path": "lessons/02-numbers.html",
+      "label": "C02 · numbers"
+    },
+    "C04": {
+      "name": "c-learn",
+      "path": "lessons/04-objects-addresses.html",
+      "label": "C04 · objects addresses"
+    },
+    "C05": {
+      "name": "c-learn",
+      "path": "lessons/05-pointers.html",
+      "label": "C05 · pointers"
+    },
+    "C06": {
+      "name": "c-learn",
+      "path": "lessons/06-arrays.html",
+      "label": "C06 · arrays"
+    },
+    "C07": {
+      "name": "c-learn",
+      "path": "lessons/07-lifetime.html",
+      "label": "C07 · lifetime"
+    },
+    "C12": {
+      "name": "c-learn",
+      "path": "lessons/12-compilation-units.html",
+      "label": "C12 · compilation units"
+    },
+    "K01": {
+      "name": "k8s-learn",
+      "path": "modules/control-loop/linux-and-containers/index.html",
+      "label": "K01 · linux and containers"
+    },
+    "K02": {
+      "name": "k8s-learn",
+      "path": "modules/control-loop/api-and-reconciliation/index.html",
+      "label": "K02 · api and reconciliation"
+    },
+    "K03": {
+      "name": "k8s-learn",
+      "path": "modules/control-loop/pod-lifecycle/index.html",
+      "label": "K03 · pod lifecycle"
+    },
+    "L06": {
+      "name": "linux",
+      "path": "06-users-groups-permissions.html",
+      "label": "L06 · users groups permissions"
+    },
+    "L14": {
+      "name": "linux",
+      "path": "14-linux-file-io-in-c.html",
+      "label": "L14 · linux file io in c"
+    },
+    "L08": {
+      "name": "linux",
+      "path": "08-storage-and-devices.html",
+      "label": "L08 · storage and devices"
+    },
+    "C08": {
+      "name": "c-learn",
+      "path": "lessons/08-allocation.html",
+      "label": "C08 · allocation"
+    },
+    "C09": {
+      "name": "c-learn",
+      "path": "lessons/09-strings.html",
+      "label": "C09 · strings"
+    },
+    "C10": {
+      "name": "c-learn",
+      "path": "lessons/10-struct-layout.html",
+      "label": "C10 · struct layout"
+    },
+    "LA4": {
+      "name": "linux",
+      "path": "A4-memory-addressing-and-virtual-memory.html",
+      "label": "LA4 · memory addressing and virtual memory"
+    },
+    "L18": {
+      "name": "linux",
+      "path": "18-profiling-and-tracing.html",
+      "label": "L18 · profiling and tracing"
+    },
+    "C14": {
+      "name": "c-learn",
+      "path": "lessons/14-undefined-behavior.html",
+      "label": "C14 · undefined behavior"
+    },
+    "C19": {
+      "name": "c-learn",
+      "path": "lessons/19-threads-atomics.html",
+      "label": "C19 · threads atomics"
+    },
+    "C15": {
+      "name": "c-learn",
+      "path": "lessons/15-debugging.html",
+      "label": "C15 · debugging"
+    },
+    "C13": {
+      "name": "c-learn",
+      "path": "lessons/13-linker-abi.html",
+      "label": "C13 · linker abi"
+    },
+    "C21": {
+      "name": "c-learn",
+      "path": "lessons/21-stream-formats.html",
+      "label": "C21 · stream formats"
+    },
+    "L25": {
+      "name": "linux",
+      "path": "25-platform-operations.html",
+      "label": "L25 · platform operations"
+    },
+    "C25": {
+      "name": "c-learn",
+      "path": "lessons/25-engineering.html",
+      "label": "C25 · engineering"
     }
   }
 }

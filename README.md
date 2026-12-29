@@ -1,10 +1,23 @@
 # SRE for data platforms
 
-**[Begin chapter 01 · Service ownership and reliability](CURRICULUM.md#week-01)** · [Full curriculum](CURRICULUM.md) · [Lab setup](CURRICULUM.md#setup)
+**[Start here · Linux, C and Kubernetes study plan](STUDY-PLAN.md)**
+
+[Day 1 · Exact lesson sections](CURRICULUM.md#day-1) · [Begin chapter 01 · Service ownership and reliability](CURRICULUM.md#week-01) · [Full curriculum](CURRICULUM.md) · [Lab setup](CURRICULUM.md#setup)
 
 A buyer uses an inventory report every ten minutes. One morning the worker exits successfully and the dashboard shows three records. One product is missing. Your first job is to explain how that happened. Your last is to lead an incident, recover the missing work and prove the buyer can trust the report again.
 
 Follow **one chapter each week for 12 weeks**. Each chapter teaches a reliability concept, works through a decision, gives you six days of practice, then asks for a demonstration. The same service record grows throughout the course.
+
+## What to study across the three repositories
+
+Use the [three-repository map](STUDY-PLAN.md#twelve-week-map) to see the lesson numbers side by side. Choose a week for its Linux, C and Kubernetes outcomes. Select a **day** for exact section links, exercises and evidence. The local reader has the same **Three-repo plan** in its sidebar.
+
+| First month | Linux | C | Kubernetes |
+| --- | --- | --- | --- |
+| [01](STUDY-PLAN.md#plan-01) | Processes, streams and builds | Objects, pointers and exit status | Pods, reconciliation and Jobs |
+| [02](STUDY-PLAN.md#plan-02) | Inodes, permissions and file I/O | Memory, parsing and validation | Configuration, identity and volumes |
+| [03](STUDY-PLAN.md#plan-03) | Services, cgroups and tracing | Signals, allocation and debugging | Termination, rollouts and resource limits |
+| [04](STUDY-PLAN.md#plan-04) | Routing, DNS and sockets | TCP and content checks | Services, readiness, ingress and TLS |
 
 ## What to study next
 
@@ -51,7 +64,7 @@ Use [evidence](templates/evidence.csv), [release](templates/release.md) and [inc
 
 ## Maintain the two editions
 
-Edit the chapter text in lessons/, lab commands in homelabs/, curriculum in course/weeks.json and assignments in course/days.json. The setup and first-month assessment live in course/. Use course/links.json for sibling targets and pinned revisions. Update line numbers when refreshing HTML anchors. The layout, stylesheet and tracker are in assets/. The standard-library builder writes both editions. Commit both generated files with their sources.
+Edit the chapter text in lessons/, lab commands in homelabs/, curriculum in course/weeks.json assignments in course/days.json and the three-repository map in course/tracks.json. The setup and first-month assessment live in course/. Use course/links.json for sibling targets and pinned revisions. Update line numbers when refreshing HTML anchors. The layout, stylesheet and tracker are in assets/. The standard-library builder writes both editions and the study plan. Commit all three generated files with their sources.
 
 ```bash
 make build

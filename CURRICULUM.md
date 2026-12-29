@@ -1,5 +1,7 @@
 # Site reliability engineering for a data service
 
+[Open the Linux, C and Kubernetes study plan](STUDY-PLAN.md)
+
 A buyer needs a correct report every ten minutes. Start with the service promise. End by leading a timed incident and proving the data is safe again.
 
 Read each lesson, answer its question, then use the six-day plan and lab together. Open the downloaded **index.html** for checkboxes, daily notes and local lesson links. Both editions use the same material. [Setup and requirements](README.md) · [Lab profiles](#setup)
@@ -74,6 +76,8 @@ kubectl --context=core get pods -A
 
 **Who relies on the result, and where can you observe a broken promise?**
 
+[Linux, C and Kubernetes for week 01](STUDY-PLAN.md#plan-01)
+
 **This week’s result** · A service contract with a consumer, boundary, deadline and named owner.
 
 ### Why does an engineering team need an SRE?
@@ -133,6 +137,8 @@ Start Monday with the chapter. Each block takes two hours. Use the command sheet
 
 Copy the objective template to your evidence folder. Fill in only the consumer, schedule owner, source, deadline and observation point. Leave the target blank. Run the line counter on the duplicate fixture. Attach the exit code and the buyer’s conflicting verdict. Use this pair to explain why you need a separate reader.
 
+<a id="day-1"></a>
+
 **Mon · Day 1 · Who starts the process?**
 
 - **Linux** · Use the Linux VM terminal. Record uname -m, id and ps -o pid,ppid,tty,stat,comm -p 1,$$. Do L05 exercises 1–3 with a child you own. Why does plain ps omit some processes? <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/01-linux-overview.html#L6">L01 · Before your first command</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/05-linux-processes.html#L656">L05 · Exercise 1 — Identify the current shell a…</a>
@@ -140,6 +146,8 @@ Copy the objective template to your evidence folder. Fill in only the consumer, 
 - **Kubernetes** · Start core. Run assignment A in its own namespace. Contrast the process that kubectl exec starts with the sleep already running as PID 1. Save only PID, command, node and Pod UID. Use the sibling lab checklist to verify the selected profile. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/index.html#L281">K00 · Run your first lab</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/linux-and-containers/index.html#L142">K01 · A. Inspect the process and network</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/labs/README.md">Kubernetes · Lab tools</a>
 
 Evidence · Show a process tree for the VM and a separate one for the container. Distinguish a process ID, a container and a Pod UID.
+
+<a id="day-2"></a>
 
 **Tue · Day 2 · Where do output and failures go?**
 
@@ -149,6 +157,8 @@ Evidence · Show a process tree for the VM and a separate one for the container.
 
 Evidence · Draw descriptor destinations before and after each redirect. Show how a missing output file, an exit code and an image error differ.
 
+<a id="day-3"></a>
+
 **Wed · Day 3 · Does a new executable mean a new process?**
 
 - **Linux** · Compare a shell running a child with a shell invoking exec. Use a subshell so your terminal stays open. Trace fork or clone, execve and wait with strace -f on a command you own. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/05-linux-processes.html#L81">L05 · How Linux starts a process: fork, exec an…</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/13-building-software.html#L5">L13 · Compile separately, then link</a>
@@ -156,6 +166,8 @@ Evidence · Draw descriptor destinations before and after each redirect. Show ho
 - **Kubernetes** · Run the guided Service fault in a fresh namespace. Follow ownerReferences from Pod to ReplicaSet to Deployment. Compare replacement of a managed Pod with deletion of an unmanaged Pod. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/api-and-reconciliation/index.html#L84">K02 · Describe what should stay true</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/api-and-reconciliation/index.html#L190">K02 · A. Follow a reconcile loop</a>
 
 Evidence · Annotate one process transition and one controller replacement. State exactly which identifiers changed and which remained stable.
+
+<a id="day-4"></a>
 
 **Thu · Day 4 · What is rebuilt and what is retried?**
 
@@ -165,6 +177,8 @@ Evidence · Annotate one process transition and one controller replacement. Stat
 
 Evidence · Sketch the chain from a header to an executable, image, Pod and Job. Mark where a build error and a failed input are detected.
 
+<a id="day-5"></a>
+
 **Fri · Day 5 · Run the same input twice**
 
 - **Lab 1** · From the kit, run make bin/count. Feed good, short and duplicate files through stdin. Save stdout, stderr and exit status. Reproduce the count in your own C function before reading the reference. <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/src/11_io.c">11_io.c</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/Makefile">Makefile</a>
@@ -172,6 +186,8 @@ Evidence · Sketch the chain from a header to an executable, image, Pod and Job.
 - **Lab 3** · Run 01-retry.yaml. Collect all Pods for count-retry, even the failed attempts. Compare attempt count with distinct input count. Explain why a retry cannot create ID 103. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/batch-and-node-workloads/index.html#L17">K05 · A batch has attempts, not just a process</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/17-linux-systems-deep-dive.html#L94">L17 · Shell: predict data flow and failure repo…</a>
 
 Evidence · Keep a six-row matrix covering three local cases and three cluster cases, plus a separate retry record.
+
+<a id="day-6"></a>
 
 **Sat · Day 6 · Prove which result you can trust**
 
@@ -182,6 +198,8 @@ Evidence · Keep a six-row matrix covering three local cases and three cluster c
 Evidence · Pass when you can explain why all three cases can be observed correctly and one still violates the intended contract. Record what must change next week.
 
 Supporting lessons · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/05-linux-processes.html">L05 · linux processes</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/03-expressions.html">C03 · expressions</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/batch-and-node-workloads/index.html">K05 · batch and node workloads</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/labs/README.md">Kubernetes · Lab tools</a>
+
+<a id="lab-01"></a>
 
 ### Homelab
 
@@ -244,6 +262,8 @@ An output can look complete yet represent the wrong interval. Next, turn this co
 
 **How can a worker improve its own success rate while users receive fewer usable batches?**
 
+[Linux, C and Kubernetes for week 02](STUDY-PLAN.md#plan-02)
+
 **This week’s result** · A six-window ledger with a reproducible denominator and explicit verdicts.
 
 ### Choose the unit before writing the query
@@ -305,6 +325,8 @@ Start Monday with the chapter. Each block takes two hours. Use the command sheet
 
 Take the promise from week 1 and write the six expected keys before you run the fixture. For each key, record publication time, content verdict, coverage and final outcome. Change only the fourth timestamp in the lab. Attach the two numerators and explain why both denominators remain six.
 
+<a id="day-7"></a>
+
 **Mon · Day 7 · Can two readers see different files?**
 
 - **Linux** · In a temporary directory hold a file open with exec 3&lt;file, then rename a different file over the path. Compare stat on the name and stat -L on /proc/$$/fd/3. Read both and close descriptor 3. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/03-filesystems.html#L127">L03 · Inode vs file descriptor</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/03-filesystems.html#L399">L03 · Deep dive: Linux directories, directory e…</a>
@@ -312,6 +334,8 @@ Take the promise from week 1 and write the six expected keys before you run the 
 - **Kubernetes** · In core run the provided site.yaml. Compare seed completion, reader logs and an explicit HTTP request from reader. In a new Pod, fail the init container and describe how far startup proceeds. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/pod-lifecycle/index.html#L155">K03 · A. Build a shared-volume startup dependency</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/pod-lifecycle/site.yaml">site.yaml</a>
 
 Evidence · Explain why reading the shared file does not prove nginx served it. Retain one filesystem observation and one independent HTTP result.
+
+<a id="day-8"></a>
 
 **Tue · Day 8 · Who is allowed to open the input?**
 
@@ -321,6 +345,8 @@ Evidence · Explain why reading the shared file does not prove nginx served it. 
 
 Evidence · Show an unchanged environment variable and an updated file, or a measured timeout. Explain why changing a ConfigMap cannot repair a denied directory traversal.
 
+<a id="day-9"></a>
+
 **Wed · Day 9 · What counts as a valid record?**
 
 - **Linux** · Compile L14’s byte copier. Compare input and output using cmp. Close only its output descriptor and record the error. Write a shell loop that preserves the exit code of each check. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/14-linux-file-io-in-c.html#L16">L14 · Lab — copy a byte stream without dropping…</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/02-shell-and-text-tools.html#L414">L02 · Shell scripts are programs composed of co…</a>
@@ -328,6 +354,8 @@ Evidence · Show an unchanged environment variable and an updated file, or a mea
 - **Kubernetes** · Run 02-check.yaml in a new core namespace. Compare good, short, duplicate and unreadable inputs. The ConfigMap volumes use decimal 292 and 256 for octal 0444 and 0400. Verify effective user and actual exit codes. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/pod-lifecycle/index.html#L43">K03 · Configuration crosses a boundary before i…</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/platform-security/linux-and-pod-security/index.html#L91">K20 · Read the running process, not just the ma…</a>
 
 Evidence · Prove invalid data and unreadable data produce distinct outcomes. Keep your own checker separate from the existing number utility.
+
+<a id="day-10"></a>
 
 **Thu · Day 10 · What survives a replacement?**
 
@@ -337,6 +365,8 @@ Evidence · Prove invalid data and unreadable data produce distinct outcomes. Ke
 
 Evidence · Predict what survives if only the process restarts, then if the Pod is replaced while the claim remains.
 
+<a id="day-11"></a>
+
 **Fri · Day 11 · Break access and storage separately**
 
 - **Lab 1** · Finish K12 A. Replace only the marker Pod and verify /durable/id versus /scratch/id. Use a separate dummy claim for a nonexistent class. Leave the original claim intact. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/persistent-storage/index.html#L178">K12 · A. Compare two replacement paths</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/persistent-storage/volumes.yaml">volumes.yaml</a>
@@ -344,6 +374,8 @@ Evidence · Predict what survives if only the process restarts, then if the Pod 
 - **Lab 3** · Publish only complete checks to a staged file in the destination directory. Run a bad batch after a good one. Verify the published file is unchanged and the input failure is visible separately. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/17-linux-systems-deep-dive.html#L128">L17 · Lab — preserve the last good report</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/18-project.html#L100">C18 · Extend the project</a>
 
 Evidence · Submit the UID, restart count and marker state for both experiments. Identify the boundary between atomic replacement and durability.
+
+<a id="day-12"></a>
 
 **Sat · Day 12 · Reconcile the evidence**
 
@@ -354,6 +386,8 @@ Evidence · Submit the UID, restart count and marker state for both experiments.
 Evidence · Pass with all checker cases, evidence for both storage boundaries and two different failure classes. Keep partial K12 work marked partial.
 
 Supporting lessons · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/03-filesystems.html">L03 · filesystems</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/17-linux-systems-deep-dive.html">L17 · linux systems deep dive</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/11-io-errors.html">C11 · io errors</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/18-project.html">C18 · project</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/persistent-storage/index.html">K12 · persistent storage</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/29-file-records.html">C29 · Record validation</a>
+
+<a id="lab-02"></a>
 
 ### Homelab
 
@@ -453,6 +487,8 @@ The ledger tells you which windows failed. Next, decide how much risk to accept 
 
 **How much failure can the service absorb, and which work still fits before a deadline?**
 
+[Linux, C and Kubernetes for week 03](STUDY-PLAN.md#plan-03)
+
 **This week’s result** · A signed-off practice objective, a budget calculation and a shutdown timeline.
 
 ### Choose a target that changes a decision
@@ -514,6 +550,8 @@ Start Monday with the chapter. Each block takes two hours. Use the command sheet
 
 Apply the practice objective to the ledger rules you wrote in week 2. A release is expected to block publication for one complete interval. Decide whether you would allow it at 18, 21 and 22 prior misses. State whether the rollout can be rescheduled. Keep the 800 ms request timeout separate from the batch deadline.
 
+<a id="day-13"></a>
+
 **Mon · Day 13 · How should a worker stop?**
 
 - **Linux** · Inspect an existing harmless unit read-only. Use systemctl show for main PID and result. Pair it with journalctl -u. For signal practice target only your own test worker. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/09-boot-services-and-logs.html#L284">L09 · Understand a real .service file</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/09-boot-services-and-logs.html#L572">L09 · journalctl : ask narrow, reproducible que…</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/05-linux-processes.html#L430">L05 · Signals and shutdown behavior</a>
@@ -521,6 +559,8 @@ Apply the practice objective to the ledger rules you wrote in week 2. A release 
 - **Kubernetes** · Return to core. Trace termination grace, preStop and process exit. Run K04’s baseline using web.yaml. Identify the init command, readiness target, ReplicaSet owner and named port. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/pod-lifecycle/index.html#L115">K03 · Predict a sidecar&#x27;s lifecycle before choo…</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/deployments/index.html#L12">K04 · Version populations, not mutable servers</a>
 
 Evidence · Draw a timeline from deletion request to process exit. Mark where a partial report could become visible.
+
+<a id="day-14"></a>
 
 **Tue · Day 14 · When does allocated memory become resident?**
 
@@ -530,6 +570,8 @@ Evidence · Draw a timeline from deletion request to process exit. Mark where a 
 
 Evidence · Save a before-and-after memory table plus one timeline that shows when a replacement becomes eligible for traffic.
 
+<a id="day-15"></a>
+
 **Wed · Day 15 · How do you isolate resource pressure?**
 
 - **Linux** · Read your cgroup membership. Locate the correct cgroup v2 directory before reading cpu.stat, memory.current and memory.events. Compare deltas. Distinguish guest contention from a group limit. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/17-linux-systems-deep-dive.html#L83">L17 · Isolation: compare what a workload sees w…</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/20-resource-and-cloud-performance.html#L54">L20 · Lab — separate guest quota, host contenti…</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/17-linux-systems-deep-dive.html#L39">L17 · CPU: distinguish runnable work, waiting, …</a>
@@ -537,6 +579,8 @@ Evidence · Save a before-and-after memory table plus one timeline that shows wh
 - **Kubernetes** · Cause a stalled revision with /missing. Observe healthy old endpoints, failed new readiness and rollout timeout. Undo and correct your local copy. Check logs from the gracefully terminated kit worker. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/deployments/index.html#L231">K04 · B. Stop and undo a stalled revision</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/deployments/index.html#L22">K04 · Three questions for the kubelet</a>
 
 Evidence · Explain why a stalled rollout can coexist with successful client requests, and why neither tells you that the correct batch was published.
+
+<a id="day-16"></a>
 
 **Thu · Day 16 · Which component enforces a limit?**
 
@@ -546,6 +590,8 @@ Evidence · Explain why a stalled rollout can coexist with successful client req
 
 Evidence · Build a decision table with the first object or state you can observe, the enforcing component and the disconfirming evidence.
 
+<a id="day-17"></a>
+
 **Fri · Day 17 · Change only one limit**
 
 - **Lab 1** · Run 03-normal then 03-tight in an otherwise empty namespace. Keep the allocation constant. Record the actual reason, exit status, stderr and events. Inspect the terminated Pod before any retry. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/capacity-and-autoscaling/index.html#L12">K07 · From physical hardware to placements</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/17-linux-systems-deep-dive.html#L27">L17 · Memory: distinguish reservation, residenc…</a>
@@ -553,6 +599,8 @@ Evidence · Build a decision table with the first object or state you can observ
 - **Lab 3** · Shuffle the termination records from normal shutdown, memory pressure and CPU tests. Hide names during classification. State one plausible alternative and evidence that rules it out. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/17-linux-systems-deep-dive.html#L105">L17 · Define the symptom before choosing a tool</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/administration-recovery/troubleshooting/index.html#L46">K16 · Investigation one: timeout with healthy P…</a>
 
 Evidence · Show how CPU limits can change duration without changing correctness. Do not use exit 137 as the sole explanation for a termination.
+
+<a id="day-18"></a>
 
 **Sat · Day 18 · Investigate a missed deadline**
 
@@ -563,6 +611,8 @@ Evidence · Show how CPU limits can change duration without changing correctness
 Evidence · Pass if you distinguish the layer for each failure, support the conclusion with independent evidence and show correct output after repair.
 
 Supporting lessons · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/09-boot-services-and-logs.html">L09 · boot services and logs</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/15-linux-processes-and-threads-in-c.html">L15 · linux processes and threads in c</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/20-resource-and-cloud-performance.html">L20 · resource and cloud performance</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/24-control-concurrency.html">C24 · control concurrency</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/deployments/index.html">K04 · deployments</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/capacity-and-autoscaling/index.html">K07 · capacity and autoscaling</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/30-signal-worker.html">C30 · Signal worker</a>
+
+<a id="lab-03"></a>
 
 ### Homelab
 
@@ -654,6 +704,8 @@ Once the objective is explicit, instrumentation must tell you which mechanism is
 
 **How do you decide which signal deserves attention when different dashboards disagree?**
 
+[Linux, C and Kubernetes for week 04](STUDY-PLAN.md#plan-04)
+
 **This week’s result** · A fault matrix with a control observation that can disprove each suspected cause.
 
 ### Start where the consumer stands
@@ -719,6 +771,8 @@ Start Monday with the chapter. Each block takes two hours. Use the command sheet
 
 Choose a deadline miss from week 3. Write the first observation that would implicate DNS and one that would rule it out. Repeat for routing, application health and content. Run the five variations in the command sheet. Keep one failed prediction and explain how the evidence changed your next command.
 
+<a id="day-19"></a>
+
 **Mon · Day 19 · How does a name become an address?**
 
 - **Linux** · Draw the Mac, VM, Minikube node, Pod and Service boundaries. Record ip route get for a known lab address and compare getent with a DNS query. Calculate the network and broadcast for a test IPv4 prefix. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L816">L10 · Lab 3 — Decode real routes</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L825">L10 · Lab 5 — Verify subnet calculations</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L860">L10 · Lab 11 — Compare resolver layers</a>
@@ -726,6 +780,8 @@ Choose a deadline miss from week 3. Write the first observation that would impli
 - **Kubernetes** · On fleet place one K04 backend and one client on different nodes as in K09 A. Confirm placement. Resolve web within the same namespace and from a second namespace. Explain the short-name difference. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/service-discovery/index.html#L98">K09 · Name resolution is another connection</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/service-discovery/index.html#L176">K09 · A. Trace a successful request</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/deployments/web.yaml">web.yaml</a>
 
 Evidence · Record what each address represents. Show the short name, the namespace-qualified name and the observed cluster domain.
+
+<a id="day-20"></a>
 
 **Tue · Day 20 · What does TCP success prove?**
 
@@ -735,6 +791,8 @@ Evidence · Record what each address represents. Show the short name, the namesp
 
 Evidence · Prove one failure after name resolution and one after TCP connection. Explain why the local socketpair never exercised DNS or routing.
 
+<a id="day-21"></a>
+
 **Wed · Day 21 · Can healthy HTTP hide damaged data?**
 
 - **Linux** · Record lookup, connect and total time for one known lab request. Explain that curl’s phase timestamps accumulate. Separate a connection refusal from a slow response. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L872">L10 · Lab 12 — Separate name lookup, TCP, TLS, …</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L792">L10 · 10.5 A successful request can still be slow</a>
@@ -742,6 +800,8 @@ Evidence · Prove one failure after name resolution and one after TCP connection
 - **Kubernetes** · Start 04-site in a fresh fleet namespace. Check /ready and /batch.txt independently. Run the delivery Job. Change only one selector or targetPort and restore before the next test. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/deployments/index.html#L22">K04 · Three questions for the kubelet</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/service-discovery/index.html#L178">K09 · B. Build a fault matrix</a>
 
 Evidence · Keep an ordered evidence chain from resolver output to actual IDs. Identify the earliest failing layer in each experiment.
+
+<a id="day-22"></a>
 
 **Thu · Day 22 · Which route did you actually test?**
 
@@ -751,6 +811,8 @@ Evidence · Keep an ordered evidence chain from resolver output to actual IDs. I
 
 Evidence · Demonstrate that a direct backend request can pass while routing fails. Record the controller result or mark the edge path blocked. Do not award the full Gateway or TLS assessment for an HTTP test.
 
+<a id="day-23"></a>
+
 **Fri · Day 23 · Build a five-fault matrix**
 
 - **Lab 1** · Run baseline, nonexistent name and bad Service selector as separate cases. Before each change predict resolver result, ready endpoints, TCP and HTTP. Restore and retest baseline between cases. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/service-discovery/index.html#L178">K09 · B. Build a fault matrix</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/administration-recovery/troubleshooting/index.html#L12">K16 · Turn symptoms into hypotheses</a>
@@ -758,6 +820,8 @@ Evidence · Demonstrate that a direct backend request can pass while routing fai
 - **Lab 3** · Keep readiness healthy and return 101, 102, 102. Run a new uniquely named delivery Job. Show the HTTP response and checker result. Restore good data and repeat. Distinguish a corrected file from a replayed batch. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/capstone/README.md">README.md</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/cka-readiness/pipeline-recovery/index.html#L97">K17 · Worked ledger: detect missing work withou…</a>
 
 Evidence · Save the complete fault matrix with one baseline and five isolated faults. Identify exactly which monitoring signal misses each problem.
+
+<a id="day-24"></a>
 
 **Sat · Day 24 · Run the month-end practical**
 
@@ -768,6 +832,8 @@ Evidence · Save the complete fault matrix with one baseline and five isolated f
 Evidence · Pass when your report can distinguish healthy infrastructure, correct data and delivery on time. Preserve incomplete repository assignments in the backlog.
 
 Supporting lessons · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html">L10 · networking</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/16-linux-ipc-sockets-and-terminals.html">L16 · linux ipc sockets and terminals</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/28-systems-boundaries.html">C28 · systems boundaries</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/service-discovery/index.html">K09 · service discovery</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/ingress-gateway-tls/index.html">K11 · ingress gateway tls</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/31-address-resolution-tcp.html">C31 · DNS and TCP</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/labs/report-service/diagnose.py">Linux · Service diagnosis</a>
+
+<a id="lab-04"></a>
 
 ### Homelab
 
@@ -898,6 +964,8 @@ A healthy path under one request may fail under load. Measure how much demand fi
 
 **What promise survives the loss of the busiest node during a rollout?**
 
+[Linux, C and Kubernetes for week 05](STUDY-PLAN.md#plan-05)
+
 **This week’s result** · A capacity worksheet for normal operation, deployment and a lost node.
 
 ### Capacity is measured against useful work
@@ -957,55 +1025,69 @@ Start Monday with the chapter. Each block takes two hours. Use the command sheet
 
 Use the signals from week 4. Draw four replicas spread 2 + 2 across nodes. Estimate the oldest queued age after a node loss at 80 arrivals per second. Try 2 + 2 + 1 on three nodes. Compare the surviving replicas after the largest loss, then impose the shared database ceiling. State which constraint you would change first.
 
+<a id="day-25"></a>
+
 **Mon · Day 25 · What capacity is allocatable?**
 
-- **Kubernetes** · Use a clean fleet-drain two-node Minikube profile for stateless scheduling drills. Inspect node allocatable resources.
-- **Platform operations** · Package the checker into a Helm chart. Separate defaults from environment values.
-- **Access and networking** · Use a dedicated ServiceAccount. Test allowed and denied actions with kubectl auth can-i.
+- **Kubernetes** · Use a clean fleet-drain two-node Minikube profile for stateless scheduling drills. Inspect node allocatable resources. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/placement-and-eviction/index.html">K06 · placement and eviction</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/20-resource-and-cloud-performance.html">L20 · resource and cloud performance</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/25-platform-operations.html">L25 · platform operations</a>
+- **Platform operations** · Package the checker into a Helm chart. Separate defaults from environment values. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/administration-recovery/helm-kustomize-operators/index.html">K13 · helm kustomize operators</a>
+- **Access and networking** · Use a dedicated ServiceAccount. Test allowed and denied actions with kubectl auth can-i. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/identity-and-access/index.html">K08 · identity and access</a>
 
 Evidence · Save a baseline and a prediction.
 
+<a id="day-26"></a>
+
 **Tue · Day 26 · Which constraint binds?**
 
-- **Kubernetes** · Test requests, affinity, taints, tolerations and topology spread. Explain a Pending Pod from events.
-- **Platform operations** · Render and validate two versions. Break one value, inspect rollout status and roll back.
-- **Access and networking** · Apply a namespace Role and RoleBinding. Confirm the workload can run without cluster-wide privileges.
+- **Kubernetes** · Test requests, affinity, taints, tolerations and topology spread. Explain a Pending Pod from events. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/placement-and-eviction/index.html">K06 · placement and eviction</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/17-linux-systems-deep-dive.html">L17 · linux systems deep dive</a>
+- **Platform operations** · Render and validate two versions. Break one value, inspect rollout status and roll back. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/administration-recovery/helm-kustomize-operators/index.html">K13 · helm kustomize operators</a>
+- **Access and networking** · Apply a namespace Role and RoleBinding. Confirm the workload can run without cluster-wide privileges. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/identity-and-access/index.html">K08 · identity and access</a>
 
 Evidence · Save a failing example and the first disconfirming observation.
 
+<a id="day-27"></a>
+
 **Wed · Day 27 · What survives a drain?**
 
-- **Kubernetes** · Use two replicas and a disruption budget. Cordon and drain a disposable worker after checking local storage risks. Uncordon it.
-- **Platform operations** · Use fleet with verified CSI for PVC work. Compare a StatefulSet identity with a Deployment replica.
-- **Access and networking** · On a profile with a policy-enforcing CNI, deny ingress to web, then allow only the client label.
+- **Kubernetes** · Use two replicas and a disruption budget. Cordon and drain a disposable worker after checking local storage risks. Uncordon it. Time how long the week 3 worker takes to stop. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/placement-and-eviction/index.html">K06 · placement and eviction</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/30-signal-worker.html">C30 · Signal worker</a>
+- **Platform operations** · Use fleet with verified CSI for PVC work. Compare a StatefulSet identity with a Deployment replica. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/persistent-storage/index.html">K12 · persistent storage</a>
+- **Access and networking** · On a profile with a policy-enforcing CNI, deny ingress to web, then allow only the client label. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/network-policy/index.html">K10 · network policy</a>
 
 Evidence · Save a controlled comparison and the evidence that changed your decision.
+
+<a id="day-28"></a>
 
 **Thu · Day 28 · How long to scale?**
 
 - **Kubernetes** · Inspect a control-plane component and kubelet logs. Recreate a workload from manifests and record the recovery boundary.
-- **Platform operations** · Enable resource metrics. Test HPA with a CPU request and controlled load. Track time to Ready.
-- **Access and networking** · Test a permitted client and an unrelated Pod. Explain how DNS, RBAC and network reachability differ.
+- **Platform operations** · Enable resource metrics. Test HPA with a CPU request and controlled load. Track time to Ready. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/capacity-and-autoscaling/index.html">K07 · capacity and autoscaling</a>
+- **Access and networking** · Test a permitted client and an unrelated Pod. Explain how DNS, RBAC and network reachability differ. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/network-policy/index.html">K10 · network policy</a>
 
 Evidence · Save a recovery check and one unresolved risk.
+
+<a id="day-29"></a>
 
 **Fri · Day 29 · Integrated rehearsal**
 
 - **Control** · Run the chapter experiment. Establish a clean baseline and record the input set and version. Show what happens when resources or a node become unavailable.
-- **Experiment** · Deploy the chart to a fresh namespace. Diagnose a Pending replica, then restore it. In separate experiments measure a scale-out and a voluntary node disruption. Record any limitation of the local driver or CNI.
+- **Experiment** · Deploy the chart to a fresh namespace. Diagnose a Pending replica, then restore it. In separate experiments measure a scale-out and a voluntary node disruption. Record any limitation of the local driver or CNI. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/placement-and-eviction/index.html">K06 · placement and eviction</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/capacity-and-autoscaling/index.html">K07 · capacity and autoscaling</a>
 - **Repeat** · Repeat the highest-risk step with one changed condition. Record the difference and return the lab to its baseline.
 
 Evidence · Keep a timestamped control, failure and recovery trace for tomorrow’s assessment.
 
+<a id="day-30"></a>
+
 **Sat · Day 30 · Independent assessment**
 
 - **Lab conclusion** · Close gaps from Friday. Recreate the lab from saved inputs and check that the original baseline still holds.
-- **Practical test** · Recover a failed rollout and an unschedulable Pod in 40 minutes. Prove both allowed and denied traffic. If policies are unenforced, fix the lab profile before scoring this exercise.
+- **Practical test** · Recover a failed rollout and an unschedulable Pod in 40 minutes. Prove both allowed and denied traffic. If policies are unenforced, fix the lab profile before scoring this exercise. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/identity-and-access/index.html">K08 · identity and access</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/network-policy/index.html">K10 · network policy</a>
 - **Review** · Keep the chart, resource timeline, access matrix and a short note on what a two-node local cluster cannot demonstrate about managed Kubernetes.
 
 Evidence · A capacity worksheet for normal operation, deployment and a lost node.
 
 Supporting lessons · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/17-linux-systems-deep-dive.html">L17 · linux systems deep dive</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/20-resource-and-cloud-performance.html">L20 · resource and cloud performance</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/placement-and-eviction/index.html">K06 · placement and eviction</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/capacity-and-autoscaling/index.html">K07 · capacity and autoscaling</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/administration-recovery/helm-kustomize-operators/index.html">K13 · helm kustomize operators</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/identity-and-access/index.html">K08 · identity and access</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/network-policy/index.html">K10 · network policy</a>
+
+<a id="lab-05"></a>
 
 ### Homelab
 
@@ -1038,6 +1120,8 @@ The next problem is deciding how early to wake someone when the measured margin 
 ## 06 · Alert design and error-budget burn
 
 **Which failure calls for someone to act now, and which belongs in the next workday?**
+
+[Linux, C and Kubernetes for week 06](STUDY-PLAN.md#plan-06)
 
 **This week’s result** · An actionable page, a slower ticket and a test for missing telemetry.
 
@@ -1100,55 +1184,69 @@ Start Monday with the chapter. Each block takes two hours. Use the command sheet
 
 Reuse week 2’s six keys and the 20-minute recovery opportunity from this lesson. For each non-good outcome decide whether to page, ticket or collect more evidence. Subtract acknowledgement and diagnosis time to obtain the last useful alert time. Stop the observer and verify that the on-call engineer can tell lost coverage from a real missing batch.
 
+<a id="day-31"></a>
+
 **Mon · Day 31 · What should you measure?**
 
-- **Observability** · Define counters for completed and invalid batches, a duration histogram and a last-success timestamp.
+- **Observability** · Define counters for completed and invalid batches, a duration histogram and a last-success timestamp. Use the C checker’s exit statuses as distinct input cases. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/24-monitoring-and-alerting.html">L24 · monitoring and alerting</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/29-file-records.html">C29 · Record validation</a>
 - **Logs and traces** · Emit structured logs with batch ID, attempt, stage, status and duration. Keep batch ID out of metric labels.
-- **SRE** · Write a contract for a batch due every ten minutes. Use an independent schedule to identify expected windows.
+- **SRE** · Write a contract for a batch due every ten minutes. Use an independent schedule to identify expected windows. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/cka-readiness/pipeline-recovery/index.html">K17 · pipeline recovery</a>
 
 Evidence · Save a baseline and a prediction.
 
+<a id="day-32"></a>
+
 **Tue · Day 32 · Where is the denominator?**
 
-- **Observability** · Expose metrics via a small Python wrapper around the checker. Scrape with Prometheus and inspect targets.
-- **Logs and traces** · Join client and worker events by ID. Practice filtering timestamps and errors with jq and kubectl logs.
-- **SRE** · Create a CronJob and separate verifier. Count empty windows and duplicated reports explicitly.
+- **Observability** · Expose metrics via a small Python wrapper around the checker. Scrape with Prometheus and inspect targets. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/24-monitoring-and-alerting.html">L24 · monitoring and alerting</a>
+- **Logs and traces** · Join client and worker events by ID. Practice filtering timestamps and errors with jq and kubectl logs. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/18-profiling-and-tracing.html">L18 · profiling and tracing</a>
+- **SRE** · Create a CronJob and separate verifier. Count empty windows and duplicated reports explicitly. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/batch-and-node-workloads/index.html">K05 · batch and node workloads</a>
 
 Evidence · Save a failing example and the first disconfirming observation.
 
+<a id="day-33"></a>
+
 **Wed · Day 33 · What does silence mean?**
 
-- **Observability** · Write PromQL for rates, histogram percentiles, elapsed time since success and missing series.
+- **Observability** · Write PromQL for rates, histogram percentiles, elapsed time since success and missing series. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/24-monitoring-and-alerting.html">L24 · monitoring and alerting</a>
 - **Logs and traces** · Instrument the wrapper or a small sample app with OpenTelemetry. Follow a trace through two operations.
-- **SRE** · Simulate an idle source, stopped exporter and failed batch. Give each condition a distinct diagnosis.
+- **SRE** · Simulate an idle source, stopped exporter and failed batch. Give each condition a distinct diagnosis. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/cka-readiness/pipeline-recovery/index.html">K17 · pipeline recovery</a>
 
 Evidence · Save a controlled comparison and the evidence that changed your decision.
 
+<a id="day-34"></a>
+
 **Thu · Day 34 · Is the page actionable?**
 
-- **Observability** · Build a Grafana dashboard showing throughput, delay, failures, available replicas and resource saturation.
+- **Observability** · Build a Grafana dashboard showing throughput, delay, failures, available replicas and resource saturation. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/capacity-and-autoscaling/index.html">K07 · capacity and autoscaling</a>
 - **Logs and traces** · Compare a slow fetch with a slow check. Identify the missing context when a trace ends early.
-- **SRE** · Test one actionable alert and route it to a local receiver. Document the first three checks.
+- **SRE** · Test one actionable alert and route it to a local receiver. Document the first three checks. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/24-monitoring-and-alerting.html">L24 · monitoring and alerting</a>
 
 Evidence · Save a recovery check and one unresolved risk.
+
+<a id="day-35"></a>
 
 **Fri · Day 35 · Integrated rehearsal**
 
 - **Control** · Run the chapter experiment. Establish a clean baseline and record the input set and version. All dashboards can look green while a batch is missing.
-- **Experiment** · Run six ten-minute windows. Return a duplicate in one window and suppress a result in another. Keep readiness healthy. Compare service availability, source data quality and the delivery objective.
+- **Experiment** · Run six ten-minute windows. Return a duplicate in one window and suppress a result in another. Keep readiness healthy. Compare service availability, source data quality and the delivery objective. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/cka-readiness/pipeline-recovery/index.html">K17 · pipeline recovery</a>
 - **Repeat** · Repeat the highest-risk step with one changed condition. Record the difference and return the lab to its baseline.
 
 Evidence · Keep a timestamped control, failure and recovery trace for tomorrow’s assessment.
 
+<a id="day-36"></a>
+
 **Sat · Day 36 · Independent assessment**
 
 - **Lab conclusion** · Close gaps from Friday. Recreate the lab from saved inputs and check that the original baseline still holds.
-- **Practical test** · With the remaining four windows good, reconcile 4/6 from the independent schedule. Explain why a counter of completed attempts gives the wrong denominator. Demonstrate a missing-metrics alert separately.
+- **Practical test** · With the remaining four windows good, reconcile 4/6 from the independent schedule. Explain why a counter of completed attempts gives the wrong denominator. Demonstrate a missing-metrics alert separately. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/24-monitoring-and-alerting.html">L24 · monitoring and alerting</a>
 - **Review** · Save the dashboard, queries, sample trace, six-window ledger and an alert runbook. This closes the operations rotation.
 
 Evidence · An actionable page, a slower ticket and a test for missing telemetry.
 
 Supporting lessons · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/24-monitoring-and-alerting.html">L24 · monitoring and alerting</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/capacity-and-autoscaling/index.html">K07 · capacity and autoscaling</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/cka-readiness/pipeline-recovery/index.html">K17 · pipeline recovery</a>
+
+<a id="lab-06"></a>
 
 ### Homelab
 
@@ -1193,6 +1291,8 @@ An alert tells the operator to act. Next, identify which dependencies must be re
 ## 07 · Dependency design and disaster recovery
 
 **Which part of the service can you lose and still meet the recovery objectives?**
+
+[Linux, C and Kubernetes for week 07](STUDY-PLAN.md#plan-07)
 
 **This week’s result** · A dependency map with recovery order, assumptions and two measured recovery objectives.
 
@@ -1254,55 +1354,69 @@ Start Monday with the chapter. Each block takes two hours. Use the command sheet
 
 Begin with the alert delay from week 6. Replace the three-minute detection and decision estimate in the recovery table with that delay plus the time you need to decide. Time a local recovery using the week 4 routing fault. Label the steps you measured and the storage times you still assume. Keep this target for week 10.
 
+<a id="day-37"></a>
+
 **Mon · Day 37 · Which dependencies are critical?**
 
-- **AWS** · Map the platform to VPC, EKS, ECR, S3, RDS and CloudWatch. Justify each boundary and compare ECS for the worker.
+- **AWS** · Map the platform to VPC, EKS, ECR, S3, RDS and CloudWatch. Justify each boundary and compare ECS for the worker. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/25-platform-operations.html">L25 · platform operations</a>
 - **Terraform** · Practice init, fmt, validate and plan on a local exercise. Learn providers, resource addresses and dependencies.
-- **Cloud operations** · Draw request and data paths from a Pod to storage. Mark each DNS, route, identity and encryption decision.
+- **Cloud operations** · Draw request and data paths from a Pod to storage. Mark each DNS, route, identity and encryption decision. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/identity-and-access/index.html">K08 · identity and access</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html">L10 · networking</a>
 
 Evidence · Save a baseline and a prediction.
+
+<a id="day-38"></a>
 
 **Tue · Day 38 · Can the worker reach storage?**
 
 - **AWS** · Plan two availability zones, private subnets, route tables, security groups, endpoints and outbound access.
 - **Terraform** · Write a small module with typed variables, locals, outputs and validation. Pin provider versions and retain the lock file.
-- **Cloud operations** · Compare local DNS failures with simulated route and policy failures. Write one falsifiable hypothesis per layer.
+- **Cloud operations** · Compare local DNS failures with simulated route and policy failures. Write one falsifiable hypothesis per layer. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html">L10 · networking</a>
 
 Evidence · Save a failing example and the first disconfirming observation.
 
+<a id="day-39"></a>
+
 **Wed · Day 39 · Which identity grants access?**
 
-- **AWS** · Trace identity from a workload to an S3 prefix. Model IAM roles, bucket policy, encryption and KMS permissions.
+- **AWS** · Trace identity from a workload to an S3 prefix. Model IAM roles, bucket policy, encryption and KMS permissions. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/identity-and-access/index.html">K08 · identity and access</a>
 - **Terraform** · Model a private S3 bucket, public-access controls and scoped access. Use mock-provider tests with synthetic identifiers.
 - **Cloud operations** · Build a matrix of permitted and denied actions. Use synthetic policy cases and, if available, the IAM simulator.
 
 Evidence · Save a controlled comparison and the evidence that changed your decision.
 
+<a id="day-40"></a>
+
 **Thu · Day 40 · How would you recover?**
 
-- **AWS** · Compare backup, availability and recovery choices. Identify recurring compute, NAT, storage and logging costs.
+- **AWS** · Compare backup, availability and recovery choices. Identify recurring compute, NAT, storage and logging costs. Validate one restored fixture with the week 2 checker and check interval age independently. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/23-storage-and-file-service-operations.html">L23 · storage and file service operations</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/persistent-storage/index.html">K12 · persistent storage</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/29-file-records.html">C29 · Record validation</a>
 - **Terraform** · Practice a state-safe refactor with moved blocks in a disposable local exercise. Explain drift, remote state and locking.
 - **Cloud operations** · Create a review checklist for plan changes, replacements, sensitive outputs and cleanup. Estimate cost drivers without provisioning.
 
 Evidence · Save a recovery check and one unresolved risk.
 
+<a id="day-41"></a>
+
 **Fri · Day 41 · Integrated rehearsal**
 
 - **Control** · Run the chapter experiment. Establish a clean baseline and record the input set and version. Map the local system to infrastructure you can explain and reproduce.
-- **Experiment** · Implement the storage and access slice in Terraform. Run formatting, validation and mocked tests. Break an input and widen an access condition in separate test cases. Make tests catch both. Keep the cluster in Minikube.
+- **Experiment** · Implement the storage and access slice in Terraform. Run formatting, validation and mocked tests. Break an input and widen an access condition in separate test cases. Make tests catch both. Keep the cluster in Minikube. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/identity-and-access/index.html">K08 · identity and access</a>
 - **Repeat** · Repeat the highest-risk step with one changed condition. Record the difference and return the lab to its baseline.
 
 Evidence · Keep a timestamped control, failure and recovery trace for tomorrow’s assessment.
 
+<a id="day-42"></a>
+
 **Sat · Day 42 · Independent assessment**
 
 - **Lab conclusion** · Close gaps from Friday. Recreate the lab from saved inputs and check that the original baseline still holds.
-- **Practical test** · Explain the complete AWS path without notes. Show passing and failing tests and distinguish what requires a live account, including effective permissions, connectivity and service-managed behavior.
+- **Practical test** · Explain the complete AWS path without notes. Show passing and failing tests and distinguish what requires a live account, including effective permissions, connectivity and service-managed behavior. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/23-storage-and-file-service-operations.html">L23 · storage and file service operations</a>
 - **Review** · Submit a VPC diagram, module, test logs and a list of unverified assumptions. Never label a mocked test as a live deployment.
 
 Evidence · A dependency map with recovery order, assumptions and two measured recovery objectives.
 
 Supporting lessons · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html">L10 · networking</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/23-storage-and-file-service-operations.html">L23 · storage and file service operations</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/identity-and-access/index.html">K08 · identity and access</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/persistent-storage/index.html">K12 · persistent storage</a>
+
+<a id="lab-07"></a>
 
 ### Homelab
 
@@ -1334,6 +1448,8 @@ You can now reason about a dependency failure. Next, consider the failure the te
 ## 08 · Release engineering and canary analysis
 
 **How can you expose a change to enough real work while bounding its consequences?**
+
+[Linux, C and Kubernetes for week 08](STUDY-PLAN.md#plan-08)
 
 **This week’s result** · A release decision containing candidate identity, promotion evidence and a rollback plan.
 
@@ -1394,55 +1510,69 @@ Start Monday with the chapter. Each block takes two hours. Use the command sheet
 
 Take your week 7 dependency map and mark which backwards-incompatible change could block rollback. Copy the release template. Evaluate three runs against your decision rule before you promote anything. First use zero candidate observations. Then run the invalid and valid fixture cases. Distinguish HOLD from a proven failure and record the last safe artifact.
 
+<a id="day-43"></a>
+
 **Mon · Day 43 · What enters a release?**
 
-- **CI/CD** · Design GitHub Actions checks for C tests, image build, Helm rendering and Terraform validation.
+- **CI/CD** · Design GitHub Actions checks for C tests, image build, Helm rendering and Terraform validation. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/administration-recovery/helm-kustomize-operators/index.html">K13 · helm kustomize operators</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/15-debugging.html">C15 · debugging</a>
 - **Terraform and security** · Separate development and production inputs and state. Review a sample plan for unintended replacements.
-- **Kubernetes delivery** · Create isolated dev and prod-sim namespaces. Deploy the last good chart to each.
+- **Kubernetes delivery** · Create isolated dev and prod-sim namespaces. Deploy the last good chart to each. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/deployments/index.html">K04 · deployments</a>
 
 Evidence · Save a baseline and a prediction.
 
+<a id="day-44"></a>
+
 **Tue · Day 44 · Can the gate stop a defect?**
 
-- **CI/CD** · Introduce a failing fixture and verify the checks stop the release. Save test reports and build metadata.
+- **CI/CD** · Introduce a failing fixture and verify the checks stop the release. Save test reports and build metadata. <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/29-file-records.html">C29 · Record validation</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/17-linux-systems-deep-dive.html">L17 · linux systems deep dive</a>
 - **Terraform and security** · Design short-lived CI identity with scoped trust. Keep cloud secrets out of the local exercise.
-- **Kubernetes delivery** · Compare rolling update with a small parallel canary. Route test traffic explicitly to each version.
+- **Kubernetes delivery** · Compare rolling update with a small parallel canary. Route test traffic explicitly to each version. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/deployments/index.html">K04 · deployments</a>
 
 Evidence · Save a failing example and the first disconfirming observation.
 
+<a id="day-45"></a>
+
 **Wed · Day 45 · Which bytes were tested?**
 
-- **CI/CD** · Associate a commit and immutable image digest or local image ID with chart and configuration versions.
-- **Terraform and security** · Inspect a disposable image and its dependencies. Reduce the runtime image and run as an ordinary user.
+- **CI/CD** · Associate a commit and immutable image digest or local image ID with chart and configuration versions. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/platform-security/supply-chain/index.html">K22 · supply chain</a>
+- **Terraform and security** · Inspect a disposable image and its dependencies. Reduce the runtime image and run as an ordinary user. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/platform-security/linux-and-pod-security/index.html">K20 · linux and pod security</a>
 - **Kubernetes delivery** · Add a post-deployment validation Job that fails on incorrect IDs even when readiness succeeds.
 
 Evidence · Save a controlled comparison and the evidence that changed your decision.
+
+<a id="day-46"></a>
 
 **Thu · Day 46 · Can you reverse the change?**
 
 - **CI/CD** · Write a promotion workflow with a release manifest, explicit approval and recorded rollback target. Simulate approval locally if needed.
 - **Terraform and security** · Rotate a synthetic configuration secret. Verify the updated workload, rollback behavior and absence of secret values in logs.
-- **Kubernetes delivery** · Promote the identical tested artifact. Roll back the image and configuration together and run the validation Job again.
+- **Kubernetes delivery** · Promote the identical tested artifact. Roll back the image and configuration together and run the validation Job again. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/25-platform-operations.html">L25 · platform operations</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/administration-recovery/helm-kustomize-operators/index.html">K13 · helm kustomize operators</a>
 
 Evidence · Save a recovery check and one unresolved risk.
+
+<a id="day-47"></a>
 
 **Fri · Day 47 · Integrated rehearsal**
 
 - **Control** · Run the chapter experiment. Establish a clean baseline and record the input set and version. Make each deployment traceable to an exact artifact.
-- **Experiment** · Use a single main branch, a release manifest and a release tag in a practice repository. Make one change eligible and leave another in dev. Build the selected release candidate, test it in staging, then promote those exact bytes to prod-sim.
+- **Experiment** · Use a single main branch, a release manifest and a release tag in a practice repository. Make one change eligible and leave another in dev. Build the selected release candidate, test it in staging, then promote those exact bytes to prod-sim. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/platform-security/supply-chain/index.html">K22 · supply chain</a>
 - **Repeat** · Repeat the highest-risk step with one changed condition. Record the difference and return the lab to its baseline.
 
 Evidence · Keep a timestamped control, failure and recovery trace for tomorrow’s assessment.
 
+<a id="day-48"></a>
+
 **Sat · Day 48 · Independent assessment**
 
 - **Lab conclusion** · Close gaps from Friday. Recreate the lab from saved inputs and check that the original baseline still holds.
-- **Practical test** · Show the unrelated change is absent. Break validation once and prove delivery stops. Then recover a faulty release in 20 minutes and verify the restored output. Record which gates were simulated.
+- **Practical test** · Show the unrelated change is absent. Break validation once and prove delivery stops. Then recover a faulty release in 20 minutes and verify the restored output. Record which gates were simulated. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/deployments/index.html">K04 · deployments</a>
 - **Review** · Keep workflow YAML, test receipts, manifest, image identity and rollback transcript. Explain why a tag pointing at the latest main commit could include unwanted work.
 
 Evidence · A release decision containing candidate identity, promotion evidence and a rollback plan.
 
 Supporting lessons · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/17-linux-systems-deep-dive.html">L17 · linux systems deep dive</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/deployments/index.html">K04 · deployments</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/administration-recovery/helm-kustomize-operators/index.html">K13 · helm kustomize operators</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/platform-security/supply-chain/index.html">K22 · supply chain</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/platform-security/linux-and-pod-security/index.html">K20 · linux and pod security</a>
+
+<a id="lab-08"></a>
 
 ### Homelab
 
@@ -1472,6 +1602,8 @@ The next chapter looks at why even a correct release can amplify failures throug
 ## 09 · Deadlines, backpressure and retries
 
 **When does a second attempt turn a transient error into an outage?**
+
+[Linux, C and Kubernetes for week 09](STUDY-PLAN.md#plan-09)
 
 **This week’s result** · A tested Go observer with a bounded queue, cancellation and a retry policy.
 
@@ -1528,55 +1660,69 @@ Start Monday with the chapter. Each block takes two hours. Use the command sheet
 
 Use the release gate from week 8 as a client of your observer. Submit thirteen checks to four busy workers and an eight-place queue. Record admissions, rejections, cancellations and completed results. Make the input list and the terminal verdicts reconcile. Document which verdicts should hold a release when the observer itself is impaired.
 
+<a id="day-49"></a>
+
 **Mon · Day 49 · Who owns the work?**
 
 - **Go** · Create a module and CLI. Learn types, slices, maps, structs, functions and explicit error returns.
 - **Concurrency** · Start a small fixed worker pool with goroutines and channels. Assign ownership of channel closure.
-- **Instrumentation** · Emit structured JSON logs and Prometheus counters. Keep identifiers in logs only.
+- **Instrumentation** · Emit structured JSON logs and Prometheus counters. Keep identifiers in logs only. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/16-linux-ipc-sockets-and-terminals.html">L16 · linux ipc sockets and terminals</a>
 
 Evidence · Save a baseline and a prediction.
 
+<a id="day-50"></a>
+
 **Tue · Day 50 · How much work fits?**
 
-- **Go** · Parse a manifest, accept a batch URL and check HTTP status and exact ID membership. Compare with C fixtures.
+- **Go** · Parse a manifest, accept a batch URL and check HTTP status and exact ID membership. Compare with C fixtures. <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/28-systems-boundaries.html">C28 · systems boundaries</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/31-address-resolution-tcp.html">C31 · DNS and TCP</a>
 - **Concurrency** · Limit in-flight requests. Propagate cancellation across workers and use a WaitGroup to finish.
-- **Instrumentation** · Add a trace span per fetch and check. Mark timeout, bad status and invalid content separately.
+- **Instrumentation** · Add a trace span per fetch and check. Mark timeout, bad status and invalid content separately. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/service-discovery/index.html">K09 · service discovery</a>
 
 Evidence · Save a failing example and the first disconfirming observation.
 
+<a id="day-51"></a>
+
 **Wed · Day 51 · What happens on timeout?**
 
-- **Go** · Add context deadlines, bounded response sizes and cleanup. Return useful exit codes and diagnostics.
+- **Go** · Add context deadlines, bounded response sizes and cleanup. Return useful exit codes and diagnostics. <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/31-address-resolution-tcp.html">C31 · DNS and TCP</a>
 - **Concurrency** · Run tests with the race detector where supported. Fix one deliberately introduced shared counter race.
-- **Instrumentation** · Build for the Minikube node architecture. Run the same fixtures as a Job under a non-root identity.
+- **Instrumentation** · Build for the Minikube node architecture. Run the same fixtures as a Job under a non-root identity. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/batch-and-node-workloads/index.html">K05 · batch and node workloads</a>
 
 Evidence · Save a controlled comparison and the evidence that changed your decision.
+
+<a id="day-52"></a>
 
 **Thu · Day 52 · Does the probe terminate cleanly?**
 
 - **Go** · Write table-driven tests using httptest. Cover slow, malformed, incomplete and reordered responses.
-- **Concurrency** · Compare sequential and bounded concurrent runs. Inspect latency and maximum concurrency under a slow dependency.
-- **Instrumentation** · Integrate Go tests into the release workflow. Reuse last week’s validation gate.
+- **Concurrency** · Compare sequential and bounded concurrent runs. Inspect latency and maximum concurrency under a slow dependency. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/18-profiling-and-tracing.html">L18 · profiling and tracing</a>
+- **Instrumentation** · Integrate Go tests into the release workflow. Reuse last week’s validation gate. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/cka-readiness/pipeline-recovery/index.html">K17 · pipeline recovery</a>
 
 Evidence · Save a recovery check and one unresolved risk.
+
+<a id="day-53"></a>
 
 **Fri · Day 53 · Integrated rehearsal**
 
 - **Control** · Run the chapter experiment. Establish a clean baseline and record the input set and version. Replace repeated manual checks with a cancellable client.
-- **Experiment** · Run the C checker and Go client against the same fixture set. Add a server that delays a response beyond the configured deadline. Interrupt a concurrent run and check for work left behind.
+- **Experiment** · Run the C checker and Go client against the same fixture set. Add a server that delays a response beyond the configured deadline. Interrupt a concurrent run and check for work left behind. <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/28-systems-boundaries.html">C28 · systems boundaries</a>
 - **Repeat** · Repeat the highest-risk step with one changed condition. Record the difference and return the lab to its baseline.
 
 Evidence · Keep a timestamped control, failure and recovery trace for tomorrow’s assessment.
 
+<a id="day-54"></a>
+
 **Sat · Day 54 · Independent assessment**
 
 - **Lab conclusion** · Close gaps from Friday. Recreate the lab from saved inputs and check that the original baseline still holds.
-- **Practical test** · Produce identical content verdicts across both programs. Demonstrate bounded concurrency, cancellation within the advertised timeout budget and a passing race test on a supported target.
+- **Practical test** · Produce identical content verdicts across both programs. Demonstrate bounded concurrency, cancellation within the advertised timeout budget and a passing race test on a supported target. <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/31-address-resolution-tcp.html">C31 · DNS and TCP</a>
 - **Review** · Publish a local README, test matrix, trace and CI result. Explain where Go handles a failure differently from the shell wrapper.
 
 Evidence · A tested Go observer with a bounded queue, cancellation and a retry policy.
 
 Supporting lessons · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/16-linux-ipc-sockets-and-terminals.html">L16 · linux ipc sockets and terminals</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/28-systems-boundaries.html">C28 · systems boundaries</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/service-discovery/index.html">K09 · service discovery</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/cka-readiness/pipeline-recovery/index.html">K17 · pipeline recovery</a>
+
+<a id="lab-09"></a>
 
 ### Homelab
 
@@ -1611,6 +1757,8 @@ A deadline can stop waiting without undoing a write. Next, recover when the effe
 ## 10 · Durable effects and verified restoration
 
 **How can a system safely repeat work after losing an acknowledgement?**
+
+[Linux, C and Kubernetes for week 10](STUDY-PLAN.md#plan-10)
 
 **This week’s result** · A crash matrix and a timed restore reconciled against an independent manifest.
 
@@ -1667,55 +1815,69 @@ Start Monday with the chapter. Each block takes two hours. Use the command sheet
 
 Force the uncertainty from week 9 at the commit boundary. In the lab, compare the keys before restore, immediately after restore and after replay. Reconcile values, repeat the replay and compare elapsed time with your week 7 target. Decide how much recovery capacity is needed to catch up while new batches arrive.
 
+<a id="day-55"></a>
+
 **Mon · Day 55 · Which key identifies an effect?**
 
-- **Distributed systems** · Draw delivery, acknowledgement and commit boundaries. Choose at-least-once delivery and define a stable idempotency key.
-- **PostgreSQL and recovery** · Run a disposable PostgreSQL instance. Create a batch ledger with a unique business key and a transaction around the result.
+- **Distributed systems** · Draw delivery, acknowledgement and commit boundaries. Choose at-least-once delivery and define a stable idempotency key. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/batch-and-node-workloads/index.html">K05 · batch and node workloads</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/cka-readiness/pipeline-recovery/index.html">K17 · pipeline recovery</a>
+- **PostgreSQL and recovery** · Run a disposable PostgreSQL instance. Create a batch ledger with a unique business key and a transaction around the result. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/persistent-storage/index.html">K12 · persistent storage</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/capstone/README.md">Kubernetes · Pipeline reference</a>
 - **Go worker** · Add a durable work table. Claim work with an expiring lease or transactional claim. Define recovery for abandoned work.
 
 Evidence · Save a baseline and a prediction.
 
+<a id="day-56"></a>
+
 **Tue · Day 56 · What if the receipt is lost?**
 
-- **Distributed systems** · Model retries with capped exponential backoff and jitter. Separate transient errors from invalid content.
+- **Distributed systems** · Model retries with capped exponential backoff and jitter. Separate transient errors from invalid content. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/cka-readiness/pipeline-recovery/index.html">K17 · pipeline recovery</a>
 - **PostgreSQL and recovery** · Compare a lock wait with a saturated connection pool. Inspect pg&#95;stat&#95;activity and blocking sessions.
 - **Go worker** · Commit the result before acknowledging the item. Add a controlled stop between those actions.
 
 Evidence · Save a failing example and the first disconfirming observation.
 
+<a id="day-57"></a>
+
 **Wed · Day 57 · Can a backup restore the truth?**
 
 - **Distributed systems** · Explore read-after-write behavior and stale reads using a delayed synthetic replica. Distinguish simulation from replication.
-- **PostgreSQL and recovery** · Back up the lab database. Restore it into a clean instance and compare the ledger against expected inputs.
+- **PostgreSQL and recovery** · Back up the lab database. Restore it into a clean instance and compare the ledger against expected inputs. Explain why the file checker cannot establish transaction identity. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/23-storage-and-file-service-operations.html">L23 · storage and file service operations</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/29-file-records.html">C29 · Record validation</a>
 - **Go worker** · Restart and redeliver the same item. Reject a conflicting payload with the same key.
 
 Evidence · Save a controlled comparison and the evidence that changed your decision.
 
+<a id="day-58"></a>
+
 **Thu · Day 58 · How do you catch up safely?**
 
 - **Distributed systems** · Introduce a bounded queue, overload policy and dead-letter path. Explain when replay is safe.
-- **PostgreSQL and recovery** · Simulate missing post-backup rows. Replay from retained fixtures and measure recovery time and data loss before and after replay.
+- **PostgreSQL and recovery** · Simulate missing post-backup rows. Replay from retained fixtures and measure recovery time and data loss before and after replay. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/persistent-storage/index.html">K12 · persistent storage</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/23-storage-and-file-service-operations.html">L23 · storage and file service operations</a>
 - **Go worker** · Bound retry attempts and in-flight calls. Route persistent invalid inputs to a failed-work table.
 
 Evidence · Save a recovery check and one unresolved risk.
 
+<a id="day-59"></a>
+
 **Fri · Day 59 · Integrated rehearsal**
 
 - **Control** · Run the chapter experiment. Establish a clean baseline and record the input set and version. Protect the result when the worker crashes after writing it.
-- **Experiment** · Use the same service and 100 synthetic batches. Stop the worker after commit but before acknowledgement. Deliver the item twice. Restore a backup separately and replay missing work. Compare with how Kafka offsets and Celery acknowledgements behave.
+- **Experiment** · Use the same service and 100 synthetic batches. Stop the worker after commit but before acknowledgement. Deliver the item twice. Restore a backup separately and replay missing work. Compare with how Kafka offsets and Celery acknowledgements behave. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/capstone/README.md">Kubernetes · Pipeline reference</a>
 - **Repeat** · Repeat the highest-risk step with one changed condition. Record the difference and return the lab to its baseline.
 
 Evidence · Keep a timestamped control, failure and recovery trace for tomorrow’s assessment.
 
+<a id="day-60"></a>
+
 **Sat · Day 60 · Independent assessment**
 
 - **Lab conclusion** · Close gaps from Friday. Recreate the lab from saved inputs and check that the original baseline still holds.
-- **Practical test** · Show exactly one durable result per valid key and explicit failure for conflicting content. Quantify recovery time and missing rows with evidence. Name any external side effect your transaction cannot protect.
+- **Practical test** · Show exactly one durable result per valid key and explicit failure for conflicting content. Quantify recovery time and missing rows with evidence. Name any external side effect your transaction cannot protect. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/cka-readiness/pipeline-recovery/index.html">K17 · pipeline recovery</a>
 - **Review** · Keep schema, fault timeline, duplicate test, restore log and replay checklist. Explain how a stale lease can lead to simultaneous processing.
 
 Evidence · A crash matrix and a timed restore reconciled against an independent manifest.
 
 Supporting lessons · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/23-storage-and-file-service-operations.html">L23 · storage and file service operations</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/batch-and-node-workloads/index.html">K05 · batch and node workloads</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/persistent-storage/index.html">K12 · persistent storage</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/cka-readiness/pipeline-recovery/index.html">K17 · pipeline recovery</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/capstone/README.md">Kubernetes · Pipeline reference</a>
+
+<a id="lab-10"></a>
 
 ### Homelab
 
@@ -1760,6 +1922,8 @@ Recovery usually shares finite capacity with current traffic. Next, decide what 
 ## 11 · Overload, toil and operating policy
 
 **Which work should you protect when the service cannot keep every promise?**
+
+[Linux, C and Kubernetes for week 11](STUDY-PLAN.md#plan-11)
 
 **This week’s result** · A tested admission rule and a decision on whether normal releases can resume.
 
@@ -1822,55 +1986,69 @@ Start Monday with the chapter. Each block takes two hours. Use the command sheet
 
 Use the measured replay throughput from week 10. Subtract current demand and predict whether the backlog drains. Compare with the fixed model in the lab. Write a policy for normal releases and reliability repairs at 21 and 22 misses. Give the operator a precise trigger for stopping replay if new deliveries start to slip.
 
+<a id="day-61"></a>
+
 **Mon · Day 61 · What is useful throughput?**
 
-- **Performance** · Generate controlled traffic with a fixed seed. Record arrival rate, completion rate, queue depth, CPU and latency percentiles.
-- **SRE** · Define a 99.5% objective over 30 days for ten-minute windows. Write explicit rules for corrections, maintenance and no data.
+- **Performance** · Generate controlled traffic with a fixed seed. Record arrival rate, completion rate, queue depth, CPU and latency percentiles. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/19-benchmarking-and-capacity.html">L19 · benchmarking and capacity</a>
+- **SRE** · Define a 99.5% objective over 30 days for ten-minute windows. Write explicit rules for corrections, maintenance and no data. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/cka-readiness/pipeline-recovery/index.html">K17 · pipeline recovery</a>
 - **Reliability design** · Add timeout budgets and bounded retries to the diagram. Identify where failures multiply across layers.
 
 Evidence · Save a baseline and a prediction.
 
+<a id="day-62"></a>
+
 **Tue · Day 62 · Which resource saturates first?**
 
-- **Performance** · Find the first saturated component by changing only one limit per experiment.
+- **Performance** · Find the first saturated component by changing only one limit per experiment. Time a fixed fixture through the checker separately. <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/25-engineering.html">C25 · engineering</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/20-resource-and-cloud-performance.html">L20 · resource and cloud performance</a>
 - **SRE** · Calculate the error budget from the scheduled windows. Compare elapsed downtime with discrete failed windows.
 - **Reliability design** · Compare load shedding, concurrency limits and scale-out against the same workload.
 
 Evidence · Save a failing example and the first disconfirming observation.
 
+<a id="day-63"></a>
+
 **Wed · Day 63 · Will the backlog drain?**
 
-- **Performance** · Estimate drain time as backlog divided by spare throughput. Test the prediction with a second run.
+- **Performance** · Estimate drain time as backlog divided by spare throughput. Test the prediction with a second run. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/19-benchmarking-and-capacity.html">L19 · benchmarking and capacity</a>
 - **SRE** · Replay a synthetic 30-day ledger. Test both a fast spike and a slow persistent failure with sample counts visible.
 - **Reliability design** · Model failure of a dependency and delayed recovery. Define an escalation point and a safe degraded mode.
 
 Evidence · Save a controlled comparison and the evidence that changed your decision.
 
+<a id="day-64"></a>
+
 **Thu · Day 64 · Is there room to release?**
 
-- **Performance** · Compare fixed replicas and HPA. Measure startup delay and downstream connection pressure.
+- **Performance** · Compare fixed replicas and HPA. Measure startup delay and downstream connection pressure. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/capacity-and-autoscaling/index.html">K07 · capacity and autoscaling</a>
 - **SRE** · Write a release policy and two actionable alerts. Use direct missed-deadline alerts where sparse data makes short ratios unstable.
 - **Reliability design** · Write a short design review covering cost, capacity, recovery objectives and the remaining single points of failure.
 
 Evidence · Save a recovery check and one unresolved risk.
 
+<a id="day-65"></a>
+
 **Fri · Day 65 · Integrated rehearsal**
 
 - **Control** · Run the chapter experiment. Establish a clean baseline and record the input set and version. Translate saturation and late batches into an operating decision.
-- **Experiment** · Build a backlog of 1,200 items with an arrival rate of 40/s and service rate of 50/s as an initial model. Predict the drain time, then measure actual rates under controlled load. Replay the 30-day ledger separately.
+- **Experiment** · Build a backlog of 1,200 items with an arrival rate of 40/s and service rate of 50/s as an initial model. Predict the drain time, then measure actual rates under controlled load. Replay the 30-day ledger separately. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/19-benchmarking-and-capacity.html">L19 · benchmarking and capacity</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/cka-readiness/pipeline-recovery/index.html">K17 · pipeline recovery</a>
 - **Repeat** · Repeat the highest-risk step with one changed condition. Record the difference and return the lab to its baseline.
 
 Evidence · Keep a timestamped control, failure and recovery trace for tomorrow’s assessment.
 
+<a id="day-66"></a>
+
 **Sat · Day 66 · Independent assessment**
 
 - **Lab conclusion** · Close gaps from Friday. Recreate the lab from saved inputs and check that the original baseline still holds.
-- **Practical test** · Explain the ideal 120-second drain and why recovery stalls when arrivals meet or exceed capacity. For 4,320 windows, prove that 21 bad windows pass the objective and 22 fail. Defend a release decision.
+- **Practical test** · Explain the ideal 120-second drain and why recovery stalls when arrivals meet or exceed capacity. For 4,320 windows, prove that 21 bad windows pass the objective and 22 fail. Defend a release decision. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/capacity-and-autoscaling/index.html">K07 · capacity and autoscaling</a>
 - **Review** · Save load scripts, measured rates, prediction error, SLO calculations, alert tests and release recommendation.
 
 Evidence · A tested admission rule and a decision on whether normal releases can resume.
 
 Supporting lessons · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/19-benchmarking-and-capacity.html">L19 · benchmarking and capacity</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/20-resource-and-cloud-performance.html">L20 · resource and cloud performance</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/workload-operations/capacity-and-autoscaling/index.html">K07 · capacity and autoscaling</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/cka-readiness/pipeline-recovery/index.html">K17 · pipeline recovery</a>
+
+<a id="lab-11"></a>
 
 ### Homelab
 
@@ -1901,6 +2079,8 @@ Your policy sets priorities in advance. The final drill tests whether you can ap
 ## 12 · Incident command and blameless review
 
 **What can you safely change and communicate before you know the cause?**
+
+[Linux, C and Kubernetes for week 12](STUDY-PLAN.md#plan-12)
 
 **This week’s result** · An incident record with independent recovery evidence and two tested preventive changes.
 
@@ -1965,55 +2145,69 @@ Start Monday with the chapter. Each block takes two hours. Use the command sheet
 
 Start with your week 11 decision rule, release record, alert instructions and restore checklist. During the morning incident, write the first user update using only evidence available through 09:21. After the next observations, record which claims need revision. Preserve the original update. Review the incident against your very first service promise.
 
+<a id="day-67"></a>
+
 **Mon · Day 67 · What is your baseline?**
 
-- **Systems troubleshooting** · Rebuild the service in a fresh namespace. Verify images, configuration, storage and baseline output.
+- **Systems troubleshooting** · Rebuild the service in a fresh namespace. Verify images, configuration, storage and baseline output. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/capstone/README.md">Kubernetes · Pipeline reference</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/cka-readiness/pipeline-recovery/index.html">K17 · pipeline recovery</a>
 - **Delivery and recovery** · Run CI and promote a known release into prod-sim. Record its artifact identity.
-- **Incident leadership** · Write a severity guide, impact statement, update cadence and decision log. Practice a five-minute technical briefing.
+- **Incident leadership** · Write a severity guide, impact statement, update cadence and decision log. Practice a five-minute technical briefing. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/platform-security/incident-response/index.html">K23 · incident response</a>
 
 Evidence · Save a baseline and a prediction.
 
+<a id="day-68"></a>
+
 **Tue · Day 68 · Which fault needs priority?**
 
-- **Systems troubleshooting** · Repeat a Linux memory or file-permission diagnosis without the walkthrough. Capture process and kernel evidence.
+- **Systems troubleshooting** · Repeat a Linux memory or file-permission diagnosis without the walkthrough. Capture process and kernel evidence. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/17-linux-systems-deep-dive.html">L17 · linux systems deep dive</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/30-signal-worker.html">C30 · Signal worker</a>
 - **Delivery and recovery** · Introduce a configuration regression. Roll back and verify the data contract after the rollback.
-- **Incident leadership** · Run a short tabletop exercise for simultaneous queue growth and exporter failure. Prioritize user impact.
+- **Incident leadership** · Run a short tabletop exercise for simultaneous queue growth and exporter failure. Prioritize user impact. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/24-monitoring-and-alerting.html">L24 · monitoring and alerting</a>
 
 Evidence · Save a failing example and the first disconfirming observation.
 
+<a id="day-69"></a>
+
 **Wed · Day 69 · Has recovery finished?**
 
-- **Systems troubleshooting** · Repeat a Service, scheduling or probe diagnosis from events and network observations.
-- **Delivery and recovery** · Restore a clean database and replay missing batches. Compare measured recovery with the agreed objective.
+- **Systems troubleshooting** · Repeat a Service, scheduling or probe diagnosis from events and network observations. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/administration-recovery/troubleshooting/index.html">K16 · troubleshooting</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/31-address-resolution-tcp.html">C31 · DNS and TCP</a>
+- **Delivery and recovery** · Restore a clean database and replay missing batches. Compare measured recovery with the agreed objective. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/cka-readiness/pipeline-recovery/index.html">K17 · pipeline recovery</a>
 - **Incident leadership** · Prepare an incident report template with evidence, contributing factors, prevention and owners.
 
 Evidence · Save a controlled comparison and the evidence that changed your decision.
 
+<a id="day-70"></a>
+
 **Thu · Day 70 · What remains unproven?**
 
-- **Systems troubleshooting** · Trace a delayed batch across metrics, logs, database rows and a request trace. Identify the first incorrect transition.
+- **Systems troubleshooting** · Trace a delayed batch across metrics, logs, database rows and a request trace. Identify the first incorrect transition. <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/24-monitoring-and-alerting.html">L24 · monitoring and alerting</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/29-file-records.html">C29 · Record validation</a>
 - **Delivery and recovery** · Review Terraform and the AWS design. Document which assumptions need a real staging environment.
 - **Incident leadership** · Rehearse an interview explanation of one Linux, one Kubernetes and one reliability trade-off. Identify gaps to retest.
 
 Evidence · Save a recovery check and one unresolved risk.
 
+<a id="day-71"></a>
+
 **Fri · Day 71 · Integrated rehearsal**
 
 - **Control** · Run the chapter experiment. Establish a clean baseline and record the input set and version. Demonstrate the full workflow from a clean lab.
-- **Experiment** · Run a 90-minute mock incident. Select two faults from wrong selector, bad release, resource pressure, expired lease and duplicate data. Use the remaining lab time for a second attempt with different faults. Keep a time-stamped record and verify two consecutive good ten-minute windows after mitigation.
+- **Experiment** · Run a 90-minute mock incident. Select two faults from wrong selector, bad release, resource pressure, expired lease and duplicate data. Use the remaining lab time for a second attempt with different faults. Keep a time-stamped record and verify two consecutive good ten-minute windows after mitigation. <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/administration-recovery/troubleshooting/index.html">K16 · troubleshooting</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/platform-security/incident-response/index.html">K23 · incident response</a>
 - **Repeat** · Repeat the highest-risk step with one changed condition. Record the difference and return the lab to its baseline.
 
 Evidence · Keep a timestamped control, failure and recovery trace for tomorrow’s assessment.
 
+<a id="day-72"></a>
+
 **Sat · Day 72 · Independent assessment**
 
 - **Lab conclusion** · Close gaps from Friday. Recreate the lab from saved inputs and check that the original baseline still holds.
-- **Practical test** · Pass only with evidence of detection, impact assessment, mitigation, correct data and recovery. Explain why a green rollout alone is insufficient. Repeat a failed section with a new fault and record the first and second scores.
+- **Practical test** · Pass only with evidence of detection, impact assessment, mitigation, correct data and recovery. Explain why a green rollout alone is insufficient. Repeat a failed section with a new fault and record the first and second scores. Run a regression test with fresh inputs. <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/15-debugging.html">C15 · debugging</a>
 - **Review** · Deliver a reproducible repository, architecture diagram, dashboard, rollback and restore runbooks, a brief postmortem and a ranked list of remaining gaps.
 
 Evidence · An incident record with independent recovery evidence and two tested preventive changes.
 
 Supporting lessons · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/17-linux-systems-deep-dive.html">L17 · linux systems deep dive</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/24-monitoring-and-alerting.html">L24 · monitoring and alerting</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/administration-recovery/troubleshooting/index.html">K16 · troubleshooting</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/cka-readiness/pipeline-recovery/index.html">K17 · pipeline recovery</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/platform-security/incident-response/index.html">K23 · incident response</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/capstone/README.md">Kubernetes · Pipeline reference</a>
+
+<a id="lab-12"></a>
 
 ### Homelab
 

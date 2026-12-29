@@ -89,3 +89,12 @@ aside { max-height:calc(100vh - 3rem); overflow-y:auto; top:1rem; }
   details { break-inside:auto; }
   .twrap, .table-scroll { overflow:visible; }
 }
+
+/* Side-by-side track outcomes collapse into a reading list on phones. */
+.tracks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; }
+.tracks > div { border-top:2px solid var(--green); padding-top:.65rem; }
+.tracks p { margin:.55rem 0; font-size:.93rem; }
+.codes, .plan-jump { display:flex; flex-wrap:wrap; gap:.25rem .55rem; font-family:var(--mono); }
+.plan-jump { padding-bottom:1.25rem; }
+.plan-jump a { padding:.3rem .5rem; background:var(--mint); border-radius:var(--radius-sm); }
+@media (max-width:900px) { .tracks { grid-template-columns:1fr; gap:.7rem; } }

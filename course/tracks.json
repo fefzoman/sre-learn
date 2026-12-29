@@ -1,0 +1,505 @@
+[
+  {
+    "title": "Process to Pod",
+    "tracks": [
+      {
+        "refs": [
+          "L01",
+          "L05",
+          "L02",
+          "L13",
+          "L17"
+        ],
+        "task": "Trace a child process, redirect stderr, follow fork and exec, and inspect a Make rebuild. Use L17 only for safe publication."
+      },
+      {
+        "refs": [
+          "C00",
+          "C01",
+          "C02",
+          "C03",
+          "C04",
+          "C05",
+          "C06",
+          "C07",
+          "C11",
+          "C12"
+        ],
+        "task": "Compile a small program. Trace pass-by-value, pointer targets, array bounds and lifetime. Read only the EOF and header examples in C11 and C12."
+      },
+      {
+        "refs": [
+          "K01",
+          "K02",
+          "K03",
+          "K05"
+        ],
+        "task": "Start core. Follow a process into a Pod, repair a Service selector and distinguish a Job attempt from a new delivery."
+      }
+    ],
+    "test": "Explain why both a valid file and a duplicate return zero. Show the process exit, Pod state and Job history.",
+    "focus": [
+      [
+        "Inspect PID, PPID and TTY",
+        "Compile and trace program exit",
+        "Start core and inspect the container"
+      ],
+      [
+        "Redirect stdout and stderr",
+        "Pass arguments and detect EOF",
+        "Compare image failure with exit 7"
+      ],
+      [
+        "Compare fork and exec",
+        "Draw objects and pointer targets",
+        "Repair the selector and follow reconciliation"
+      ],
+      [
+        "Predict Make rebuilds",
+        "Pass arrays with lengths and split files",
+        "Compare a Job with a Deployment"
+      ],
+      [
+        "Trace stdin and exit status",
+        "Count three fixture files",
+        "Inspect Job retries"
+      ],
+      [
+        "Preserve last good output",
+        "Explain why sorting accepts duplicates",
+        "Diagnose a failed Job"
+      ]
+    ]
+  },
+  {
+    "title": "Correct files and persistent state",
+    "tracks": [
+      {
+        "refs": [
+          "L03",
+          "L06",
+          "L14",
+          "L08",
+          "L17"
+        ],
+        "task": "Follow a pathname to an inode and an open descriptor. Test permissions as an ordinary user, inspect mounts and publish by rename."
+      },
+      {
+        "refs": [
+          "C06",
+          "C07",
+          "C08",
+          "C09",
+          "C10",
+          "C11",
+          "C18",
+          "C29"
+        ],
+        "task": "Revisit arrays and lifetime. Implement a strict three-ID file checker using explicit ownership, byte lengths and separate content and I/O errors. Use the C18 parser for comparison."
+      },
+      {
+        "refs": [
+          "K03",
+          "K20",
+          "K12"
+        ],
+        "task": "Trace a ConfigMap update and effective UID. Move from core to fleet for K12 A. Compare emptyDir with a PVC across Pod replacement."
+      }
+    ],
+    "test": "Pass all 13 checker fixtures and explain which data survived replacement. Show how an otherwise correct stale report can still fail delivery.",
+    "focus": [
+      [
+        "Hold a descriptor across rename",
+        "Draw object lifetime and ownership",
+        "Compare init completion and readiness"
+      ],
+      [
+        "Reproduce a denied read",
+        "Model byte strings and record counts",
+        "Compare mounted and environment config"
+      ],
+      [
+        "Copy bytes and check failures",
+        "Validate exact IDs, report both defects",
+        "Compare file modes and exit codes"
+      ],
+      [
+        "Identify the backing mount",
+        "Run 13 checker cases",
+        "Enable fleet CSI and inspect claims"
+      ],
+      [
+        "Inspect access and retained data",
+        "Stage output after validation",
+        "Compare PVC with emptyDir"
+      ],
+      [
+        "Diagnose permissions",
+        "Distinguish malformed and unreadable",
+        "Recover a claim and define a batch key"
+      ]
+    ]
+  },
+  {
+    "title": "Resource limits and shutdown",
+    "tracks": [
+      {
+        "refs": [
+          "L09",
+          "L05",
+          "LA4",
+          "L17",
+          "L20",
+          "L15",
+          "L18",
+          "Ldiag"
+        ],
+        "task": "Read unit logs, trace TERM, compare virtual and resident memory, then correlate cgroup counters with the report-service timing log."
+      },
+      {
+        "refs": [
+          "C14",
+          "C19",
+          "C24",
+          "C08",
+          "C15",
+          "C30"
+        ],
+        "task": "Use the shared-state introduction, signal flags and sanitizers. Touch allocated memory. Finish one active unit after TERM and start no new work."
+      },
+      {
+        "refs": [
+          "K03",
+          "K04",
+          "K06",
+          "K07"
+        ],
+        "task": "Use core for termination and rollout. Undo one stalled revision. On fleet compare requests, CPU throttling and memory limits in K07 A."
+      }
+    ],
+    "test": "Distinguish a clean stop, a forced stop and resource pressure with a timeline. Show which evidence rules out a competing explanation.",
+    "focus": [
+      [
+        "Inspect a unit, logs and TERM",
+        "Trace the stop flag",
+        "Trace grace and preStop"
+      ],
+      [
+        "Measure virtual size and RSS",
+        "Touch allocated pages and test bounds",
+        "Observe a rollout under traffic"
+      ],
+      [
+        "Inspect CPU quota and throttling",
+        "Finish active work after TERM",
+        "Undo a stalled rollout"
+      ],
+      [
+        "Trace a slow report",
+        "Debug invalid indexing",
+        "Trace placement and limits"
+      ],
+      [
+        "Read resource counter deltas",
+        "Keep the same workload",
+        "Separate CPU and memory failures"
+      ],
+      [
+        "Correlate report timings",
+        "Save a regression case",
+        "Diagnose a missed deadline"
+      ]
+    ]
+  },
+  {
+    "title": "Network path and delivery",
+    "tracks": [
+      {
+        "refs": [
+          "L10",
+          "L16"
+        ],
+        "task": "Trace routes, name lookup, TCP, HTTP and TLS. Measure lookup and connect times. Use the local socketpair lab for EOF."
+      },
+      {
+        "refs": [
+          "C13",
+          "C21",
+          "C28",
+          "C31",
+          "C11"
+        ],
+        "task": "Read the linking and stream excerpts. Resolve names, try addresses, close descriptors and validate only the fresh body of a successful fetch."
+      },
+      {
+        "refs": [
+          "K09",
+          "K04",
+          "K11",
+          "K16",
+          "K17"
+        ],
+        "task": "Trace Service selection, EndpointSlices, readiness and ingress on fleet. Use K16 for diagnosis and K17 for the expected interval ledger."
+      }
+    ],
+    "test": "Separate DNS, selector, port, readiness and invalid-content failures. Restore two faults in a clean namespace and verify the reader twice.",
+    "focus": [
+      [
+        "Trace routes and DNS",
+        "Resolve and release addresses",
+        "Compare short and qualified names"
+      ],
+      [
+        "Compare connection success and refusal",
+        "Iterate addresses and handle EOF",
+        "Trace Pod IP, ClusterIP and Service"
+      ],
+      [
+        "Measure request stages",
+        "Bound a probe and verify bytes",
+        "Separate readiness and data quality"
+      ],
+      [
+        "Compare listener and edge paths",
+        "Prevent stale body reuse",
+        "Route by host and check TLS"
+      ],
+      [
+        "Collect five control observations",
+        "Reject the duplicate on HTTP 200",
+        "Inject five isolated faults"
+      ],
+      [
+        "Rebuild the baseline",
+        "Prove correct results twice",
+        "Resolve two incidents and write a runbook"
+      ]
+    ]
+  },
+  {
+    "title": "Surviving a lost node",
+    "tracks": [
+      {
+        "refs": [
+          "L17",
+          "L20",
+          "L25"
+        ],
+        "task": "Compare node reservations and actual resource use. Identify which replicas share one failure domain."
+      },
+      {
+        "refs": [
+          "C30"
+        ],
+        "task": "Reuse the week 3 worker as the workload. Measure shutdown time during a voluntary disruption."
+      },
+      {
+        "refs": [
+          "K06",
+          "K13",
+          "K07",
+          "K08",
+          "K10",
+          "K12"
+        ],
+        "task": "Use a separate fleet-drain profile for placement and drain. Render Helm, measure HPA scale-out, verify scoped RBAC and network policy. Revisit storage on fleet only."
+      }
+    ],
+    "test": "Show whether the deployed service can sustain demand after losing its busiest node. Save the scheduler evidence and the recovery time."
+  },
+  {
+    "title": "Measuring a missed interval",
+    "tracks": [
+      {
+        "refs": [
+          "L24",
+          "L18"
+        ],
+        "task": "Calculate error rate, trace one request and distinguish a stopped observer from a real absence."
+      },
+      {
+        "refs": [
+          "C29"
+        ],
+        "task": "Reuse the checker as a controlled source of valid and invalid results. Preserve separate outcomes for bad data and unreadable input."
+      },
+      {
+        "refs": [
+          "K05",
+          "K07",
+          "K17"
+        ],
+        "task": "Schedule a CronJob and run an independent verifier. Join the expected intervals to published outputs. Compare this result with resource health."
+      }
+    ],
+    "test": "Account for four good, one invalid and one missing batch. Stop telemetry separately and prove that it triggers a different diagnosis."
+  },
+  {
+    "title": "Dependency and recovery map",
+    "tracks": [
+      {
+        "refs": [
+          "L10",
+          "L23",
+          "L25"
+        ],
+        "task": "Trace lookup and routing, separate backup from replication and mark shared failure boundaries."
+      },
+      {
+        "refs": [
+          "C29"
+        ],
+        "task": "Reuse a known-good fixture and the checker as a post-restore content check. Verify identity and age separately."
+      },
+      {
+        "refs": [
+          "K08",
+          "K12"
+        ],
+        "task": "Map service identity and storage to a cloud design. Rehearse the local recovery path and measure how long the reader remains impaired."
+      }
+    ],
+    "test": "Deliver a dependency map, recovery time and data-loss targets, and Terraform test evidence. Identify what a mock cannot prove."
+  },
+  {
+    "title": "Controlled deployment",
+    "tracks": [
+      {
+        "refs": [
+          "L17",
+          "L25"
+        ],
+        "task": "Keep the last verified result and test a reversible service rollout."
+      },
+      {
+        "refs": [
+          "C15",
+          "C29"
+        ],
+        "task": "Turn one duplicate into a regression test. Fail the build when the checker accepts bad data."
+      },
+      {
+        "refs": [
+          "K04",
+          "K13",
+          "K20",
+          "K22"
+        ],
+        "task": "Compare rollout and canary evidence. Render the chart, verify the runtime user, pin the candidate and restore image plus configuration."
+      }
+    ],
+    "test": "Demonstrate hold, reject and promote decisions. Leave the previous output intact after rejection."
+  },
+  {
+    "title": "A bounded observer",
+    "tracks": [
+      {
+        "refs": [
+          "L16",
+          "L18"
+        ],
+        "task": "Trace the wait between sending a request and receiving a result. Separate transport delay from local processing."
+      },
+      {
+        "refs": [
+          "C28",
+          "C31"
+        ],
+        "task": "Reuse the C client as a control for the Go implementation. Compare deadline, EOF and malformed response behavior."
+      },
+      {
+        "refs": [
+          "K09",
+          "K05",
+          "K17"
+        ],
+        "task": "Run the observer as a Job. Probe the Service from the correct client namespace and verify each delivery by key."
+      }
+    ],
+    "test": "Compare C and Go verdicts. Demonstrate the four-worker ceiling and cancellation with a full queue."
+  },
+  {
+    "title": "Restoration and replay",
+    "tracks": [
+      {
+        "refs": [
+          "L23"
+        ],
+        "task": "Separate the snapshot time, restore completion and first verified read. Identify the independent replay source."
+      },
+      {
+        "refs": [
+          "C29"
+        ],
+        "task": "Reuse the checker to explain the limits of file validation. Use SQL to verify business keys and amounts."
+      },
+      {
+        "refs": [
+          "K05",
+          "K12",
+          "K17",
+          "Kcap"
+        ],
+        "task": "Run the pipeline recovery drill. Restart a worker after commit and verify the restored PostgreSQL ledger after replay."
+      }
+    ],
+    "test": "Reconcile ten IDs, three identical retries and a conflicting retry. Show the missing keys before repair and zero extra effects after replay."
+  },
+  {
+    "title": "Overload and release policy",
+    "tracks": [
+      {
+        "refs": [
+          "L19",
+          "L20"
+        ],
+        "task": "Run a load ramp and measure spare useful throughput, queue age and startup delay."
+      },
+      {
+        "refs": [
+          "C25"
+        ],
+        "task": "Use the profiling section to time the checker separately from queueing and I/O. Retain the same fixtures across runs."
+      },
+      {
+        "refs": [
+          "K07",
+          "K17"
+        ],
+        "task": "Compare fixed replicas and autoscaling. Protect new scheduled work while draining replay backlog."
+      }
+    ],
+    "test": "Compare predicted and measured drain time. Decide whether to release at 21 and 22 bad windows."
+  },
+  {
+    "title": "Independent incident",
+    "tracks": [
+      {
+        "refs": [
+          "L17",
+          "L24"
+        ],
+        "task": "Reproduce a process or permission failure and trace one affected request from the alert to its cause."
+      },
+      {
+        "refs": [
+          "C15",
+          "C29",
+          "C30",
+          "C31"
+        ],
+        "task": "Choose the smallest existing regression test that distinguishes bad data, interrupted work or transport failure. Retest with changed input."
+      },
+      {
+        "refs": [
+          "K16",
+          "K17",
+          "K23",
+          "Kcap"
+        ],
+        "task": "Rebuild the pipeline, inject two independent faults and rehearse mitigation, verification and communication."
+      }
+    ],
+    "test": "Lead a 90-minute drill. Repair the affected keys, observe two fresh correct intervals and demonstrate two preventive tests."
+  }
+]
