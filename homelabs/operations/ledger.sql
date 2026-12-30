@@ -3,7 +3,7 @@
 BEGIN;
 CREATE TEMP TABLE expected(id integer PRIMARY KEY, amount integer NOT NULL);
 CREATE TEMP TABLE delivered(id integer PRIMARY KEY, amount integer NOT NULL);
-INSERT INTO expected SELECT i, 10*i FROM generate_series(1,10) AS t(i);
+INSERT INTO expected SELECT i, i FROM generate_series(1,10) AS t(i);
 INSERT INTO delivered SELECT * FROM expected WHERE id<=8;
 SELECT 'missing before replay' AS stage, id FROM expected EXCEPT SELECT 'missing before replay',id FROM delivered;
 INSERT INTO delivered SELECT * FROM expected ON CONFLICT(id) DO NOTHING;

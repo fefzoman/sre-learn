@@ -1,8 +1,20 @@
-<p>Predict the first failed step in the model. Create a table for principal, route, resource, action, key and audit evidence. Run Terraform’s local contract tests when available. Change the input prefix, then isolate the failed validation.</p>
-<pre><code class="language-bash">python3 homelabs/operations/lab.py cloud
+<p><strong>Change R07:</strong> Move inventory publication from <code>reports/v1/inventory/</code> to <code>reports/v2/inventory/</code>, keeping the reader's old path until validation finishes. Carry one record through all 23 excerpts. Do not deploy to AWS, use credentials, or approve an unrelated release.</p>
+<pre><code>mkdir -p local-evidence
+python3 homelabs/operations/lab.py cloud
 terraform -chdir=homelabs/platform init -backend=false
 terraform -chdir=homelabs/platform validate
 terraform -chdir=homelabs/platform test
+terraform -chdir=homelabs/platform plan -var=layout=v2 -out=../../local-evidence/r07.tfplan
+terraform -chdir=homelabs/platform show ../../local-evidence/r07.tfplan
+terraform -chdir=homelabs/platform show -json ../../local-evidence/r07.tfplan &gt; local-evidence/r07-plan.json
+python3 homelabs/operations/lab.py scope --plan-json local-evidence/r07-plan.json
+make observer-test
 </code></pre>
-<h2>Evidence and interpretation</h2>
-<p>The nominal path succeeds, the timeout model stops at routing and the last case stops at key authorization. The Terraform exercise uses local values with no provider. Add an AWS module design and a list of live tests still required. No cloud resources are created by these commands.</p>
+<h2>Submit one approval packet</h2>
+<ol>
+<li><strong>Plan:</strong> Diff v1 and v2. State owner, lock, separate environment and rollback target. Attach the saved plan and its SHA-256 checksum; approve the exact plan, not a rerun. The provider-free plan changes a contract output only.</li>
+<li><strong>Permission:</strong> For the synthetic <code>inventory-reader</code>, permit <code>s3:GetObject</code> only below <code>reports/v2/inventory/</code> on the named lab bucket and decrypt only through the expected <code>inventory-key</code>. Test a wrong prefix and a denied key in the decision table. A successful route is not an allow decision. Map failover, backup, replay, reconnection and cost before removing the previous read path. The candidate decision must be true and the previous-prefix, wrong-key and write requests false for the candidate identity; model the old reader as a separate retained path.</li>
+<li><strong>Artifact:</strong> On your disposable Docker engine build <code>docker build -t sre-r07:lab homelabs/foundations</code>. Record <code>docker image inspect sre-r07:lab --format '{{.Id}}'</code>; run the fixture check against that exact ID. Use <code>docker save -o local-evidence/r07-image.tar sre-r07:lab</code> and record its SHA-256. No registry push. If Docker is missing, hash the authored Dockerfile, C source and test receipt as source evidence; mark image BLOCKED, not verified.</li>
+<li><strong>Approval:</strong> Attach the exact artifact ID, source revision, fixture evidence, plan hash, permission decision and previous artifact. Record explicit peer or simulated sign-off only when every required check passes. Otherwise HOLD. Reuse this record for Week 8; roll back by identity and reconcile from the independent reader.</li>
+</ol>
+<p>Run <code>make -C homelabs/foundations all</code> before the standalone observer target if the C checker has not been built. Clean up only your saved plan/archive and lab-owned image when finished.</p>

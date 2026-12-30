@@ -26,9 +26,10 @@ with tempfile.TemporaryDirectory() as tmp:
     with socket.socket() as s:
         s.bind(('127.0.0.1',0))
         port=str(s.getsockname()[1])
-        expect([b/'tcp','127.0.0.1',port],3)
         s.listen()
         expect([b/'tcp','127.0.0.1',port],0)
+    # Close the listener to test refusal, not the behavior of a bound inactive socket.
+    expect([b/'tcp','127.0.0.1',port],3)
     with sp.Popen([b/'worker'],cwd=path,stderr=sp.PIPE) as w:
         try:
             with selectors.DefaultSelector() as sel:

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source": "inventory",
+  "expected_utc": ["2026-01-01T09:00:00Z", "2026-01-01T09:10:00Z", "2026-01-01T09:30:00Z", "2026-01-01T09:40:00Z"],
+  "note": "Only these four scheduled opportunities are in scope; routine work is paused for the 09:20 maintenance window.",
+  "events": [
+    ["08:50", "Last known good artifact A delivered independently."],
+    ["09:00", "Artifact B promoted. The inventory input exists."],
+    ["09:01", "Publisher reports success; readiness returns 200."],
+    ["09:02", "Buyer reports wrong stock; HTTP capture has all three IDs."],
+    ["09:06", "Independent reader stopped reporting checks."],
+    ["09:10", "Deadline passed; no verified current result."]
+  ]
+}

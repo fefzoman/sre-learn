@@ -15,11 +15,20 @@ class Test(unittest.TestCase):
         self.assertTrue(lab.budget(21)['within_slo']);self.assertFalse(lab.budget(22)['within_slo'])
     def test_drain(self):
         self.assertEqual(lab.drain(1200,40,50),120);self.assertIsNone(lab.drain(1200,40,40))
+    def test_drain_trial(self):
+        self.assertEqual(lab.drain_trial(50),dict(simulated_seconds=130,current_refused=0,replayed=1200,backlog=0))
+        self.assertEqual(lab.drain_trial(35)['current_refused'],1500)
     def test_gate(self):
-        for c,key in [('bad','previous'),('good','candidate')]:
+        for c,key in [('bad','previous'),('good','candidate'),('unknown','previous')]:
             r=lab.release(c);self.assertEqual(r['deployed'],r[key])
+    def test_scope(self):
+        c=dict(principal='inventory-reader',read_action='s3:GetObject',
+               key_prefix='reports/v2/inventory/',decrypt_key='inventory-key')
+        self.assertEqual(lab.scope({'planned_values':{'outputs':{'contract':{'value':c}}}}),
+            {'candidate':True,'previous-prefix':False,'wrong-key':False,'write':False})
+        self.assertFalse(lab.permission(c,'other','s3:GetObject','reports/v2/inventory/x','inventory-key'))
     def test_replay(self):
-        r=lab.replay();self.assertTrue(r['match']);self.assertEqual(r['total'],550)
+        r=lab.replay();self.assertEqual(r['crash_exit'],17);self.assertTrue(r['match']);self.assertEqual(r['total'],55)
         self.assertEqual(r['missing_before_replay'],[9,10]);self.assertEqual(r['retries'],['replay']*3);self.assertEqual(r['conflict'],'conflict')
     def test_route(self):self.assertEqual(lab.dependencies({'x':[1,0,1,1]})['x'],'route')
     def test_drill(self):self.assertNotIn('assessment',lab.incident(False))

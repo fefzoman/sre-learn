@@ -1,4 +1,5 @@
 <h2>The gap between a durable write and a durable receipt</h2>
+<p><strong>Decision:</strong> A crash after commit but before receipt leaves a committed effect. When ten keys total 55, three identical retries leave 55; a conflicting retry for key 10 cannot overwrite it. Restore to an independent target and compare all key/value pairs, not the sum: swapping the values of keys 1 and 2 keeps the total unchanged. A cancellation signal is not proof the transaction rolled back.</p>
 <p>Suppose a consumer reads a payment event for 90 units, writes a credit and acknowledges the message. A network failure hides the acknowledgement. The producer cannot infer whether the credit exists. Repeating an increment can pay twice. Silently discarding the message can lose the credit. Give each business operation a stable identity that both sides can query after a restart. An attempt identifier is useful for tracing, but it changes on redelivery.</p>
 <div class="table-scroll"><table><thead><tr><th>Stop the worker here</th><th>What survives</th><th>What the replacement must do</th></tr></thead><tbody>
 <tr><td>After read, before transaction</td><td>No committed effect</td><td>Process using the original key</td></tr>
@@ -20,5 +21,5 @@
 <h3>Restore against an independent truth</h3>
 <p>The lab snapshots eight committed records, adds two more and retries three. Restoring the file into a clean database should initially leave two gaps. Obtain the missing keys from an independent manifest, replay just those keys and reconcile both amounts and identities. Matching totals can conceal one missing record offset by another duplicate.</p>
 <h3>Check your reasoning</h3>
-<p>The restored table has ten rows and sums to 550. Can you authorize publication?</p>
+<p>The restored table has ten rows and sums to 55. Can you authorize publication?</p>
 <details class="solution"><summary>Compare your answer</summary><p>No. Replace 90 and 100 with 80 and 110 and both aggregate tests still pass. Compare expected and actual keys in both directions, check multiplicity, compare each value and validate the interval. Then verify what the consumer can read.</p></details>

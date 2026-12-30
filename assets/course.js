@@ -76,10 +76,9 @@ function render() {
   } else {
     const tasks = x.blocks.slice(first*18,first*18+18);
     const pending = tasks.indexOf(false);
-    const started = tasks.some(Boolean) || x.notes.slice(first*6,first*6+6).some(Boolean);
     const day = first*6+1+Math.floor(pending/3);
-    link.href = pending < 0 ? '#week-'+number(first)+'-pass' : started ? '#day-'+day : '#week-'+number(first);
-    link.textContent = pending < 0 ? 'Assess week '+number(first)+' →' : started ? 'Resume day '+day+' →' : 'Start chapter '+number(first)+' →';
+    link.href = pending < 0 ? '#week-'+number(first)+'-pass' : '#day-'+day;
+    link.textContent = pending < 0 ? 'Assess week '+number(first)+' →' : 'What to study today · Day '+day+' →';
   }
   refs.forEach(a => { a.href = a.dataset[x.mode]; });
 }
@@ -106,10 +105,11 @@ function route() {
   });
   $('aside').classList.remove('show');
   $('#menu').setAttribute('aria-expanded','false');
-  if (target?.matches('.day')) target.open = true;
+  const day = target?.closest('.day');
+  if (day) day.open = true;
   if (target && target !== current && target.closest('article')) {
     target.scrollIntoView({block:'start'});
-    if (target.matches('.day')) target.querySelector('summary').focus({preventScroll:true});
+    if (day) (target === day ? day.querySelector('summary') : target).focus({preventScroll:true});
   } else {
     window.scrollTo(0,0);
     $('#main').focus({preventScroll:true});

@@ -1,0 +1,181 @@
+[
+  {
+    "schema_version": 1,
+    "source": "inventory",
+    "scheduled_utc": "2026-01-01T09:00:00Z",
+    "attempt_id": "before",
+    "observed_utc": "2026-01-01T08:59:59Z",
+    "body_verdict": "valid",
+    "delivery_verdict": "early",
+    "raw": "good.raw",
+    "published": [
+      "inventory",
+      "2026-01-01T09:00:00Z"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "source": "inventory",
+    "scheduled_utc": "2026-01-01T09:00:00Z",
+    "attempt_id": "start",
+    "observed_utc": "2026-01-01T09:00:00Z",
+    "body_verdict": "valid",
+    "delivery_verdict": "good",
+    "raw": "reordered.raw",
+    "published": [
+      "inventory",
+      "2026-01-01T09:00:00Z"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "source": "inventory",
+    "scheduled_utc": "2026-01-01T09:00:00Z",
+    "attempt_id": "last",
+    "observed_utc": "2026-01-01T09:09:59Z",
+    "body_verdict": "valid",
+    "delivery_verdict": "good",
+    "raw": "good.raw",
+    "published": [
+      "inventory",
+      "2026-01-01T09:00:00Z"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "source": "inventory",
+    "scheduled_utc": "2026-01-01T09:00:00Z",
+    "attempt_id": "deadline",
+    "observed_utc": "2026-01-01T09:10:00Z",
+    "body_verdict": "valid",
+    "delivery_verdict": "late",
+    "raw": "good.raw",
+    "published": [
+      "inventory",
+      "2026-01-01T09:00:00Z"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "source": "inventory",
+    "scheduled_utc": "2026-01-01T09:00:00Z",
+    "attempt_id": "old",
+    "observed_utc": "2026-01-01T09:00:05Z",
+    "body_verdict": "valid",
+    "delivery_verdict": "wrong-interval",
+    "raw": "good.raw",
+    "published": [
+      "inventory",
+      "2026-01-01T08:50:00Z"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "source": "inventory",
+    "scheduled_utc": "2026-01-01T09:00:00Z",
+    "attempt_id": "other",
+    "observed_utc": "2026-01-01T09:00:05Z",
+    "body_verdict": "valid",
+    "delivery_verdict": "wrong-source",
+    "raw": "good.raw",
+    "published": [
+      "other",
+      "2026-01-01T09:00:00Z"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "source": "inventory",
+    "scheduled_utc": "2026-01-01T09:00:00Z",
+    "attempt_id": "reader-down",
+    "observed_utc": null,
+    "body_verdict": "unknown",
+    "delivery_verdict": "unknown",
+    "raw": null,
+    "published": null
+  },
+  {
+    "schema_version": 1,
+    "source": "inventory",
+    "scheduled_utc": "2026-01-01T09:00:00Z",
+    "attempt_id": "duplicate",
+    "observed_utc": "2026-01-01T09:00:05Z",
+    "body_verdict": "invalid",
+    "delivery_verdict": "invalid",
+    "raw": "duplicate.raw",
+    "published": [
+      "inventory",
+      "2026-01-01T09:00:00Z"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "source": "inventory",
+    "scheduled_utc": "2026-01-01T09:00:00Z",
+    "attempt_id": "crlf",
+    "observed_utc": "2026-01-01T09:00:05Z",
+    "body_verdict": "invalid",
+    "delivery_verdict": "invalid",
+    "raw": "crlf.raw",
+    "published": [
+      "inventory",
+      "2026-01-01T09:00:00Z"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "source": "inventory",
+    "scheduled_utc": "2026-01-01T09:00:00Z",
+    "attempt_id": "extra-lf",
+    "observed_utc": "2026-01-01T09:00:05Z",
+    "body_verdict": "invalid",
+    "delivery_verdict": "invalid",
+    "raw": "extra-lf.raw",
+    "published": [
+      "inventory",
+      "2026-01-01T09:00:00Z"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "source": "inventory",
+    "scheduled_utc": "2026-01-01T09:00:00Z",
+    "attempt_id": "missing-id",
+    "observed_utc": "2026-01-01T09:00:05Z",
+    "body_verdict": "invalid",
+    "delivery_verdict": "invalid",
+    "raw": "missing-id.raw",
+    "published": [
+      "inventory",
+      "2026-01-01T09:00:00Z"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "source": "inventory",
+    "scheduled_utc": "2026-01-01T09:00:00Z",
+    "attempt_id": "nul",
+    "observed_utc": "2026-01-01T09:00:05Z",
+    "body_verdict": "invalid",
+    "delivery_verdict": "invalid",
+    "raw": "nul.raw",
+    "published": [
+      "inventory",
+      "2026-01-01T09:00:00Z"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "source": "inventory",
+    "scheduled_utc": "2026-01-01T09:00:00Z",
+    "attempt_id": "corrupt",
+    "observed_utc": "2026-01-01T09:00:05Z",
+    "body_verdict": "invalid",
+    "delivery_verdict": "invalid",
+    "raw": "corrupt.raw",
+    "published": [
+      "inventory",
+      "2026-01-01T09:00:00Z"
+    ]
+  }
+]

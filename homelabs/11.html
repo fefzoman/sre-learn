@@ -4,4 +4,4 @@ python3 homelabs/operations/lab.py capacity --service 40 --bad 22
 python3 homelabs/operations/lab.py capacity --service 45 --bad 21
 </code></pre>
 <h2>Evidence and interpretation</h2>
-<p>Expect 120 seconds, no finite drain time and 240 seconds respectively. The 22-failure case breaches the SLO. Write the release decision, one exception for a reliability fix and a measurable condition for resuming normal changes.</p>
+<p>Expect 120 seconds, no finite drain time and 240 seconds respectively. Compare these steady-state predictions with the tick simulation (130, no drain within 300 ticks, 250). The model reserves up to 40 slots for current work and adds ten seconds of startup before replay starts; at 35/s it explicitly refuses five current items per tick. A tick is a simulated second, not a wall-clock measurement. The 22-failure case breaches the SLO. Write the release decision, one exception for a reliability fix and a measurable condition for resuming normal changes.</p>

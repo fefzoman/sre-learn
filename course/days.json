@@ -4,15 +4,19 @@
     "blocks": [
       {
         "label": "Linux",
-        "task": "Use the Linux VM terminal. Record uname -m, id and ps -o pid,ppid,tty,stat,comm -p 1,$$. Do L05 exercises 1–3 with a child you own. Why does plain ps omit some processes?",
+        "task": "Before opening the worked answer, predict which of good, short and duplicate exit zero in the Week 1 lab. Run the local count command on each, save all three statuses, then record uname -m, id and ps -o pid,ppid,tty,stat,comm -p 1,$$. Identify the engine host and draw the CLI-to-process path.",
         "refs": [
           "ref41",
           "ref42"
+        ],
+        "excerpts": [
+          "DK01",
+          "DK02"
         ]
       },
       {
         "label": "C",
-        "task": "From c-learn run make check. Compile 00_first.c separately, predict its exit status and inspect a deliberate compile error in a scratch copy. Explain how an older binary can mislead you.",
+        "task": "Build the local count example first. Compile 00_first.c separately when available, predict its exit status and inspect a deliberate compile error in a scratch copy. Explain why running a previous binary does not prove the current build succeeded.",
         "refs": [
           "ref43",
           "ref44"
@@ -25,6 +29,10 @@
           "ref45",
           "ref46",
           "Kkit"
+        ],
+        "excerpts": [
+          "DK03",
+          "DK04"
         ]
       }
     ],
@@ -56,6 +64,9 @@
         "refs": [
           "ref52",
           "ref53"
+        ],
+        "excerpts": [
+          "DK05"
         ]
       }
     ],
@@ -78,6 +89,9 @@
         "refs": [
           "ref56",
           "ref57"
+        ],
+        "excerpts": [
+          "DK06"
         ]
       },
       {
@@ -191,6 +205,9 @@
         "refs": [
           "ref76",
           "ref77"
+        ],
+        "excerpts": [
+          "DK07"
         ]
       },
       {
@@ -200,6 +217,9 @@
           "ref78",
           "ref79",
           "ref80"
+        ],
+        "excerpts": [
+          "DK08"
         ]
       },
       {
@@ -208,6 +228,9 @@
         "refs": [
           "ref81",
           "ref82"
+        ],
+        "excerpts": [
+          "DK10"
         ]
       }
     ],
@@ -222,6 +245,9 @@
         "refs": [
           "ref83",
           "ref84"
+        ],
+        "excerpts": [
+          "DK11"
         ]
       },
       {
@@ -377,6 +403,9 @@
           "ref108",
           "ref109",
           "ref110"
+        ],
+        "excerpts": [
+          "DK12"
         ]
       },
       {
@@ -408,6 +437,9 @@
         "refs": [
           "ref116",
           "ref117"
+        ],
+        "excerpts": [
+          "DK13"
         ]
       },
       {
@@ -564,6 +596,9 @@
           "ref143",
           "ref144",
           "ref145"
+        ],
+        "excerpts": [
+          "DK14"
         ]
       },
       {
@@ -597,6 +632,9 @@
         "refs": [
           "ref151",
           "ref152"
+        ],
+        "excerpts": [
+          "DK15"
         ]
       },
       {
@@ -628,6 +666,9 @@
         "refs": [
           "ref158",
           "ref159"
+        ],
+        "excerpts": [
+          "DK16"
         ]
       },
       {
@@ -644,6 +685,9 @@
         "refs": [
           "ref127",
           "ref162"
+        ],
+        "excerpts": [
+          "DK17"
         ]
       }
     ],
@@ -747,17 +791,29 @@
       {
         "label": "Kubernetes",
         "task": "Use a clean fleet-drain two-node Minikube profile for stateless scheduling drills. Inspect node allocatable resources.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "DK18",
+          "OBS15"
+        ]
       },
       {
         "label": "Platform operations",
         "task": "Package the checker into a Helm chart. Separate defaults from environment values.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "TF01",
+          "TF02"
+        ]
       },
       {
         "label": "Access and networking",
         "task": "Use a dedicated ServiceAccount. Test allowed and denied actions with kubectl auth can-i.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "OBS01",
+          "OBS02"
+        ]
       }
     ],
     "evidence": "Save a baseline and a prediction."
@@ -773,12 +829,20 @@
       {
         "label": "Platform operations",
         "task": "Render and validate two versions. Break one value, inspect rollout status and roll back.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "TF03",
+          "TF04"
+        ]
       },
       {
         "label": "Access and networking",
         "task": "Apply a namespace Role and RoleBinding. Confirm the workload can run without cluster-wide privileges.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "OBS03",
+          "OBS04"
+        ]
       }
     ],
     "evidence": "Save a failing example and the first disconfirming observation."
@@ -794,12 +858,20 @@
       {
         "label": "Platform operations",
         "task": "Use fleet with verified CSI for PVC work. Compare a StatefulSet identity with a Deployment replica.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "TF05",
+          "TF06"
+        ]
       },
       {
         "label": "Access and networking",
         "task": "On a profile with a policy-enforcing CNI, deny ingress to web, then allow only the client label.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "OBS05",
+          "OBS06"
+        ]
       }
     ],
     "evidence": "Save a controlled comparison and the evidence that changed your decision."
@@ -815,7 +887,10 @@
       {
         "label": "Platform operations",
         "task": "Enable resource metrics. Test HPA with a CPU request and controlled load. Track time to Ready.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "TF07"
+        ]
       },
       {
         "label": "Access and networking",
@@ -873,17 +948,27 @@
       {
         "label": "Observability",
         "task": "Define counters for completed and invalid batches, a duration histogram and a last-success timestamp.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "OBS07"
+        ]
       },
       {
         "label": "Logs and traces",
         "task": "Emit structured logs with batch ID, attempt, stage, status and duration. Keep batch ID out of metric labels.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "OBS09"
+        ]
       },
       {
-        "label": "SRE",
+        "label": "AWS and SRE",
         "task": "Write a contract for a batch due every ten minutes. Use an independent schedule to identify expected windows.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "AWS01",
+          "AWS02"
+        ]
       }
     ],
     "evidence": "Save a baseline and a prediction."
@@ -894,17 +979,27 @@
       {
         "label": "Observability",
         "task": "Expose metrics via a small Python wrapper around the checker. Scrape with Prometheus and inspect targets.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "OBS11"
+        ]
       },
       {
         "label": "Logs and traces",
         "task": "Join client and worker events by ID. Practice filtering timestamps and errors with jq and kubectl logs.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "OBS12"
+        ]
       },
       {
-        "label": "SRE",
+        "label": "AWS and SRE",
         "task": "Create a CronJob and separate verifier. Count empty windows and duplicated reports explicitly.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "AWS04",
+          "AWS05"
+        ]
       }
     ],
     "evidence": "Save a failing example and the first disconfirming observation."
@@ -915,7 +1010,10 @@
       {
         "label": "Observability",
         "task": "Write PromQL for rates, histogram percentiles, elapsed time since success and missing series.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "OBS13"
+        ]
       },
       {
         "label": "Logs and traces",
@@ -923,9 +1021,13 @@
         "refs": []
       },
       {
-        "label": "SRE",
+        "label": "AWS and SRE",
         "task": "Simulate an idle source, stopped exporter and failed batch. Give each condition a distinct diagnosis.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "AWS06",
+          "AWS07"
+        ]
       }
     ],
     "evidence": "Save a controlled comparison and the evidence that changed your decision."
@@ -936,7 +1038,11 @@
       {
         "label": "Observability",
         "task": "Build a Grafana dashboard showing throughput, delay, failures, available replicas and resource saturation.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "OBS08",
+          "OBS17"
+        ]
       },
       {
         "label": "Logs and traces",
@@ -961,7 +1067,7 @@
       },
       {
         "label": "Experiment",
-        "task": "Run six ten-minute windows. Return a duplicate in one window and suppress a result in another. Keep readiness healthy. Compare service availability, source data quality and the delivery objective.",
+        "task": "Reconcile the six supplied windows (or run them live). Compare the observed bad bytes and absent output with a second run in which the reader itself is down. Trace the supplied failed read from DNS through route, S3 and KMS; identify the first failed layer.",
         "refs": []
       },
       {
@@ -999,17 +1105,29 @@
       {
         "label": "AWS",
         "task": "Map the platform to VPC, EKS, ECR, S3, RDS and CloudWatch. Justify each boundary and compare ECS for the worker.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "AWS09",
+          "AWS10"
+        ]
       },
       {
         "label": "Terraform",
         "task": "Practice init, fmt, validate and plan on a local exercise. Learn providers, resource addresses and dependencies.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "TF08",
+          "TF09"
+        ]
       },
       {
-        "label": "Cloud operations",
-        "task": "Draw request and data paths from a Pod to storage. Mark each DNS, route, identity and encryption decision.",
-        "refs": []
+        "label": "Pipeline design",
+        "task": "Start one change record for the proposed move from reports/v1/ to reports/v2/. Bind the baseline fixture, reviewed source revision and rollback revision. Record what is excluded; do not create or push a branch.",
+        "refs": [],
+        "excerpts": [
+          "CI01",
+          "CI02"
+        ]
       }
     ],
     "evidence": "Save a baseline and a prediction."
@@ -1020,17 +1138,29 @@
       {
         "label": "AWS",
         "task": "Plan two availability zones, private subnets, route tables, security groups, endpoints and outbound access.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "AWS12",
+          "AWS14"
+        ]
       },
       {
         "label": "Terraform",
         "task": "Write a small module with typed variables, locals, outputs and validation. Pin provider versions and retain the lock file.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "TF10",
+          "TF11"
+        ]
       },
       {
-        "label": "Cloud operations",
-        "task": "Compare local DNS failures with simulated route and policy failures. Write one falsifiable hypothesis per layer.",
-        "refs": []
+        "label": "Pipeline checks",
+        "task": "Draw this case’s pipeline: plan, validate request scope, build and test, approve, then promote the exact reviewed artifact. Record one negative gate and how a rerun could produce different bytes.",
+        "refs": [],
+        "excerpts": [
+          "CI03",
+          "CI04"
+        ]
       }
     ],
     "evidence": "Save a failing example and the first disconfirming observation."
@@ -1041,17 +1171,29 @@
       {
         "label": "AWS",
         "task": "Trace identity from a workload to an S3 prefix. Model IAM roles, bucket policy, encryption and KMS permissions.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "AWS15"
+        ]
       },
       {
         "label": "Terraform",
         "task": "Model a private S3 bucket, public-access controls and scoped access. Use mock-provider tests with synthetic identifiers.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "TF12",
+          "TF13"
+        ]
       },
       {
-        "label": "Cloud operations",
-        "task": "Build a matrix of permitted and denied actions. Use synthetic policy cases and, if available, the IAM simulator.",
-        "refs": []
+        "label": "Immutable artifact",
+        "task": "Build the checker image locally if Docker is available. Record image ID and an archive checksum; distinguish both from a registry manifest digest. Bind the body contract test to that identity and retain the previous image.",
+        "refs": [],
+        "excerpts": [
+          "CI05",
+          "DK19",
+          "CI06"
+        ]
       }
     ],
     "evidence": "Save a controlled comparison and the evidence that changed your decision."
@@ -1062,17 +1204,28 @@
       {
         "label": "AWS",
         "task": "Compare backup, availability and recovery choices. Identify recurring compute, NAT, storage and logging costs.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "AWS16",
+          "AWS18"
+        ]
       },
       {
         "label": "Terraform",
         "task": "Practice a state-safe refactor with moved blocks in a disposable local exercise. Explain drift, remote state and locking.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "TF14"
+        ]
       },
       {
-        "label": "Cloud operations",
-        "task": "Create a review checklist for plan changes, replacements, sensitive outputs and cleanup. Estimate cost drivers without provisioning.",
-        "refs": []
+        "label": "Approval",
+        "task": "Assemble the same case’s reviewed plan, exact principal/action/resource/key decision and artifact record. Have a peer approve, or record a simulated approval, only after a deliberately bad fixture stops promotion.",
+        "refs": [],
+        "excerpts": [
+          "CI07",
+          "CI09"
+        ]
       }
     ],
     "evidence": "Save a recovery check and one unresolved risk."
@@ -1087,7 +1240,7 @@
       },
       {
         "label": "Experiment",
-        "task": "Implement the storage and access slice in Terraform. Run formatting, validation and mocked tests. Break an input and widen an access condition in separate test cases. Make tests catch both. Keep the cluster in Minikube.",
+        "task": "Run the provider-free R07 candidate plan, then test a wrong prefix and denied key. Tie the independent fixture receipt to the exact same artifact from Thursday; HOLD if the image is blocked.",
         "refs": []
       },
       {
@@ -1113,7 +1266,7 @@
       },
       {
         "label": "Review",
-        "task": "Submit a VPC diagram, module, test logs and a list of unverified assumptions. Never label a mocked test as a live deployment.",
+        "task": "Submit the single R07 plan, exact permission decision, recovery map, artifact identity and approval or HOLD. Record which evidence is simulated. Carry this unchanged packet into Week 8.",
         "refs": []
       }
     ],
@@ -1124,18 +1277,28 @@
     "blocks": [
       {
         "label": "CI/CD",
-        "task": "Design GitHub Actions checks for C tests, image build, Helm rendering and Terraform validation.",
-        "refs": []
+        "task": "Start from the R07 approval packet. Apply the local release gate to correct, corrupt and unknown evidence. Bind the hold or promote decision to the R07 artifact, never a rebuild.",
+        "refs": [],
+        "excerpts": [
+          "CI10",
+          "CI11"
+        ]
       },
       {
         "label": "Terraform and security",
         "task": "Separate development and production inputs and state. Review a sample plan for unintended replacements.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "TF15"
+        ]
       },
       {
         "label": "Kubernetes delivery",
         "task": "Create isolated dev and prod-sim namespaces. Deploy the last good chart to each.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "DK20"
+        ]
       }
     ],
     "evidence": "Save a baseline and a prediction."
@@ -1146,17 +1309,26 @@
       {
         "label": "CI/CD",
         "task": "Introduce a failing fixture and verify the checks stop the release. Save test reports and build metadata.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "CI12"
+        ]
       },
       {
         "label": "Terraform and security",
         "task": "Design short-lived CI identity with scoped trust. Keep cloud secrets out of the local exercise.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "TF16"
+        ]
       },
       {
         "label": "Kubernetes delivery",
         "task": "Compare rolling update with a small parallel canary. Route test traffic explicitly to each version.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "CI13"
+        ]
       }
     ],
     "evidence": "Save a failing example and the first disconfirming observation."
@@ -1167,17 +1339,27 @@
       {
         "label": "CI/CD",
         "task": "Associate a commit and immutable image digest or local image ID with chart and configuration versions.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "CI14"
+        ]
       },
       {
         "label": "Terraform and security",
         "task": "Inspect a disposable image and its dependencies. Reduce the runtime image and run as an ordinary user.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "CI15",
+          "CI16"
+        ]
       },
       {
         "label": "Kubernetes delivery",
         "task": "Add a post-deployment validation Job that fails on incorrect IDs even when readiness succeeds.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "OBS18"
+        ]
       }
     ],
     "evidence": "Save a controlled comparison and the evidence that changed your decision."
@@ -1188,12 +1370,19 @@
       {
         "label": "CI/CD",
         "task": "Write a promotion workflow with a release manifest, explicit approval and recorded rollback target. Simulate approval locally if needed.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "CI17",
+          "CI18"
+        ]
       },
       {
         "label": "Terraform and security",
         "task": "Rotate a synthetic configuration secret. Verify the updated workload, rollback behavior and absence of secret values in logs.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "TF18"
+        ]
       },
       {
         "label": "Kubernetes delivery",
@@ -1249,19 +1438,30 @@
     "title": "Who owns the work?",
     "blocks": [
       {
-        "label": "Go",
-        "task": "Create a module and CLI. Learn types, slices, maps, structs, functions and explicit error returns.",
-        "refs": []
+        "label": "Python",
+        "task": "Read the observer’s attempt and evidence functions. Run the baseline and label every attempt with a delivery key, distinct attempt ID, observed UTC time and monotonic latency.",
+        "refs": [],
+        "excerpts": [
+          "DS01",
+          "DS02"
+        ]
       },
       {
         "label": "Concurrency",
-        "task": "Start a small fixed worker pool with goroutines and channels. Assign ownership of channel closure.",
-        "refs": []
+        "task": "Start a small fixed worker pool with asyncio tasks and a bounded queue. Assign ownership of cancellation and shutdown.",
+        "refs": [],
+        "excerpts": [
+          "PERF01",
+          "PERF02"
+        ]
       },
       {
         "label": "Instrumentation",
         "task": "Emit structured JSON logs and Prometheus counters. Keep identifiers in logs only.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "PERF03"
+        ]
       }
     ],
     "evidence": "Save a baseline and a prediction."
@@ -1270,19 +1470,30 @@
     "title": "How much work fits?",
     "blocks": [
       {
-        "label": "Go",
+        "label": "Python",
         "task": "Parse a manifest, accept a batch URL and check HTTP status and exact ID membership. Compare with C fixtures.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "DS03"
+        ]
       },
       {
         "label": "Concurrency",
-        "task": "Limit in-flight requests. Propagate cancellation across workers and use a WaitGroup to finish.",
-        "refs": []
+        "task": "Hold four workers at the barrier, enqueue eight checks and offer one more. Record all 13 terminal outcomes and show no fifth active check.",
+        "refs": [],
+        "excerpts": [
+          "DS04",
+          "DS05",
+          "DS06"
+        ]
       },
       {
         "label": "Instrumentation",
         "task": "Add a trace span per fetch and check. Mark timeout, bad status and invalid content separately.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "PERF04"
+        ]
       }
     ],
     "evidence": "Save a failing example and the first disconfirming observation."
@@ -1291,14 +1502,21 @@
     "title": "What happens on timeout?",
     "blocks": [
       {
-        "label": "Go",
-        "task": "Add context deadlines, bounded response sizes and cleanup. Return useful exit codes and diagnostics.",
-        "refs": []
+        "label": "Python",
+        "task": "Compare the per-call budget with the run deadline. Send a delayed response and a trickling response; verify both cannot count as successful after the deadline.",
+        "refs": [],
+        "excerpts": [
+          "DS16"
+        ]
       },
       {
         "label": "Concurrency",
-        "task": "Run tests with the race detector where supported. Fix one deliberately introduced shared counter race.",
-        "refs": []
+        "task": "Cancel a batch with active and queued attempts. Compare cancelled with refused outcomes; inject a worker failure and prove the remaining queue can still drain.",
+        "refs": [],
+        "excerpts": [
+          "PERF05",
+          "PERF06"
+        ]
       },
       {
         "label": "Instrumentation",
@@ -1312,9 +1530,13 @@
     "title": "Does the probe terminate cleanly?",
     "blocks": [
       {
-        "label": "Go",
-        "task": "Write table-driven tests using httptest. Cover slow, malformed, incomplete and reordered responses.",
-        "refs": []
+        "label": "Python",
+        "task": "Run the loopback and shared-byte tests. Add one new case that teases apart HTTP health, body correctness and delivery freshness.",
+        "refs": [],
+        "excerpts": [
+          "PERF10",
+          "PERF12"
+        ]
       },
       {
         "label": "Concurrency",
@@ -1323,7 +1545,7 @@
       },
       {
         "label": "Instrumentation",
-        "task": "Integrate Go tests into the release workflow. Reuse last week’s validation gate.",
+        "task": "Integrate Python tests into the release workflow. Reuse last week’s validation gate.",
         "refs": []
       }
     ],
@@ -1339,7 +1561,7 @@
       },
       {
         "label": "Experiment",
-        "task": "Run the C checker and Go client against the same fixture set. Add a server that delays a response beyond the configured deadline. Interrupt a concurrent run and check for work left behind.",
+        "task": "Run the C checker and Python client against the same fixture set. Add a server that delays a response beyond the configured deadline. Interrupt a concurrent run and check for work left behind.",
         "refs": []
       },
       {
@@ -1360,16 +1582,16 @@
       },
       {
         "label": "Practical test",
-        "task": "Produce identical content verdicts across both programs. Demonstrate bounded concurrency, cancellation within the advertised timeout budget and a passing race test on a supported target.",
+        "task": "Demonstrate C/Python content parity, then independently reconcile 13 offered attempts and prove expiry and cancellation leave no worker tasks behind.",
         "refs": []
       },
       {
         "label": "Review",
-        "task": "Publish a local README, test matrix, trace and CI result. Explain where Go handles a failure differently from the shell wrapper.",
+        "task": "Publish a local README, test matrix, trace and CI result. Explain where Python handles a failure differently from the shell wrapper.",
         "refs": []
       }
     ],
-    "evidence": "A tested Go observer with a bounded queue, cancellation and a retry policy."
+    "evidence": "A tested Python observer with a bounded queue, cancellation and a retry policy."
   },
   {
     "title": "Which key identifies an effect?",
@@ -1377,15 +1599,21 @@
       {
         "label": "Distributed systems",
         "task": "Draw delivery, acknowledgement and commit boundaries. Choose at-least-once delivery and define a stable idempotency key.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "DS10"
+        ]
       },
       {
         "label": "PostgreSQL and recovery",
         "task": "Run a disposable PostgreSQL instance. Create a batch ledger with a unique business key and a transaction around the result.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "DS11"
+        ]
       },
       {
-        "label": "Go worker",
+        "label": "Python worker",
         "task": "Add a durable work table. Claim work with an expiring lease or transactional claim. Define recovery for abandoned work.",
         "refs": []
       }
@@ -1398,17 +1626,27 @@
       {
         "label": "Distributed systems",
         "task": "Model retries with capped exponential backoff and jitter. Separate transient errors from invalid content.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "DS13"
+        ]
       },
       {
         "label": "PostgreSQL and recovery",
         "task": "Compare a lock wait with a saturated connection pool. Inspect pg_stat_activity and blocking sessions.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "PERF08"
+        ]
       },
       {
-        "label": "Go worker",
+        "label": "Python worker",
         "task": "Commit the result before acknowledging the item. Add a controlled stop between those actions.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "DS14",
+          "DS15"
+        ]
       }
     ],
     "evidence": "Save a failing example and the first disconfirming observation."
@@ -1419,17 +1657,27 @@
       {
         "label": "Distributed systems",
         "task": "Explore read-after-write behavior and stale reads using a delayed synthetic replica. Distinguish simulation from replication.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "DS20"
+        ]
       },
       {
         "label": "PostgreSQL and recovery",
         "task": "Back up the lab database. Restore it into a clean instance and compare the ledger against expected inputs.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "DS21",
+          "PERF13"
+        ]
       },
       {
-        "label": "Go worker",
+        "label": "Python worker",
         "task": "Restart and redeliver the same item. Reject a conflicting payload with the same key.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "PERF09"
+        ]
       }
     ],
     "evidence": "Save a controlled comparison and the evidence that changed your decision."
@@ -1445,10 +1693,13 @@
       {
         "label": "PostgreSQL and recovery",
         "task": "Simulate missing post-backup rows. Replay from retained fixtures and measure recovery time and data loss before and after replay.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "PERF15"
+        ]
       },
       {
-        "label": "Go worker",
+        "label": "Python worker",
         "task": "Bound retry attempts and in-flight calls. Route persistent invalid inputs to a failed-work table.",
         "refs": []
       }
@@ -1503,12 +1754,18 @@
       {
         "label": "Performance",
         "task": "Generate controlled traffic with a fixed seed. Record arrival rate, completion rate, queue depth, CPU and latency percentiles.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "PERF14"
+        ]
       },
       {
         "label": "SRE",
         "task": "Define a 99.5% objective over 30 days for ten-minute windows. Write explicit rules for corrections, maintenance and no data.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "DS17"
+        ]
       },
       {
         "label": "Reliability design",
@@ -1524,12 +1781,19 @@
       {
         "label": "Performance",
         "task": "Find the first saturated component by changing only one limit per experiment.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "PERF16",
+          "PERF17"
+        ]
       },
       {
         "label": "SRE",
         "task": "Calculate the error budget from the scheduled windows. Compare elapsed downtime with discrete failed windows.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "DS18"
+        ]
       },
       {
         "label": "Reliability design",
@@ -1545,12 +1809,18 @@
       {
         "label": "Performance",
         "task": "Estimate drain time as backlog divided by spare throughput. Test the prediction with a second run.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "PERF18"
+        ]
       },
       {
         "label": "SRE",
         "task": "Replay a synthetic 30-day ledger. Test both a fast spike and a slow persistent failure with sample counts visible.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "DS19"
+        ]
       },
       {
         "label": "Reliability design",
@@ -1566,7 +1836,10 @@
       {
         "label": "Performance",
         "task": "Compare fixed replicas and HPA. Measure startup delay and downstream connection pressure.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "PERF19"
+        ]
       },
       {
         "label": "SRE",
@@ -1629,7 +1902,10 @@
       {
         "label": "Systems troubleshooting",
         "task": "Rebuild the service in a fresh namespace. Verify images, configuration, storage and baseline output.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "DS22"
+        ]
       },
       {
         "label": "Delivery and recovery",
@@ -1692,7 +1968,10 @@
       {
         "label": "Systems troubleshooting",
         "task": "Trace a delayed batch across metrics, logs, database rows and a request trace. Identify the first incorrect transition.",
-        "refs": []
+        "refs": [],
+        "excerpts": [
+          "PERF20"
+        ]
       },
       {
         "label": "Delivery and recovery",
@@ -1717,7 +1996,7 @@
       },
       {
         "label": "Experiment",
-        "task": "Run a 90-minute mock incident. Select two faults from wrong selector, bad release, resource pressure, expired lease and duplicate data. Use the remaining lab time for a second attempt with different faults. Keep a time-stamped record and verify two consecutive good ten-minute windows after mitigation.",
+        "task": "Rehearse roles and evidence collection with a known fault of your choice. Do not open Saturday’s incident evidence or controller yet.",
         "refs": []
       },
       {
@@ -1733,12 +2012,12 @@
     "blocks": [
       {
         "label": "Lab conclusion",
-        "task": "Close gaps from Friday. Recreate the lab from saved inputs and check that the original baseline still holds.",
+        "task": "Run the 90-minute participant brief with a controller, or use the deterministic controller prompts solo. Save a timed record; keep the solution closed.",
         "refs": []
       },
       {
         "label": "Practical test",
-        "task": "Pass only with evidence of detection, impact assessment, mitigation, correct data and recovery. Explain why a green rollout alone is insufficient. Repeat a failed section with a new fault and record the first and second scores.",
+        "task": "Independently grade the run: release decision, status update, reconciliation, two new on-time windows, timeline, follow-up and regression tests.",
         "refs": []
       },
       {

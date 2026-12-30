@@ -166,7 +166,7 @@
     "reading": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
     "short": "Bound the work",
     "question": "When does a second attempt turn a transient error into an outage?",
-    "deliverable": "A tested Go observer with a bounded queue, cancellation and a retry policy.",
+    "deliverable": "A tested Python observer with a bounded queue, cancellation and a retry policy.",
     "bridge": "A deadline can stop waiting without undoing a write. Next, recover when the effect of an attempt is unknown.",
     "criteria": "Show a maximum of four active checks under saturation, an explicit verdict for every scheduled check and prompt shutdown with queued work. State which failures are eligible for retry and who owns that decision.",
     "assignment": "Build a bounded release check",
@@ -225,8 +225,8 @@
     "question": "What can you safely change and communicate before you know the cause?",
     "deliverable": "An incident record with independent recovery evidence and two tested preventive changes.",
     "bridge": "Complete the final assessment with unfamiliar inputs. Keep the incident record as a baseline for the next rehearsal.",
-    "criteria": "Lead a timed two-fault drill, record what was known at each decision and show a safe mitigation. Reconcile both affected windows and two new windows, then rerun both preventive tests on changed inputs.",
+    "criteria": "Lead the timed two-fault drill, record what was known at each decision and show a safe mitigation. Reconcile historical outcomes and two new windows, then rerun both preventive tests on changed inputs.",
     "assignment": "Lead the final shift",
-    "application": "Start with your week 11 decision rule, release record, alert instructions and restore checklist. During the morning incident, write the first user update using only evidence available through 09:21. After the next observations, record which claims need revision. Preserve the original update. Review the incident against your very first service promise."
+    "application": "Start with your Week 11 decision rule, release record, and restore checklist. Write the first user update using only the participant evidence through 09:10. Preserve it, then record which claims changed after the controller supplied new evidence."
   }
 ]

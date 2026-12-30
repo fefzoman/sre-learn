@@ -32,11 +32,14 @@ def source(key, web_only=False):
     info = sources['lessons'][key]
     repo, path = info['name'], info['path']
     revision = sources['revisions'][repo]
-    local = f'../{repo}/{path}'
+    folder = sources['aliases'].get(repo, [repo])[0]
+    local = f'../{folder}/{path}'
     url = f'https://github.com/fefzoman/{repo}/blob/{revision}/{path}'
     if 'anchor' in info:
         local += '#' + info['anchor']
         url += '#L' + str(info['line'])
+    if repo in sources['audit_only']:
+        local = '#offline'
     label = e(info['label'])
     if web_only:
         return f'<a href="{e(url)}">{label}</a>'
@@ -52,6 +55,46 @@ def refs(keys, web_only=False):
     return ' · '.join(source(k, web_only) for k in keys)
 
 
+def optional(web_only=False):
+    parts = ['<section id="optional"><h2>Optional full courses</h2>',
+             '<p>These full paths and 17 extensions do not count toward progress.</p><ul>']
+    for repo, rev in sources['revisions'].items():
+        extra = [k for k, v in sources['lessons'].items()
+                 if v['name'] == repo and 'week' in v and v['week'] is None]
+        parts.append(f'<li><a href="https://github.com/fefzoman/{repo}/tree/{rev}">{repo}</a>'
+                     + (': ' + refs(extra, web_only) if extra else '') + '</li>')
+    return ''.join(parts) + '</ul></section>'
+
+
+def block_instructions(index, slot, web_only=False):
+    day = days[index]
+    b = day['blocks'][slot]
+    n = f'{index//6+1:02}'
+    num = index + 1
+    lab = f'#week-{n}-lab'
+    theory = f'#week-{n}-theory'
+    keys = b.get('excerpts', []) + b['refs']
+    start = refs(keys, web_only) if keys else f'<a href="{theory if index % 6 == slot == 0 else lab}">Week {n} starting section</a>'
+    excerpts = ''.join(f'<li><strong>{k}</strong> · {e(sources["lessons"][k]["excerpt"])}</li>'
+                       for k in b.get('excerpts', []))
+    prior = (f'<a href="#day-{num}-block-{slot}">Block {slot} evidence</a>' if slot else
+             f'<a href="#day-{index}">Day {index} evidence</a>' if index else 'None; record your initial prediction.')
+    dest = (f'day-{num}-block-{slot+2}' if slot < 2 else
+            f'day-{num+1}' if index % 6 < 5 else f'week-{n}-pass')
+    stop = ('Stop when you can reproduce the requested result against your prediction, '
+            'or at 120 min with the failed step and next check recorded.')
+    if index % 6 == slot == 0:
+        start = f'<a href="{theory}">Opening SRE decision</a> · ' + start
+    budget = '15 min reading, 90 min drill, 15 min evidence' if (num, slot) == (72, 0) else ('30 min reading (split among starts), 75 min practice, 15 min evidence')
+    return (f'<p><strong>Start:</strong> {start} · <a href="{lab}">Offline practice and controls</a></p>'
+            + (f'<ul>{excerpts}</ul><p>Use only these sections; apply the evidence to the task below, '
+               'not a separate sibling submission.</p>' if excerpts else '')
+            + f'<p><strong>Bring:</strong> {prior} <strong>Budget:</strong> {budget}.</p>'
+              f'<p><strong>Task:</strong> {e(b["task"])}</p><p><strong>Stop:</strong> {stop}</p>'
+              f'<p><strong>Save:</strong> Record this block’s inputs, result and status in the day record. '
+              f'{e(day["evidence"])} <a href="#{dest}">Next action →</a></p>')
+
+
 def day_html(index, n):
     day = days[index]
     num, weekday = index + 1, index % 6
@@ -60,9 +103,10 @@ def day_html(index, n):
     parts.append(f'<p><a href="#week-{n}-days">This week’s SRE assignment</a> · <a href="#week-{n}-lab">Lab commands</a></p>')
     if weekday == 0:
         parts.append(f'<p>Begin with <a href="#week-{n}">the chapter</a>. Write a prediction before opening the answer.</p>')
-    for block in day['blocks']:
-        parts.append(f'''<div class="block"><label><input type="checkbox"> <strong>{e(block['label'])} · 2 h</strong>
-            <span>{e(block['task'])}</span></label><div class="references">{refs(block['refs'])}</div></div>''')
+    for slot, block in enumerate(day['blocks']):
+        parts.append(f'''<div class="block" id="day-{num}-block-{slot+1}" tabindex="-1"><label><input type="checkbox">
+            <strong>Block {slot+1} · {e(block['label'])} · 2 h</strong></label>
+            {block_instructions(index, slot)}</div>''')
     dest = f'day-{num+1}' if weekday < 5 else f'week-{n}-pass'
     name = 'Next day' if weekday < 5 else 'Assess this week'
     parts.append(f'''<p><strong>Evidence</strong> · {e(day["evidence"])}</p>
@@ -116,7 +160,7 @@ def reader():
 <p>{e(w["bridge"])}</p><a class="primary" href="#{following}">{e(next_text)} →</a></section>
 <footer class="footer"><a href="#{prior}">← {'Previous chapter' if i else 'Lab setup'}</a><a href="#path">Curriculum</a></footer></article>''')
     html = read('assets/shell.html')
-    for key, value in [('NAV', nav), ('PATH', path), ('LESSONS', chapters), ('SETUP', [expand(read('course/setup.html'))])]:
+    for key, value in [('NAV', nav), ('PATH', path), ('LESSONS', chapters), ('SETUP', [expand(read('course/setup.html'))]), ('OPTIONAL', [optional()])]:
         html = html.replace(f'<!--{key}-->', '\n'.join(value))
     return html.replace('/*STYLE*/', read('assets/course.css')).replace('/*SCRIPT*/', read('assets/course.js'))
 
@@ -135,29 +179,30 @@ def markdown(html):
 
 def handbook():
     pages = ['# Site reliability engineering for a data service',
+             '**[What to study today](#day-1)** · [First SRE decision](#week-01-theory)',
              'A buyer needs a correct report every ten minutes. Start with the service promise. End by leading a timed incident and proving the data is safe again.',
              'Read each lesson, answer its question, then use the six-day plan and lab together. Open the downloaded **index.html** for checkboxes, daily notes and local lesson links. Both editions use the same material. [Setup and requirements](README.md) · [Lab profiles](#setup)']
     for i, (part, aim) in enumerate(PARTS):
         pages.append(f'**Part {i+1} · {part}** — {aim}')
         pages.append('\n'.join(f'- [{w["number"]} · {w["title"]}](#week-{w["number"]})' for w in weeks[i*3:i*3+3]))
-    pages += ['<a id="setup"></a>', '## Prepare your lab', markdown(read('course/setup.html'))]
+    pages += ['<a id="setup"></a>', '## Prepare your lab', markdown(read('course/setup.html')), '<a id="offline"></a>', markdown(optional(True))]
     for i, w in enumerate(weeks):
         n = w['number']
         pages += [f'<a id="week-{n}"></a>', f'## {n} · {w["title"]}', f'**{w["question"]}**',
-                  f'**This week’s result** · {w["deliverable"]}', markdown(read(f'lessons/{n}.html')),
+                  f'**This week’s result** · {w["deliverable"]}', f'<a id="week-{n}-theory"></a>', markdown(read(f'lessons/{n}.html')),
                   f'[Further reading]({w["reading"]})', '### Six study days',
                   'Start Monday with the chapter. Each block takes two hours. Use the command sheet below as you work.',
                   '**'+w['assignment']+'**', w['application']]
         for j, day in enumerate(days[6*i:6*i+6]):
-            pages.append(f'**{WEEKDAYS[j]} · Day {6*i+j+1} · {day["title"]}**')
-            tasks = []
-            for b in day['blocks']:
-                task = e(b['task']).replace('*', '&#42;').replace('_', '&#95;')
-                tasks.append(f'- **{b["label"]}** · {task} {refs(b["refs"], True)}'.strip())
-            pages.extend(['\n'.join(tasks), 'Evidence · '+e(day['evidence'])])
-        pages += ['Supporting lessons · '+refs(w['links'], True), '### Homelab',
+            index = 6*i+j
+            pages.append(f'<a id="day-{index+1}"></a>\n\n**{WEEKDAYS[j]} · Day {index+1} · {day["title"]}**')
+            for slot, b in enumerate(day['blocks']):
+                pages.append(f'<a id="day-{index+1}-block-{slot+1}"></a>\n\n'
+                             f'**Block {slot+1} · {b["label"]} · 2 h**\n\n'
+                             + markdown(block_instructions(index, slot, True)))
+        pages += ['Supporting lessons · '+refs(w['links'], True), f'<a id="week-{n}-lab"></a>', '### Homelab',
                   'Start in the repository root unless the command sheet specifies another directory.', markdown(read(f'homelabs/{n}.html')),
-                  '### Assessment', w['criteria']]
+                  f'<a id="week-{n}-pass"></a>', '### Assessment', w['criteria']]
         if i == 3:
             pages.append(markdown(read('course/checkpoint.html')))
         dest = f'week-{i+2:02}' if i < 11 else 'final-assessment'

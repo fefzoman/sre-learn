@@ -1,17 +1,15 @@
 PYTHON ?= python3
-GO ?= go
-.PHONY: test build verify siblings go-test race
+.PHONY: test build verify siblings observer-test
 test:
 	$(PYTHON) tools/check_links.py
-	$(PYTHON) -m unittest discover -s tests -v
 	$(MAKE) -C homelabs/foundations test
+	$(PYTHON) -m unittest discover -s tests -v
 build:
 	$(PYTHON) tools/build.py
 verify: test
 	$(PYTHON) tools/build.py --check
 siblings:
 	$(PYTHON) tools/check_links.py --siblings ..
-go-test:
-	cd homelabs/observer && $(GO) test ./...
-race:
-	cd homelabs/observer && $(GO) test -race ./...
+observer-test:
+	$(MAKE) -C homelabs/foundations bin/check
+	$(PYTHON) -m unittest discover -s tests -p test_observer.py -v
