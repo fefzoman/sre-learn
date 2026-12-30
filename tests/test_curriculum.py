@@ -82,20 +82,17 @@ class Curriculum(unittest.TestCase):
             for slot in range(1,4):
                 for edition in [self.book, self.page]:
                     self.assertEqual(edition.count(f'id="day-{i}-block-{slot}"'), 1)
-        self.assertNotIn('../C-lern/', self.page)
-        self.assertIn('../performance-learn/index.html#PERF01-lab', self.page)
+        self.assertIn('data-local="../c-learn/lessons/03-expressions.html"', self.page)
+        self.assertIn('data-local-alias="../C-lern/lessons/03-expressions.html"', self.page)
+        self.assertIn('data-local="../perfomance-learn/index.html#PERF01-lab"', self.page)
+        self.assertIn('data-local-alias="../performance-learn/index.html#PERF01-lab"', self.page)
 
-    def test_sibling_installed_alias_missing_and_canonical_precedence(self):
+    def test_anchor_positions_count_elements_not_text(self):
         import sys
-        import tempfile
         sys.path.insert(0, str(ROOT / 'tools'))
-        from check_links import resolve
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
-            self.assertIsNone(resolve(root, 'perfomance-learn', ['performance-learn']))
-            alias = root / 'performance-learn'
-            alias.mkdir()
-            self.assertEqual(resolve(root, 'perfomance-learn', ['performance-learn']), alias)
-            canonical = root / 'perfomance-learn'
-            canonical.mkdir()
-            self.assertEqual(resolve(root, 'perfomance-learn', ['performance-learn']), canonical)
+        from check_links import Page
+        parsed = Page('<!-- id="lab" -->\r\n<section\r\n ID="lab"></section>\r\n'
+                      '<div id="lab"></div><a name="missing"></a>')
+        self.assertEqual(parsed.ids.get('lab'), [2, 4])
+        self.assertEqual(parsed.repeats, ['lab'])
+        self.assertNotIn('missing', parsed.ids)

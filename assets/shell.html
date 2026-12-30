@@ -24,7 +24,11 @@
 <p>For each outcome give zero for absent, one for an explanation, two for simulation, three for a guided live run and four for an independent live run. Suggested live pass mark is 16/20 with at least three for mitigation and recovery. Use the participant brief rubric to score the tabletop separately and label that result SIMULATED.</p>
 <p><a href="templates/incident.md">Incident template</a> · <a href="templates/objective.md">Objective template</a> · <a href="templates/release.md">Release record</a></p></article>
 <article id="settings"><small>Personal workspace</small><h1>Links and backups</h1><p>GitHub source links point to the audited commits. Local links use the current folders beside this repository and open the rendered lessons. One preference applies to every day and chapter.</p>
-<label>Lesson links <select id="mode"><option value="web">GitHub source</option><option value="local">Local lessons</option></select></label>
+<label>Lesson links <select id="mode"><option value="web">GitHub source</option><option value="local">Local lessons</option><option value="offline">Offline practice</option></select></label>
+<fieldset><legend>Local folder overrides (this session)</legend>
+<label>Performance folder <select id="perfomance-learn"><option value="">perfomance-learn</option><option value="alias">performance-learn</option></select></label>
+<label>C folder <select id="c-learn"><option value="">c-learn</option><option value="alias">C-lern</option></select></label>
+</fieldset>
 <h2>Progress and evidence</h2><p>One backup includes all 72 days and 12 weekly records. The old course and foundations JSON files can each be imported here. Each legacy import updates only its own records. If week 1–4 tasks are missing, open <a href="foundations.html">the old workbook address</a> in your original folder and export its data. Browser storage can vary for local files. Export before moving the repository. Keep credentials and raw logs outside notes.</p><button id="export">Export JSON</button> <button id="import">Import JSON</button> <button id="print">Print course</button><input type="file" accept=".json" hidden id="file">
 <div id="list"></div></article>
 <div id="message" role="status"></div></main></div><script>/*SCRIPT*/</script></body></html>

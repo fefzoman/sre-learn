@@ -25,7 +25,8 @@ function validate(value) {
   if (!value) throw Error();
   const kind = value.key || value.version;
   const array = (a, size, check) => Array.isArray(a) && a.length === size && a.every(check);
-  if (![key,oldWeekly,oldDaily].includes(kind) || !['web','local'].includes(value.mode)) throw Error();
+  const modes = kind === key ? ['web','local','offline'] : ['web','local'];
+  if (![key,oldWeekly,oldDaily].includes(kind) || !modes.includes(value.mode)) throw Error();
   if (kind !== oldDaily && !array(value.weeks,12, pair =>
       Array.isArray(pair) && pair.length === 2 && statuses.includes(pair[0]) && typeof pair[1] === 'string')) throw Error();
   const count = kind === oldDaily ? 24 : 72;
@@ -80,7 +81,12 @@ function render() {
     link.href = pending < 0 ? '#week-'+number(first)+'-pass' : '#day-'+day;
     link.textContent = pending < 0 ? 'Assess week '+number(first)+' →' : 'What to study today · Day '+day+' →';
   }
-  refs.forEach(a => { a.href = a.dataset[x.mode]; });
+  refs.forEach(a => {
+    const repo = a.dataset.local.split('/')[1];
+    const alias = a.dataset.localAlias && document.getElementById(repo)?.value === 'alias';
+    a.href = x.mode === 'offline' ? '#offline' : a.dataset[x.mode === 'local' && alias ? 'localAlias' : x.mode];
+    a.target = x.mode === 'offline' ? '_self' : '_blank';
+  });
 }
 
 function save() {

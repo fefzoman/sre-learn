@@ -49,7 +49,20 @@ Save sanitized records under ignored `local-evidence/`. Use the
 [evidence](templates/evidence.csv), [release](templates/release.md) and
 [incident](templates/incident.md) templates. The [shared v1 fixture](homelabs/operations/fixtures/README.md)
 is the control for delivery, observer and replay work.
-The [sibling audit](course/SIBLINGS.md) describes missing paths and verdict differences.
+## Set up sibling lesson links
+
+The reader starts with pinned GitHub source links. For rendered lessons, put
+the sibling repos beside `sre-learn/` using the published names in the
+[sibling audit](course/SIBLINGS.md), including `c-learn/` and
+`perfomance-learn/`. Open `index.html` from disk and choose **Progress →
+Local lessons**. If you have `C-lern/` or `performance-learn/` instead,
+enable the matching folder override for the session. Canonical names need
+no override. File URLs navigate directly; the reader does not probe folders
+or ask for cross-file permissions.
+
+If a sibling is absent, use the linked offline command sheet for that excerpt,
+switch back to GitHub source, or choose **Offline practice** to send all excerpt
+links to the local setup. No sibling is required for the checked-in labs.
 
 ## Maintain and verify
 

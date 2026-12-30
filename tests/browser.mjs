@@ -44,6 +44,26 @@ try {
   await until(() => js("typeof state === 'function' && document.querySelector('#home.active') !== null"));
   await js("localStorage.clear(); restore({key,mode:'web',weeks:weeks.map(()=>['OPEN','']),blocks:boxes.map(()=>false),notes:days.map(()=>'')}); render()");
   assert.equal(await js("document.querySelector('#resume').hash"), '#day-1');
+  assert.deepEqual(await js(`(() => {
+    const links = ['C03 · expressions','DK17 · Health and recovery','CI12 · Deployment patterns','PERF17 · Autoscaling']
+      .map(label => refs.find(a => a.textContent === label));
+    const hrefs = () => links.map(a => a.getAttribute('href'));
+    const mode = value => { $('#mode').value = value; render(); return hrefs(); };
+    if (hrefs().some((href,i) => href !== links[i].dataset.web)) throw Error('Expected pinned source links');
+    const canonical = mode('local');
+    $('#c-learn').value = $('#perfomance-learn').value = 'alias';
+    const aliases = mode('local');
+    if (mode('offline').some(href => href !== '#offline') || links.some(a => a.target !== '_self'))
+      throw Error('Expected same-tab offline fallback');
+    $('#c-learn').value = $('#perfomance-learn').value = '';
+    mode('web');
+    return [canonical, aliases];
+  })()`), [
+    ['../c-learn/lessons/03-expressions.html', '../docker-learn/index.html#DK17-lab',
+      '../cicd-learn/index.html#CI12-lab', '../perfomance-learn/index.html#PERF17-lab'],
+    ['../C-lern/lessons/03-expressions.html', '../docker-learn/index.html#DK17-lab',
+      '../cicd-learn/index.html#CI12-lab', '../performance-learn/index.html#PERF17-lab'],
+  ]);
   const routes = await js(`(async () => {
     for (let i=1;i<=72;i++) {
       location.hash = 'day-'+i;

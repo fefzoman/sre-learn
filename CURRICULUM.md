@@ -36,7 +36,7 @@ Read each lesson, answer its question, then use the six-day plan and lab togethe
 
 <p><b>Offline first.</b> Start with the linked SRE decision and command sheet, using the checked-in C, Python, data and SQL. If a sibling is missing, apply the excerpt goal to the same service with the local control, and label the result SIMULATED or BLOCKED where mechanics were not exercised.</p>
 
-<p>For optional rendered excerpts, keep the named folders beside this checkout. The published <code>perfomance-learn</code> course is installed here as <code>performance-learn</code>; local links use that alias. The canonical <code>c-learn</code> directory is missing in this checkout layout, so local C links lead here. Use the local C kit or select pinned GitHub source in Progress. No lab requires downloading a course first.</p>
+<p>For rendered excerpts, keep sibling checkouts beside this repository using their GitHub names, including <code>c-learn</code> and <code>perfomance-learn</code>. In Progress, select Local lessons. If your folders are named <code>C-lern</code> or <code>performance-learn</code>, enable the matching override for this session. Local links navigate directly, so missing folders cannot be detected from a file URL. Use GitHub source for missing siblings or select Offline practice to route excerpt links here. No lab requires downloading a course first.</p>
 
 <p>Work on your Linux VM as an ordinary user. Use Bash, a C17 compiler, Make, Python 3, GDB, strace, curl, procps, iproute2 and a Docker-capable Minikube setup. Run the course commands from their own repositories, or from the lesson folder for a sibling YAML file. Start each chapter in <code>sre-learn/</code>. Switch to <code>homelabs/foundations/</code> only for the kit commands. The reference programs are separate from your own work. Read the tests first and attempt each change before opening its reference.</p>
 
@@ -61,7 +61,7 @@ kubectl --context=core get pods -A
 
 <p>These full paths and 17 extensions do not count toward progress.</p>
 
-<ul><li><a href="https://github.com/fefzoman/linux/tree/ca536db95bbcd011d5d1ea53d417cf435885128c">linux</a></li><li><a href="https://github.com/fefzoman/c-learn/tree/551fb65622644b5a888488e3d5cab3757e185a85">c-learn</a></li><li><a href="https://github.com/fefzoman/k8s-learn/tree/e65ac7f3aaef21a32b3e601b19d7d76113848fab">k8s-learn</a></li><li><a href="https://github.com/fefzoman/docker-learn/tree/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f">docker-learn</a>: <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L336">DK09 · Platform and ABI</a></li><li><a href="https://github.com/fefzoman/observability-learn/tree/8ac2fc482722210b1987f905a50780b41c06d8c7">observability-learn</a>: <a href="https://github.com/fefzoman/observability-learn/blob/8ac2fc482722210b1987f905a50780b41c06d8c7/index.html#L369">OBS10 · Elastic Stack</a> · <a href="https://github.com/fefzoman/observability-learn/blob/8ac2fc482722210b1987f905a50780b41c06d8c7/index.html#L494">OBS14 · Jaeger and Tempo</a> · <a href="https://github.com/fefzoman/observability-learn/blob/8ac2fc482722210b1987f905a50780b41c06d8c7/index.html#L562">OBS16 · Application and database signals</a></li><li><a href="https://github.com/fefzoman/terraform-learn/tree/60cb97d8a1d05fa14988e824e4bbabc74f5ada10">terraform-learn</a>: <a href="https://github.com/fefzoman/terraform-learn/blob/60cb97d8a1d05fa14988e824e4bbabc74f5ada10/index.html#L472">TF17 · Multi-account infrastructure</a></li><li><a href="https://github.com/fefzoman/aws-learn/tree/132efff3d7760b54465c08a038cdffc43aa399d1">aws-learn</a>: <a href="https://github.com/fefzoman/aws-learn/blob/132efff3d7760b54465c08a038cdffc43aa399d1/index.html#L113">AWS03 · Organizations and accounts</a> · <a href="https://github.com/fefzoman/aws-learn/blob/132efff3d7760b54465c08a038cdffc43aa399d1/index.html#L200">AWS08 · EC2 and Auto Scaling</a> · <a href="https://github.com/fefzoman/aws-learn/blob/132efff3d7760b54465c08a038cdffc43aa399d1/index.html#L249">AWS11 · Lambda and events</a> · <a href="https://github.com/fefzoman/aws-learn/blob/132efff3d7760b54465c08a038cdffc43aa399d1/index.html#L287">AWS13 · SQS, SNS, EventBridge and MSK</a> · <a href="https://github.com/fefzoman/aws-learn/blob/132efff3d7760b54465c08a038cdffc43aa399d1/index.html#L378">AWS17 · Cross-account and hybrid networks</a></li><li><a href="https://github.com/fefzoman/cicd-learn/tree/59c8045facf041080813620c38b737b3c849a929">cicd-learn</a>: <a href="https://github.com/fefzoman/cicd-learn/blob/59c8045facf041080813620c38b737b3c849a929/index.html#L210">CI08 · GitLab CI/CD</a></li><li><a href="https://github.com/fefzoman/distributed-systems-learn/tree/e397b81b00516c17e254a9db1cf10c7a77ff2a2b">distributed-systems-learn</a>: <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L209">DS07 · Partitioning and sharding</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L229">DS08 · Quorums and consensus</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L249">DS09 · Raft and leader election</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L307">DS12 · 2PC and sagas</a></li><li><a href="https://github.com/fefzoman/perfomance-learn/tree/5f3f47d571fb3c8198149f2276c8d933e2ad89cc">perfomance-learn</a>: <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L167">PERF07 · Cache locality</a> · <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L251">PERF11 · perf and eBPF</a></li></ul></section>
+<ul><li><a href="https://github.com/fefzoman/linux/tree/ca536db95bbcd011d5d1ea53d417cf435885128c">linux</a></li><li><a href="https://github.com/fefzoman/c-learn/tree/551fb65622644b5a888488e3d5cab3757e185a85">c-learn</a></li><li><a href="https://github.com/fefzoman/k8s-learn/tree/e65ac7f3aaef21a32b3e601b19d7d76113848fab">k8s-learn</a></li><li><a href="https://github.com/fefzoman/docker-learn/tree/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd">docker-learn</a>: <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L385">DK09 · Platform and ABI</a></li><li><a href="https://github.com/fefzoman/observability-learn/tree/901f3ee7764d0746d147f593fd46f3a5b9fff708">observability-learn</a>: <a href="https://github.com/fefzoman/observability-learn/blob/901f3ee7764d0746d147f593fd46f3a5b9fff708/index.html#L436">OBS10 · Elastic Stack</a> · <a href="https://github.com/fefzoman/observability-learn/blob/901f3ee7764d0746d147f593fd46f3a5b9fff708/index.html#L577">OBS14 · Jaeger and Tempo</a> · <a href="https://github.com/fefzoman/observability-learn/blob/901f3ee7764d0746d147f593fd46f3a5b9fff708/index.html#L660">OBS16 · Application and database signals</a></li><li><a href="https://github.com/fefzoman/terraform-learn/tree/026ef9c3525487376e365376116980384ea3e178">terraform-learn</a>: <a href="https://github.com/fefzoman/terraform-learn/blob/026ef9c3525487376e365376116980384ea3e178/index.html#L524">TF17 · Multi-account infrastructure</a></li><li><a href="https://github.com/fefzoman/aws-learn/tree/96c837c56d08fc3d60461b377325144c6cf49fe9">aws-learn</a>: <a href="https://github.com/fefzoman/aws-learn/blob/96c837c56d08fc3d60461b377325144c6cf49fe9/index.html#L125">AWS03 · Organizations and accounts</a> · <a href="https://github.com/fefzoman/aws-learn/blob/96c837c56d08fc3d60461b377325144c6cf49fe9/index.html#L221">AWS08 · EC2 and Auto Scaling</a> · <a href="https://github.com/fefzoman/aws-learn/blob/96c837c56d08fc3d60461b377325144c6cf49fe9/index.html#L275">AWS11 · Lambda and events</a> · <a href="https://github.com/fefzoman/aws-learn/blob/96c837c56d08fc3d60461b377325144c6cf49fe9/index.html#L316">AWS13 · SQS, SNS, EventBridge and MSK</a> · <a href="https://github.com/fefzoman/aws-learn/blob/96c837c56d08fc3d60461b377325144c6cf49fe9/index.html#L414">AWS17 · Cross-account and hybrid networks</a></li><li><a href="https://github.com/fefzoman/cicd-learn/tree/402d62bcdfca219a6770b100f23cc5eb45cfc2d8">cicd-learn</a>: <a href="https://github.com/fefzoman/cicd-learn/blob/402d62bcdfca219a6770b100f23cc5eb45cfc2d8/index.html#L227">CI08 · GitLab CI/CD</a></li><li><a href="https://github.com/fefzoman/distributed-systems-learn/tree/39d7eb45115579672472a5217430a0cf46b246e0">distributed-systems-learn</a>: <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L236">DS07 · Partitioning and sharding</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L258">DS08 · Quorums and consensus</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L279">DS09 · Raft and leader election</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L352">DS12 · 2PC and sagas</a></li><li><a href="https://github.com/fefzoman/perfomance-learn/tree/f3be3b223f951e069976797f421dd9822edf29f2">perfomance-learn</a>: <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L183">PERF07 · Cache locality</a> · <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L267">PERF11 · perf and eBPF</a></li></ul></section>
 
 <a id="week-01"></a>
 
@@ -140,7 +140,7 @@ Copy the objective template to your evidence folder. Fill in only the consumer, 
 
 **Block 1 · Linux · 2 h**
 
-<p><strong>Start:</strong> <a href="#week-01-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L95">DK01 · Hosts, VMs and containers</a> · <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L120">DK02 · Runtime architecture</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/01-linux-overview.html#L6">L01 · Before your first command</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/05-linux-processes.html#L656">L05 · Exercise 1 — Identify the current shell a…</a> · <a href="#week-01-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="#week-01-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L115">DK01 · Hosts, VMs and containers</a> · <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L141">DK02 · Runtime architecture</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/01-linux-overview.html#L6">L01 · Before your first command</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/05-linux-processes.html#L656">L05 · Exercise 1 — Identify the current shell a…</a> · <a href="#week-01-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DK01</strong> · Draw macOS, the Linux VM, the engine host and the process. Verify the active Docker context and architecture before starting anything.</li><li><strong>DK02</strong> · Follow the CLI request through the daemon, containerd, shim and OCI runtime. Distinguish image specification from runtime configuration.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -170,7 +170,7 @@ Copy the objective template to your evidence folder. Fill in only the consumer, 
 
 **Block 3 · Kubernetes · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L151">DK03 · Isolation</a> · <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L186">DK04 · Container lifecycle</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/index.html#L281">K00 · Run your first lab</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/linux-and-containers/index.html#L142">K01 · A. Inspect the process and network</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/labs/README.md">Kubernetes · Lab tools</a> · <a href="#week-01-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L173">DK03 · Isolation</a> · <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L209">DK04 · Container lifecycle</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/index.html#L281">K00 · Run your first lab</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/linux-and-containers/index.html#L142">K01 · A. Inspect the process and network</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/labs/README.md">Kubernetes · Lab tools</a> · <a href="#week-01-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DK03</strong> · Compare process IDs, mount views, network namespaces and cgroup membership using ordinary inspection. Explain which kernel is shared.</li><li><strong>DK04</strong> · Create, start, inspect, exec, wait and remove a lab container. Distinguish an image error, a process failure and a clean exit.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -218,7 +218,7 @@ Copy the objective template to your evidence folder. Fill in only the consumer, 
 
 **Block 3 · Kubernetes · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L206">DK05 · Images and writable layers</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/linux-and-containers/index.html#L153">K01 · B. Separate exit failure from image failure</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/api-and-reconciliation/index.html#L12">K02 · The API is a contract, not a shell on a m…</a> · <a href="#week-01-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L236">DK05 · Images and writable layers</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/linux-and-containers/index.html#L153">K01 · B. Separate exit failure from image failure</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/api-and-reconciliation/index.html#L12">K02 · The API is a contract, not a shell on a m…</a> · <a href="#week-01-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DK05</strong> · Predict what survives a stop, restart and recreation. Interpret image history, layers, copy-on-write and the build context.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -252,7 +252,7 @@ Copy the objective template to your evidence folder. Fill in only the consumer, 
 
 **Block 2 · C · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L239">DK06 · Dockerfile execution</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/04-objects-addresses.html#L8">C04 · What is an object?</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/05-pointers.html#L86">C05 · Swapping values versus redirecting pointers</a> · <a href="#week-01-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L278">DK06 · Dockerfile execution</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/04-objects-addresses.html#L8">C04 · What is an object?</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/05-pointers.html#L86">C05 · Swapping values versus redirecting pointers</a> · <a href="#week-01-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DK06</strong> · Build the checker. Compare exec and shell forms, ENTRYPOINT, CMD, argument overrides, WORKDIR and USER.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -556,7 +556,7 @@ Take the promise from week 1 and write the six expected keys before you run the 
 
 **Block 1 · Linux · 2 h**
 
-<p><strong>Start:</strong> <a href="#week-02-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L266">DK07 · BuildKit and cache</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/03-filesystems.html#L127">L03 · Inode vs file descriptor</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/03-filesystems.html#L399">L03 · Deep dive: Linux directories, directory e…</a> · <a href="#week-02-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="#week-02-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L306">DK07 · BuildKit and cache</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/03-filesystems.html#L127">L03 · Inode vs file descriptor</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/03-filesystems.html#L399">L03 · Deep dive: Linux directories, directory e…</a> · <a href="#week-02-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DK07</strong> · Predict invalidation after a source edit. Compare COPY order, .dockerignore and cache mounts. Keep credentials out of build inputs and image layers.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -572,7 +572,7 @@ Take the promise from week 1 and write the six expected keys before you run the 
 
 **Block 2 · C · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L306">DK08 · Multi-stage builds</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/06-arrays.html#L8">C06 · An Array is an Object</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/07-lifetime.html#L68">C07 · How to check the returned pointer</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/08-allocation.html#L8">C08 · Memory Allocation Contract</a> · <a href="#week-02-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L347">DK08 · Multi-stage builds</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/06-arrays.html#L8">C06 · An Array is an Object</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/07-lifetime.html#L68">C07 · How to check the returned pointer</a> · <a href="https://github.com/fefzoman/c-learn/blob/551fb65622644b5a888488e3d5cab3757e185a85/lessons/08-allocation.html#L8">C08 · Memory Allocation Contract</a> · <a href="#week-02-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DK08</strong> · Separate compiler and runtime. Demonstrate what breaks when the loader or a required library is absent. Compare image contents.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -588,7 +588,7 @@ Take the promise from week 1 and write the six expected keys before you run the 
 
 **Block 3 · Kubernetes · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L386">DK10 · Storage</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/pod-lifecycle/index.html#L155">K03 · A. Build a shared-volume startup dependency</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/pod-lifecycle/site.yaml">site.yaml</a> · <a href="#week-02-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L436">DK10 · Storage</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/pod-lifecycle/index.html#L155">K03 · A. Build a shared-volume startup dependency</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/pod-lifecycle/site.yaml">site.yaml</a> · <a href="#week-02-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DK10</strong> · Replace a container with the same named volume. Compare a bind mount, tmpfs and writable layer. Show how a mount can obscure an image file.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -608,7 +608,7 @@ Take the promise from week 1 and write the six expected keys before you run the 
 
 **Block 1 · Linux · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L411">DK11 · Identity and permissions</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/06-users-groups-permissions.html#L532">L06 · Exercise 3 — Prepare your isolated labora…</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/06-users-groups-permissions.html#L553">L06 · Exercise 5 — Test denied file reads</a> · <a href="#week-02-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L462">DK11 · Identity and permissions</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/06-users-groups-permissions.html#L532">L06 · Exercise 3 — Prepare your isolated labora…</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/06-users-groups-permissions.html#L553">L06 · Exercise 5 — Test denied file reads</a> · <a href="#week-02-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DK11</strong> · Compare host and container ownership, UID/GID, read-only mounts and a denied write. Verify a non-root fix.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -1009,7 +1009,7 @@ Apply the practice objective to the ledger rules you wrote in week 2. A release 
 
 **Block 1 · Linux · 2 h**
 
-<p><strong>Start:</strong> <a href="#week-03-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L441">DK12 · PID 1 and signals</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/09-boot-services-and-logs.html#L284">L09 · Understand a real .service file</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/09-boot-services-and-logs.html#L572">L09 · journalctl : ask narrow, reproducible que…</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/05-linux-processes.html#L430">L05 · Signals and shutdown behavior</a> · <a href="#week-03-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="#week-03-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L493">DK12 · PID 1 and signals</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/09-boot-services-and-logs.html#L284">L09 · Understand a real .service file</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/09-boot-services-and-logs.html#L572">L09 · journalctl : ask narrow, reproducible que…</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/05-linux-processes.html#L430">L05 · Signals and shutdown behavior</a> · <a href="#week-03-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DK12</strong> · Trace TERM, child reaping and the grace deadline. Compare exec, shell and init behavior using the C worker.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -1057,7 +1057,7 @@ Apply the practice objective to the ledger rules you wrote in week 2. A release 
 
 **Block 1 · Linux · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L459">DK13 · Resource controls</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/A4-memory-addressing-and-virtual-memory.html#L95">LA4 · Experiment 2 — Reserve, touch, measure</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/17-linux-systems-deep-dive.html#L27">L17 · Memory: distinguish reservation, residenc…</a> · <a href="#week-03-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L512">DK13 · Resource controls</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/A4-memory-addressing-and-virtual-memory.html#L95">LA4 · Experiment 2 — Reserve, touch, measure</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/17-linux-systems-deep-dive.html#L27">L17 · Memory: distinguish reservation, residenc…</a> · <a href="#week-03-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DK13</strong> · Limit CPU, memory and PIDs in one disposable service. Separate throttling, memory termination and explicit stop using measured evidence.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -1454,7 +1454,7 @@ Choose a deadline miss from week 3. Write the first observation that would impli
 
 **Block 1 · Linux · 2 h**
 
-<p><strong>Start:</strong> <a href="#week-04-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L492">DK14 · Networking</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L816">L10 · Lab 3 — Decode real routes</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L825">L10 · Lab 5 — Verify subnet calculations</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L860">L10 · Lab 11 — Compare resolver layers</a> · <a href="#week-04-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="#week-04-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L552">DK14 · Networking</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L816">L10 · Lab 3 — Decode real routes</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L825">L10 · Lab 5 — Verify subnet calculations</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L860">L10 · Lab 11 — Compare resolver layers</a> · <a href="#week-04-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DK14</strong> · Trace a request through a bridge, virtual interfaces, service DNS and the receiving socket. Compare container loopback with the service name.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -1502,7 +1502,7 @@ Choose a deadline miss from week 3. Write the first observation that would impli
 
 **Block 1 · Linux · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L520">DK15 · Ports and reachability</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L853">L10 · Lab 9 — Start a controlled local HTTP ser…</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L858">L10 · Lab 10 — Observe an intentional connectio…</a> · <a href="#week-04-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L581">DK15 · Ports and reachability</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L853">L10 · Lab 9 — Start a controlled local HTTP ser…</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L858">L10 · Lab 10 — Observe an intentional connectio…</a> · <a href="#week-04-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DK15</strong> · Distinguish bind address, EXPOSE, internal ports and host publication. Reproduce successful DNS with a refused connection.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -1550,7 +1550,7 @@ Choose a deadline miss from week 3. Write the first observation that would impli
 
 **Block 1 · Linux · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L554">DK16 · Compose</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L872">L10 · Lab 12 — Separate name lookup, TCP, TLS, …</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L792">L10 · 10.5 A successful request can still be slow</a> · <a href="#week-04-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L616">DK16 · Compose</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L872">L10 · Lab 12 — Separate name lookup, TCP, TLS, …</a> · <a href="https://github.com/fefzoman/linux/blob/ca536db95bbcd011d5d1ea53d417cf435885128c/10-networking.html#L792">L10 · 10.5 A successful request can still be slow</a> · <a href="#week-04-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DK16</strong> · Wire a reader and a verifier with isolated networking, configuration, volumes and a bounded one-shot job. Inspect the resolved configuration.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -1580,7 +1580,7 @@ Choose a deadline miss from week 3. Write the first observation that would impli
 
 **Block 3 · Kubernetes · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L575">DK17 · Health and recovery</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/deployments/index.html#L22">K04 · Three questions for the kubelet</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/service-discovery/index.html#L178">K09 · B. Build a fault matrix</a> · <a href="#week-04-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L642">DK17 · Health and recovery</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/control-loop/deployments/index.html#L22">K04 · Three questions for the kubelet</a> · <a href="https://github.com/fefzoman/k8s-learn/blob/e65ac7f3aaef21a32b3e601b19d7d76113848fab/modules/networking-storage/service-discovery/index.html#L178">K09 · B. Build a fault matrix</a> · <a href="#week-04-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DK17</strong> · Compare startup order, health conditions and restart policies. Demonstrate valid HTTP with invalid records and prove independent recovery.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -1936,7 +1936,7 @@ Use the signals from week 4. Draw four replicas spread 2 + 2 across nodes. Estim
 
 **Block 1 · Kubernetes · 2 h**
 
-<p><strong>Start:</strong> <a href="#week-05-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L601">DK18 · Troubleshooting</a> · <a href="https://github.com/fefzoman/observability-learn/blob/8ac2fc482722210b1987f905a50780b41c06d8c7/index.html#L524">OBS15 · Kubernetes visibility</a> · <a href="#week-05-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="#week-05-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L675">DK18 · Troubleshooting</a> · <a href="https://github.com/fefzoman/observability-learn/blob/901f3ee7764d0746d147f593fd46f3a5b9fff708/index.html#L609">OBS15 · Kubernetes visibility</a> · <a href="#week-05-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DK18</strong> · Correlate logs, inspect, events, stats, exit status and process state. Map the evidence to Pod, Service, probe and Job behavior.</li><li><strong>OBS15</strong> · Correlate restarts, requests, limits, throttling, EndpointSlices and rollout events.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -1952,7 +1952,7 @@ Use the signals from week 4. Draw four replicas spread 2 + 2 across nodes. Estim
 
 **Block 2 · Platform operations · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/60cb97d8a1d05fa14988e824e4bbabc74f5ada10/index.html#L57">TF01 · Desired state</a> · <a href="https://github.com/fefzoman/terraform-learn/blob/60cb97d8a1d05fa14988e824e4bbabc74f5ada10/index.html#L89">TF02 · Execution model</a> · <a href="#week-05-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/026ef9c3525487376e365376116980384ea3e178/index.html#L61">TF01 · Desired state</a> · <a href="https://github.com/fefzoman/terraform-learn/blob/026ef9c3525487376e365376116980384ea3e178/index.html#L95">TF02 · Execution model</a> · <a href="#week-05-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>TF01</strong> · Describe the differences between declared, recorded and actual infrastructure.</li><li><strong>TF02</strong> · Trace init, validate, plan and apply using disposable local resources.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -1968,7 +1968,7 @@ Use the signals from week 4. Draw four replicas spread 2 + 2 across nodes. Estim
 
 **Block 3 · Access and networking · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/observability-learn/blob/8ac2fc482722210b1987f905a50780b41c06d8c7/index.html#L87">OBS01 · Telemetry fundamentals</a> · <a href="https://github.com/fefzoman/observability-learn/blob/8ac2fc482722210b1987f905a50780b41c06d8c7/index.html#L125">OBS02 · Metric types</a> · <a href="#week-05-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/observability-learn/blob/901f3ee7764d0746d147f593fd46f3a5b9fff708/index.html#L110">OBS01 · Telemetry fundamentals</a> · <a href="https://github.com/fefzoman/observability-learn/blob/901f3ee7764d0746d147f593fd46f3a5b9fff708/index.html#L151">OBS02 · Metric types</a> · <a href="#week-05-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>OBS01</strong> · Map one delivery to metrics, logs, traces and an independent reader check.</li><li><strong>OBS02</strong> · Select counters, gauges, histograms and summaries for specific questions. Explain resets and aggregation.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2002,7 +2002,7 @@ Use the signals from week 4. Draw four replicas spread 2 + 2 across nodes. Estim
 
 **Block 2 · Platform operations · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/60cb97d8a1d05fa14988e824e4bbabc74f5ada10/index.html#L112">TF03 · Providers, resources and data sources</a> · <a href="https://github.com/fefzoman/terraform-learn/blob/60cb97d8a1d05fa14988e824e4bbabc74f5ada10/index.html#L135">TF04 · HCL</a> · <a href="#week-05-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/026ef9c3525487376e365376116980384ea3e178/index.html#L120">TF03 · Providers, resources and data sources</a> · <a href="https://github.com/fefzoman/terraform-learn/blob/026ef9c3525487376e365376116980384ea3e178/index.html#L145">TF04 · HCL</a> · <a href="#week-05-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>TF03</strong> · Pin versions, inspect the lock file and distinguish reads from managed objects.</li><li><strong>TF04</strong> · Use types, expressions, functions, comprehensions and stable for_each keys.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2018,7 +2018,7 @@ Use the signals from week 4. Draw four replicas spread 2 + 2 across nodes. Estim
 
 **Block 3 · Access and networking · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/observability-learn/blob/8ac2fc482722210b1987f905a50780b41c06d8c7/index.html#L152">OBS03 · Time series and cardinality</a> · <a href="https://github.com/fefzoman/observability-learn/blob/8ac2fc482722210b1987f905a50780b41c06d8c7/index.html#L180">OBS04 · Prometheus architecture</a> · <a href="#week-05-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/observability-learn/blob/901f3ee7764d0746d147f593fd46f3a5b9fff708/index.html#L181">OBS03 · Time series and cardinality</a> · <a href="https://github.com/fefzoman/observability-learn/blob/901f3ee7764d0746d147f593fd46f3a5b9fff708/index.html#L217">OBS04 · Prometheus architecture</a> · <a href="#week-05-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>OBS03</strong> · Estimate series growth. Move batch IDs from labels into structured events.</li><li><strong>OBS04</strong> · Trace discovery, scrape, ingestion, storage, retention and rule evaluation.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2052,7 +2052,7 @@ Use the signals from week 4. Draw four replicas spread 2 + 2 across nodes. Estim
 
 **Block 2 · Platform operations · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/60cb97d8a1d05fa14988e824e4bbabc74f5ada10/index.html#L171">TF05 · Dependency graph</a> · <a href="https://github.com/fefzoman/terraform-learn/blob/60cb97d8a1d05fa14988e824e4bbabc74f5ada10/index.html#L194">TF06 · Module contracts</a> · <a href="#week-05-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/026ef9c3525487376e365376116980384ea3e178/index.html#L183">TF05 · Dependency graph</a> · <a href="https://github.com/fefzoman/terraform-learn/blob/026ef9c3525487376e365376116980384ea3e178/index.html#L213">TF06 · Module contracts</a> · <a href="#week-05-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>TF05</strong> · Draw implicit dependencies and inspect ordering, unknown values and cycles.</li><li><strong>TF06</strong> · Validate typed inputs, expose useful outputs and test a rejected input.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2068,7 +2068,7 @@ Use the signals from week 4. Draw four replicas spread 2 + 2 across nodes. Estim
 
 **Block 3 · Access and networking · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/observability-learn/blob/8ac2fc482722210b1987f905a50780b41c06d8c7/index.html#L213">OBS05 · PromQL</a> · <a href="https://github.com/fefzoman/observability-learn/blob/8ac2fc482722210b1987f905a50780b41c06d8c7/index.html#L246">OBS06 · Exporters and instrumentation</a> · <a href="#week-05-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/observability-learn/blob/901f3ee7764d0746d147f593fd46f3a5b9fff708/index.html#L257">OBS05 · PromQL</a> · <a href="https://github.com/fefzoman/observability-learn/blob/901f3ee7764d0746d147f593fd46f3a5b9fff708/index.html#L294">OBS06 · Exporters and instrumentation</a> · <a href="#week-05-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>OBS05</strong> · Calculate rates, ratios and histogram quantiles. Test empty denominators and absent series.</li><li><strong>OBS06</strong> · Scrape application metrics, Node Exporter and Blackbox Exporter. Compare internal and external evidence.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2102,7 +2102,7 @@ Use the signals from week 4. Draw four replicas spread 2 + 2 across nodes. Estim
 
 **Block 2 · Platform operations · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/60cb97d8a1d05fa14988e824e4bbabc74f5ada10/index.html#L217">TF07 · State and identity</a> · <a href="#week-05-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/026ef9c3525487376e365376116980384ea3e178/index.html#L238">TF07 · State and identity</a> · <a href="#week-05-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>TF07</strong> · Map resource addresses to objects and predict the impact of renaming a key.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2331,7 +2331,7 @@ Reuse week 2’s six keys and the 20-minute recovery opportunity from this lesso
 
 **Block 1 · Observability · 2 h**
 
-<p><strong>Start:</strong> <a href="#week-06-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/observability-learn/blob/8ac2fc482722210b1987f905a50780b41c06d8c7/index.html#L280">OBS07 · Grafana</a> · <a href="#week-06-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="#week-06-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/observability-learn/blob/901f3ee7764d0746d147f593fd46f3a5b9fff708/index.html#L332">OBS07 · Grafana</a> · <a href="#week-06-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>OBS07</strong> · Build a dashboard for demand, errors, latency, saturation, freshness and coverage.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2347,7 +2347,7 @@ Reuse week 2’s six keys and the 20-minute recovery opportunity from this lesso
 
 **Block 2 · Logs and traces · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/observability-learn/blob/8ac2fc482722210b1987f905a50780b41c06d8c7/index.html#L341">OBS09 · Structured logs</a> · <a href="#week-06-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/observability-learn/blob/901f3ee7764d0746d147f593fd46f3a5b9fff708/index.html#L404">OBS09 · Structured logs</a> · <a href="#week-06-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>OBS09</strong> · Correlate UTC timestamps, source, interval, attempt, stage and result across components.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2363,7 +2363,7 @@ Reuse week 2’s six keys and the 20-minute recovery opportunity from this lesso
 
 **Block 3 · AWS and SRE · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/aws-learn/blob/132efff3d7760b54465c08a038cdffc43aa399d1/index.html#L70">AWS01 · Regions and Availability Zones</a> · <a href="https://github.com/fefzoman/aws-learn/blob/132efff3d7760b54465c08a038cdffc43aa399d1/index.html#L95">AWS02 · IAM and STS</a> · <a href="#week-06-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/aws-learn/blob/96c837c56d08fc3d60461b377325144c6cf49fe9/index.html#L77">AWS01 · Regions and Availability Zones</a> · <a href="https://github.com/fefzoman/aws-learn/blob/96c837c56d08fc3d60461b377325144c6cf49fe9/index.html#L106">AWS02 · IAM and STS</a> · <a href="#week-06-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>AWS01</strong> · Mark shared dependencies and trace the impact of losing one zone.</li><li><strong>AWS02</strong> · Trace role assumption, temporary credentials and effective permissions to a single object.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2383,7 +2383,7 @@ Reuse week 2’s six keys and the 20-minute recovery opportunity from this lesso
 
 **Block 1 · Observability · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/observability-learn/blob/8ac2fc482722210b1987f905a50780b41c06d8c7/index.html#L402">OBS11 · Loki</a> · <a href="#week-06-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/observability-learn/blob/901f3ee7764d0746d147f593fd46f3a5b9fff708/index.html#L471">OBS11 · Loki</a> · <a href="#week-06-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>OBS11</strong> · Collect logs, choose bounded labels and use LogQL to isolate an affected interval.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2399,7 +2399,7 @@ Reuse week 2’s six keys and the 20-minute recovery opportunity from this lesso
 
 **Block 2 · Logs and traces · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/observability-learn/blob/8ac2fc482722210b1987f905a50780b41c06d8c7/index.html#L439">OBS12 · Distributed tracing</a> · <a href="#week-06-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/observability-learn/blob/901f3ee7764d0746d147f593fd46f3a5b9fff708/index.html#L514">OBS12 · Distributed tracing</a> · <a href="#week-06-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>OBS12</strong> · Propagate context through HTTP and link asynchronous producer and consumer operations.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2415,7 +2415,7 @@ Reuse week 2’s six keys and the 20-minute recovery opportunity from this lesso
 
 **Block 3 · AWS and SRE · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/aws-learn/blob/132efff3d7760b54465c08a038cdffc43aa399d1/index.html#L135">AWS04 · VPC design</a> · <a href="https://github.com/fefzoman/aws-learn/blob/132efff3d7760b54465c08a038cdffc43aa399d1/index.html#L152">AWS05 · Internet and private access</a> · <a href="#week-06-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/aws-learn/blob/96c837c56d08fc3d60461b377325144c6cf49fe9/index.html#L149">AWS04 · VPC design</a> · <a href="https://github.com/fefzoman/aws-learn/blob/96c837c56d08fc3d60461b377325144c6cf49fe9/index.html#L168">AWS05 · Internet and private access</a> · <a href="#week-06-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>AWS04</strong> · Allocate CIDRs and subnets. Derive the route taken in each direction.</li><li><strong>AWS05</strong> · Compare Internet Gateway, NAT and VPC endpoint paths and recurring costs.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2435,7 +2435,7 @@ Reuse week 2’s six keys and the 20-minute recovery opportunity from this lesso
 
 **Block 1 · Observability · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/observability-learn/blob/8ac2fc482722210b1987f905a50780b41c06d8c7/index.html#L467">OBS13 · OpenTelemetry</a> · <a href="#week-06-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/observability-learn/blob/901f3ee7764d0746d147f593fd46f3a5b9fff708/index.html#L546">OBS13 · OpenTelemetry</a> · <a href="#week-06-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>OBS13</strong> · Instrument a Python worker and configure Collector receivers, processors, sampling and exporters.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2465,7 +2465,7 @@ Reuse week 2’s six keys and the 20-minute recovery opportunity from this lesso
 
 **Block 3 · AWS and SRE · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/aws-learn/blob/132efff3d7760b54465c08a038cdffc43aa399d1/index.html#L167">AWS06 · Traffic filtering</a> · <a href="https://github.com/fefzoman/aws-learn/blob/132efff3d7760b54465c08a038cdffc43aa399d1/index.html#L185">AWS07 · DNS and balancing</a> · <a href="#week-06-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/aws-learn/blob/96c837c56d08fc3d60461b377325144c6cf49fe9/index.html#L185">AWS06 · Traffic filtering</a> · <a href="https://github.com/fefzoman/aws-learn/blob/96c837c56d08fc3d60461b377325144c6cf49fe9/index.html#L205">AWS07 · DNS and balancing</a> · <a href="#week-06-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>AWS06</strong> · Explain a denied connection using security groups, network ACLs and return traffic.</li><li><strong>AWS07</strong> · Trace Route 53, load balancer, target health and the application listener.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2485,7 +2485,7 @@ Reuse week 2’s six keys and the 20-minute recovery opportunity from this lesso
 
 **Block 1 · Observability · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/observability-learn/blob/8ac2fc482722210b1987f905a50780b41c06d8c7/index.html#L310">OBS08 · Alertmanager</a> · <a href="https://github.com/fefzoman/observability-learn/blob/8ac2fc482722210b1987f905a50780b41c06d8c7/index.html#L587">OBS17 · SLIs and burn alerts</a> · <a href="#week-06-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/observability-learn/blob/901f3ee7764d0746d147f593fd46f3a5b9fff708/index.html#L369">OBS08 · Alertmanager</a> · <a href="https://github.com/fefzoman/observability-learn/blob/901f3ee7764d0746d147f593fd46f3a5b9fff708/index.html#L688">OBS17 · SLIs and burn alerts</a> · <a href="#week-06-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>OBS08</strong> · Route, group, deduplicate and inhibit alerts. Rehearse firing and recovery locally.</li><li><strong>OBS17</strong> · Count closed intervals independently. Compare a direct sparse deadline alert with multiwindow burn alerts.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2739,7 +2739,7 @@ Begin with the alert delay from week 6. Replace the three-minute detection and d
 
 **Block 1 · AWS · 2 h**
 
-<p><strong>Start:</strong> <a href="#week-07-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/aws-learn/blob/132efff3d7760b54465c08a038cdffc43aa399d1/index.html#L217">AWS09 · EBS, EFS and S3</a> · <a href="https://github.com/fefzoman/aws-learn/blob/132efff3d7760b54465c08a038cdffc43aa399d1/index.html#L234">AWS10 · EKS, ECS and Fargate</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="#week-07-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/aws-learn/blob/96c837c56d08fc3d60461b377325144c6cf49fe9/index.html#L240">AWS09 · EBS, EFS and S3</a> · <a href="https://github.com/fefzoman/aws-learn/blob/96c837c56d08fc3d60461b377325144c6cf49fe9/index.html#L259">AWS10 · EKS, ECS and Fargate</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>AWS09</strong> · Choose block, shared file or object storage by durability, access scope and recovery needs.</li><li><strong>AWS10</strong> · Compare scheduling, workload identity, networking and operational ownership for the worker.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2755,7 +2755,7 @@ Begin with the alert delay from week 6. Replace the three-minute detection and d
 
 **Block 2 · Terraform · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/60cb97d8a1d05fa14988e824e4bbabc74f5ada10/index.html#L240">TF08 · Remote state and locking</a> · <a href="https://github.com/fefzoman/terraform-learn/blob/60cb97d8a1d05fa14988e824e4bbabc74f5ada10/index.html#L277">TF09 · Module composition</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/026ef9c3525487376e365376116980384ea3e178/index.html#L263">TF08 · Remote state and locking</a> · <a href="https://github.com/fefzoman/terraform-learn/blob/026ef9c3525487376e365376116980384ea3e178/index.html#L303">TF09 · Module composition</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>TF08</strong> · Design a versioned backend and rehearse concurrent-writer handling in an isolated environment.</li><li><strong>TF09</strong> · Compose networking, IAM, S3, EKS, PostgreSQL and monitoring interfaces. Implement the storage and identity slice first.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2771,7 +2771,7 @@ Begin with the alert delay from week 6. Replace the three-minute detection and d
 
 **Block 3 · Pipeline design · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/cicd-learn/blob/59c8045facf041080813620c38b737b3c849a929/index.html#L38">CI01 · Git internals</a> · <a href="https://github.com/fefzoman/cicd-learn/blob/59c8045facf041080813620c38b737b3c849a929/index.html#L62">CI02 · Integration strategies</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/cicd-learn/blob/402d62bcdfca219a6770b100f23cc5eb45cfc2d8/index.html#L41">CI01 · Git internals</a> · <a href="https://github.com/fefzoman/cicd-learn/blob/402d62bcdfca219a6770b100f23cc5eb45cfc2d8/index.html#L67">CI02 · Integration strategies</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>CI01</strong> · Trace commits, trees, refs, tags and detached HEAD through a release.</li><li><strong>CI02</strong> · Model a single main branch, selective promotion, grouped changes and a hotfix.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2791,7 +2791,7 @@ Begin with the alert delay from week 6. Replace the three-minute detection and d
 
 **Block 1 · AWS · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/aws-learn/blob/132efff3d7760b54465c08a038cdffc43aa399d1/index.html#L270">AWS12 · RDS and Aurora</a> · <a href="https://github.com/fefzoman/aws-learn/blob/132efff3d7760b54465c08a038cdffc43aa399d1/index.html#L302">AWS14 · CloudWatch and CloudTrail</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/aws-learn/blob/96c837c56d08fc3d60461b377325144c6cf49fe9/index.html#L298">AWS12 · RDS and Aurora</a> · <a href="https://github.com/fefzoman/aws-learn/blob/96c837c56d08fc3d60461b377325144c6cf49fe9/index.html#L333">AWS14 · CloudWatch and CloudTrail</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>AWS12</strong> · Distinguish failover, replicas and point-in-time recovery. Define the client reconnection test.</li><li><strong>AWS14</strong> · Correlate a workload metric with an API audit event and record the unanswered questions.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2807,7 +2807,7 @@ Begin with the alert delay from week 6. Replace the three-minute detection and d
 
 **Block 2 · Terraform · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/60cb97d8a1d05fa14988e824e4bbabc74f5ada10/index.html#L304">TF10 · Environment isolation</a> · <a href="https://github.com/fefzoman/terraform-learn/blob/60cb97d8a1d05fa14988e824e4bbabc74f5ada10/index.html#L327">TF11 · Lifecycle and replacement</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/026ef9c3525487376e365376116980384ea3e178/index.html#L332">TF10 · Environment isolation</a> · <a href="https://github.com/fefzoman/terraform-learn/blob/026ef9c3525487376e365376116980384ea3e178/index.html#L362">TF11 · Lifecycle and replacement</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>TF10</strong> · Separate DEV and PROD inputs, state ownership and credentials.</li><li><strong>TF11</strong> · Inspect a replacement plan and explain when lifecycle settings help or hide risk.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2823,7 +2823,7 @@ Begin with the alert delay from week 6. Replace the three-minute detection and d
 
 **Block 3 · Pipeline checks · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/cicd-learn/blob/59c8045facf041080813620c38b737b3c849a929/index.html#L86">CI03 · Continuous integration</a> · <a href="https://github.com/fefzoman/cicd-learn/blob/59c8045facf041080813620c38b737b3c849a929/index.html#L109">CI04 · Reproducible builds</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/cicd-learn/blob/402d62bcdfca219a6770b100f23cc5eb45cfc2d8/index.html#L93">CI03 · Continuous integration</a> · <a href="https://github.com/fefzoman/cicd-learn/blob/402d62bcdfca219a6770b100f23cc5eb45cfc2d8/index.html#L118">CI04 · Reproducible builds</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>CI03</strong> · Define triggers, dependencies, failure handling and required checks.</li><li><strong>CI04</strong> · Pin dependencies and compare outputs from two clean builds.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2843,7 +2843,7 @@ Begin with the alert delay from week 6. Replace the three-minute detection and d
 
 **Block 1 · AWS · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/aws-learn/blob/132efff3d7760b54465c08a038cdffc43aa399d1/index.html#L320">AWS15 · KMS and Secrets Manager</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/aws-learn/blob/96c837c56d08fc3d60461b377325144c6cf49fe9/index.html#L353">AWS15 · KMS and Secrets Manager</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>AWS15</strong> · Trace key authorization and design secret rotation with a working rollback.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2859,7 +2859,7 @@ Begin with the alert delay from week 6. Replace the three-minute detection and d
 
 **Block 2 · Terraform · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/60cb97d8a1d05fa14988e824e4bbabc74f5ada10/index.html#L354">TF12 · Import and refactoring</a> · <a href="https://github.com/fefzoman/terraform-learn/blob/60cb97d8a1d05fa14988e824e4bbabc74f5ada10/index.html#L377">TF13 · Drift</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/026ef9c3525487376e365376116980384ea3e178/index.html#L391">TF12 · Import and refactoring</a> · <a href="https://github.com/fefzoman/terraform-learn/blob/026ef9c3525487376e365376116980384ea3e178/index.html#L416">TF13 · Drift</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>TF12</strong> · Move an address without recreation. Compare import, moved blocks and a replacement.</li><li><strong>TF13</strong> · Introduce a controlled discrepancy and choose whether to reconcile configuration or actual state.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2875,7 +2875,7 @@ Begin with the alert delay from week 6. Replace the three-minute detection and d
 
 **Block 3 · Immutable artifact · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/cicd-learn/blob/59c8045facf041080813620c38b737b3c849a929/index.html#L132">CI05 · Container images</a> · <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L621">DK19 · Registries and delivery</a> · <a href="https://github.com/fefzoman/cicd-learn/blob/59c8045facf041080813620c38b737b3c849a929/index.html#L157">CI06 · Artifact identity</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/cicd-learn/blob/402d62bcdfca219a6770b100f23cc5eb45cfc2d8/index.html#L143">CI05 · Container images</a> · <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L705">DK19 · Registries and delivery</a> · <a href="https://github.com/fefzoman/cicd-learn/blob/402d62bcdfca219a6770b100f23cc5eb45cfc2d8/index.html#L171">CI06 · Artifact identity</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>CI05</strong> · Use a multi-stage build, inspect layers and run as a non-root user.</li><li><strong>DK19</strong> · Compare tags, manifests, image IDs and digests. Record, transport and verify an immutable candidate. Preserve a rollback target.</li><li><strong>CI06</strong> · Record immutable digests, build provenance, registry retention and rollback availability.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2895,7 +2895,7 @@ Begin with the alert delay from week 6. Replace the three-minute detection and d
 
 **Block 1 · AWS · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/aws-learn/blob/132efff3d7760b54465c08a038cdffc43aa399d1/index.html#L363">AWS16 · High availability and recovery</a> · <a href="https://github.com/fefzoman/aws-learn/blob/132efff3d7760b54465c08a038cdffc43aa399d1/index.html#L394">AWS18 · Cost and operation</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/aws-learn/blob/96c837c56d08fc3d60461b377325144c6cf49fe9/index.html#L398">AWS16 · High availability and recovery</a> · <a href="https://github.com/fefzoman/aws-learn/blob/96c837c56d08fc3d60461b377325144c6cf49fe9/index.html#L432">AWS18 · Cost and operation</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>AWS16</strong> · Budget detection, failover, replay and validation against recovery time and data-loss targets.</li><li><strong>AWS18</strong> · Estimate idle compute, NAT, storage, transfer and logging costs. Compare two designs.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2911,7 +2911,7 @@ Begin with the alert delay from week 6. Replace the three-minute detection and d
 
 **Block 2 · Terraform · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/60cb97d8a1d05fa14988e824e4bbabc74f5ada10/index.html#L400">TF14 · Tests and mocks</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/026ef9c3525487376e365376116980384ea3e178/index.html#L441">TF14 · Tests and mocks</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>TF14</strong> · Catch an invalid prefix and an overly broad synthetic permission with separate assertions.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -2927,7 +2927,7 @@ Begin with the alert delay from week 6. Replace the three-minute detection and d
 
 **Block 3 · Approval · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/cicd-learn/blob/59c8045facf041080813620c38b737b3c849a929/index.html#L181">CI07 · GitHub Actions</a> · <a href="https://github.com/fefzoman/cicd-learn/blob/59c8045facf041080813620c38b737b3c849a929/index.html#L233">CI09 · Quality gates</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/cicd-learn/blob/402d62bcdfca219a6770b100f23cc5eb45cfc2d8/index.html#L197">CI07 · GitHub Actions</a> · <a href="https://github.com/fefzoman/cicd-learn/blob/402d62bcdfca219a6770b100f23cc5eb45cfc2d8/index.html#L252">CI09 · Quality gates</a> · <a href="#week-07-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>CI07</strong> · Build a workflow with jobs, runners, permissions, artifacts and environment approval.</li><li><strong>CI09</strong> · Exercise C fixtures, Python tests, Helm rendering and Terraform validation. Block a bad candidate.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3152,7 +3152,7 @@ Take your week 7 dependency map and mark which backwards-incompatible change cou
 
 **Block 1 · CI/CD · 2 h**
 
-<p><strong>Start:</strong> <a href="#week-08-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/cicd-learn/blob/59c8045facf041080813620c38b737b3c849a929/index.html#L259">CI10 · Environment promotion</a> · <a href="https://github.com/fefzoman/cicd-learn/blob/59c8045facf041080813620c38b737b3c849a929/index.html#L286">CI11 · Release manifest and versioning</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="#week-08-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/cicd-learn/blob/402d62bcdfca219a6770b100f23cc5eb45cfc2d8/index.html#L286">CI10 · Environment promotion</a> · <a href="https://github.com/fefzoman/cicd-learn/blob/402d62bcdfca219a6770b100f23cc5eb45cfc2d8/index.html#L315">CI11 · Release manifest and versioning</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>CI10</strong> · Deploy main automatically to DEV and promote reviewed artifacts to prod-sim.</li><li><strong>CI11</strong> · Record eligible PRs, dependencies, source revisions, tested digest, configuration and release tag.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3168,7 +3168,7 @@ Take your week 7 dependency map and mark which backwards-incompatible change cou
 
 **Block 2 · Terraform and security · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/60cb97d8a1d05fa14988e824e4bbabc74f5ada10/index.html#L423">TF15 · Secrets and access</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/026ef9c3525487376e365376116980384ea3e178/index.html#L471">TF15 · Secrets and access</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>TF15</strong> · Inspect exposure through outputs, plans, logs and state using dummy values only.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3184,7 +3184,7 @@ Take your week 7 dependency map and mark which backwards-incompatible change cou
 
 **Block 3 · Kubernetes delivery · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f/index.html#L649">DK20 · Runtime hardening and provenance</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/docker-learn/blob/fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd/index.html#L735">DK20 · Runtime hardening and provenance</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DK20</strong> · Run non-root with a read-only root filesystem, minimal capabilities and explicit writable paths. Review dependencies, SBOM, scan evidence and image verification.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3204,7 +3204,7 @@ Take your week 7 dependency map and mark which backwards-incompatible change cou
 
 **Block 1 · CI/CD · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/cicd-learn/blob/59c8045facf041080813620c38b737b3c849a929/index.html#L315">CI12 · Deployment patterns</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/cicd-learn/blob/402d62bcdfca219a6770b100f23cc5eb45cfc2d8/index.html#L346">CI12 · Deployment patterns</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>CI12</strong> · Compare rolling, blue-green and canary exposure, sample sufficiency and rollback triggers.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3220,7 +3220,7 @@ Take your week 7 dependency map and mark which backwards-incompatible change cou
 
 **Block 2 · Terraform and security · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/60cb97d8a1d05fa14988e824e4bbabc74f5ada10/index.html#L446">TF16 · CI/CD integration</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/026ef9c3525487376e365376116980384ea3e178/index.html#L494">TF16 · CI/CD integration</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>TF16</strong> · Review a saved plan, gate approval and bind application of the plan to its reviewed inputs.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3236,7 +3236,7 @@ Take your week 7 dependency map and mark which backwards-incompatible change cou
 
 **Block 3 · Kubernetes delivery · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/cicd-learn/blob/59c8045facf041080813620c38b737b3c849a929/index.html#L339">CI13 · Helm delivery</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/cicd-learn/blob/402d62bcdfca219a6770b100f23cc5eb45cfc2d8/index.html#L378">CI13 · Helm delivery</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>CI13</strong> · Review resolved values, rendered resources, rollout status and rollback history.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3256,7 +3256,7 @@ Take your week 7 dependency map and mark which backwards-incompatible change cou
 
 **Block 1 · CI/CD · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/cicd-learn/blob/59c8045facf041080813620c38b737b3c849a929/index.html#L373">CI14 · GitOps and Argo CD</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/cicd-learn/blob/402d62bcdfca219a6770b100f23cc5eb45cfc2d8/index.html#L421">CI14 · GitOps and Argo CD</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>CI14</strong> · Reconcile desired state, detect drift and rehearse reverting the declared version.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3272,7 +3272,7 @@ Take your week 7 dependency map and mark which backwards-incompatible change cou
 
 **Block 2 · Terraform and security · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/cicd-learn/blob/59c8045facf041080813620c38b737b3c849a929/index.html#L397">CI15 · Infrastructure delivery</a> · <a href="https://github.com/fefzoman/cicd-learn/blob/59c8045facf041080813620c38b737b3c849a929/index.html#L421">CI16 · Supply chain controls</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/cicd-learn/blob/402d62bcdfca219a6770b100f23cc5eb45cfc2d8/index.html#L451">CI15 · Infrastructure delivery</a> · <a href="https://github.com/fefzoman/cicd-learn/blob/402d62bcdfca219a6770b100f23cc5eb45cfc2d8/index.html#L478">CI16 · Supply chain controls</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>CI15</strong> · Separate infrastructure planning and approval from application promotion.</li><li><strong>CI16</strong> · Use scoped short-lived identities, dependency checks, an SBOM and artifact verification.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3288,7 +3288,7 @@ Take your week 7 dependency map and mark which backwards-incompatible change cou
 
 **Block 3 · Kubernetes delivery · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/observability-learn/blob/8ac2fc482722210b1987f905a50780b41c06d8c7/index.html#L613">OBS18 · Scale and cost</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/observability-learn/blob/901f3ee7764d0746d147f593fd46f3a5b9fff708/index.html#L720">OBS18 · Scale and cost</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>OBS18</strong> · Measure telemetry volume and test a retention, sampling or label change against diagnostic coverage.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3308,7 +3308,7 @@ Take your week 7 dependency map and mark which backwards-incompatible change cou
 
 **Block 1 · CI/CD · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/cicd-learn/blob/59c8045facf041080813620c38b737b3c849a929/index.html#L445">CI17 · Rollback and schema changes</a> · <a href="https://github.com/fefzoman/cicd-learn/blob/59c8045facf041080813620c38b737b3c849a929/index.html#L468">CI18 · Release incident</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/cicd-learn/blob/402d62bcdfca219a6770b100f23cc5eb45cfc2d8/index.html#L504">CI17 · Rollback and schema changes</a> · <a href="https://github.com/fefzoman/cicd-learn/blob/402d62bcdfca219a6770b100f23cc5eb45cfc2d8/index.html#L530">CI18 · Release incident</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>CI17</strong> · Plan compatible expansion, backfill, migration, rollback and later cleanup.</li><li><strong>CI18</strong> · Time recovery from a bad image or configuration. Verify data as well as readiness.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3324,7 +3324,7 @@ Take your week 7 dependency map and mark which backwards-incompatible change cou
 
 **Block 2 · Terraform and security · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/60cb97d8a1d05fa14988e824e4bbabc74f5ada10/index.html#L495">TF18 · State recovery</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/terraform-learn/blob/026ef9c3525487376e365376116980384ea3e178/index.html#L547">TF18 · State recovery</a> · <a href="#week-08-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>TF18</strong> · Recover a disposable state copy and verify the next plan against known resource identities.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3545,7 +3545,7 @@ Use the release gate from week 8 as a client of your observer. Submit thirteen c
 
 **Block 1 · Python · 2 h**
 
-<p><strong>Start:</strong> <a href="#week-09-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L81">DS01 · System models and partial failure</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L106">DS02 · Time and ordering</a> · <a href="#week-09-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="#week-09-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L97">DS01 · System models and partial failure</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L124">DS02 · Time and ordering</a> · <a href="#week-09-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DS01</strong> · Draw API, queue, worker, store and verifier boundaries. Identify ambiguous outcomes.</li><li><strong>DS02</strong> · Separate wall time, monotonic duration, causal ordering and logical clocks.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3561,7 +3561,7 @@ Use the release gate from week 8 as a client of your observer. Submit thirteen c
 
 **Block 2 · Concurrency · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L49">PERF01 · Experimental method</a> · <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L72">PERF02 · Latency, throughput and utilization</a> · <a href="#week-09-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L52">PERF01 · Experimental method</a> · <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L87">PERF02 · Latency, throughput and utilization</a> · <a href="#week-09-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>PERF01</strong> · Fix the input mix, environment, warm-up and repetition count. State a falsifiable hypothesis.</li><li><strong>PERF02</strong> · Record offered, admitted, rejected and uniquely completed operations separately.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3577,7 +3577,7 @@ Use the release gate from week 8 as a client of your observer. Submit thirteen c
 
 **Block 3 · Instrumentation · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L90">PERF03 · Latency distributions</a> · <a href="#week-09-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L105">PERF03 · Latency distributions</a> · <a href="#week-09-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>PERF03</strong> · Calculate p50, p95 and p99 from samples. Compare tails and distinguish success from fast failures.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3597,7 +3597,7 @@ Use the release gate from week 8 as a client of your observer. Submit thirteen c
 
 **Block 1 · Python · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L126">DS03 · Network uncertainty</a> · <a href="#week-09-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L145">DS03 · Network uncertainty</a> · <a href="#week-09-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DS03</strong> · Compare delayed, dropped and refused requests. Explain the limits of timeout-based failure detection.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3613,7 +3613,7 @@ Use the release gate from week 8 as a client of your observer. Submit thirteen c
 
 **Block 2 · Concurrency · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L148">DS04 · Consistency</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L168">DS05 · CAP and PACELC</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L188">DS06 · Replication</a> · <a href="#week-09-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L170">DS04 · Consistency</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L192">DS05 · CAP and PACELC</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L214">DS06 · Replication</a> · <a href="#week-09-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DS04</strong> · Test stale reads, read-your-writes and monotonic reads against a delayed replica model.</li><li><strong>DS05</strong> · Defend a choice during a partition and a separate latency trade-off in normal operation.</li><li><strong>DS06</strong> · Compare synchronous and asynchronous acknowledgement and measure lag after a write.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3629,7 +3629,7 @@ Use the release gate from week 8 as a client of your observer. Submit thirteen c
 
 **Block 3 · Instrumentation · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L108">PERF04 · Queueing and Little’s law</a> · <a href="#week-09-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L123">PERF04 · Queueing and Little’s law</a> · <a href="#week-09-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>PERF04</strong> · Estimate mean concurrency under stable load. Predict backlog growth when arrivals exceed capacity.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3649,7 +3649,7 @@ Use the release gate from week 8 as a client of your observer. Submit thirteen c
 
 **Block 1 · Python · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L404">DS16 · Timeouts and retries</a> · <a href="#week-09-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L456">DS16 · Timeouts and retries</a> · <a href="#week-09-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DS16</strong> · Propagate a total deadline, cap attempts and randomize backoff. Classify permanent errors.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3665,7 +3665,7 @@ Use the release gate from week 8 as a client of your observer. Submit thirteen c
 
 **Block 2 · Concurrency · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L126">PERF05 · CPU scheduling</a> · <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L147">PERF06 · Memory pressure</a> · <a href="#week-09-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L142">PERF05 · CPU scheduling</a> · <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L163">PERF06 · Memory pressure</a> · <a href="#week-09-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>PERF05</strong> · Separate execution time, run-queue delay, contention and throttling.</li><li><strong>PERF06</strong> · Distinguish virtual size, RSS, page faults, reclaim and cgroup memory pressure.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3699,7 +3699,7 @@ Use the release gate from week 8 as a client of your observer. Submit thirteen c
 
 **Block 1 · Python · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L232">PERF10 · Profiling and flame graphs</a> · <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L276">PERF12 · Python application profiling</a> · <a href="#week-09-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L248">PERF10 · Profiling and flame graphs</a> · <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L292">PERF12 · Python application profiling</a> · <a href="#week-09-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>PERF10</strong> · Compare syscall traces and CPU samples. Identify work that waits off CPU.</li><li><strong>PERF12</strong> · Use cProfile and tracemalloc on a bounded worker. Compare with the C checker baseline.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3936,7 +3936,7 @@ Force the uncertainty from week 9 at the commit boundary. In the lab, compare th
 
 **Block 1 · Distributed systems · 2 h**
 
-<p><strong>Start:</strong> <a href="#week-10-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L269">DS10 · Locks, leases and fencing</a> · <a href="#week-10-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="#week-10-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L310">DS10 · Locks, leases and fencing</a> · <a href="#week-10-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DS10</strong> · Pause a worker across lease expiry and reject its stale write with a version check.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3952,7 +3952,7 @@ Force the uncertainty from week 9 at the commit boundary. In the lab, compare th
 
 **Block 2 · PostgreSQL and recovery · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L289">DS11 · Transactions and isolation</a> · <a href="#week-10-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L333">DS11 · Transactions and isolation</a> · <a href="#week-10-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DS11</strong> · Reproduce an anomaly in two PostgreSQL sessions. Compare isolation, locking and retry choices.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -3986,7 +3986,7 @@ Force the uncertainty from week 9 at the commit boundary. In the lab, compare th
 
 **Block 1 · Distributed systems · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L332">DS13 · Message delivery</a> · <a href="#week-10-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L379">DS13 · Message delivery</a> · <a href="#week-10-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DS13</strong> · Compare acknowledgement before and after commit. Trace Kafka offsets and consumer redelivery.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -4002,7 +4002,7 @@ Force the uncertainty from week 9 at the commit boundary. In the lab, compare th
 
 **Block 2 · PostgreSQL and recovery · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L190">PERF08 · Storage and filesystem I/O</a> · <a href="#week-10-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L206">PERF08 · Storage and filesystem I/O</a> · <a href="#week-10-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>PERF08</strong> · Compare synchronous writes, caching and queueing using bounded disposable test files.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -4018,7 +4018,7 @@ Force the uncertainty from week 9 at the commit boundary. In the lab, compare th
 
 **Block 3 · Python worker · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L352">DS14 · Idempotency</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L386">DS15 · Outbox and CDC</a> · <a href="#week-10-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L400">DS14 · Idempotency</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L436">DS15 · Outbox and CDC</a> · <a href="#week-10-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DS14</strong> · Enforce a stable business key. Return identical results on retries and surface payload conflicts.</li><li><strong>DS15</strong> · Commit state and publication intent together. Test redelivery at the downstream consumer.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -4038,7 +4038,7 @@ Force the uncertainty from week 9 at the commit boundary. In the lab, compare th
 
 **Block 1 · Distributed systems · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L484">DS20 · Integrity and replay</a> · <a href="#week-10-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L574">DS20 · Integrity and replay</a> · <a href="#week-10-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DS20</strong> · Reconcile source keys, multiplicities and amounts. Repair missing intervals without erasing historical misses.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -4054,7 +4054,7 @@ Force the uncertainty from week 9 at the commit boundary. In the lab, compare th
 
 **Block 2 · PostgreSQL and recovery · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L505">DS21 · Backup and restoration</a> · <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L296">PERF13 · Database performance</a> · <a href="#week-10-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L600">DS21 · Backup and restoration</a> · <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L312">PERF13 · Database performance</a> · <a href="#week-10-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DS21</strong> · Restore a clean target, replay retained inputs and measure verified recovery time and lost data.</li><li><strong>PERF13</strong> · Read query plans and distinguish slow SQL, lock waits, connection pressure and storage latency.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -4070,7 +4070,7 @@ Force the uncertainty from week 9 at the commit boundary. In the lab, compare th
 
 **Block 3 · Python worker · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L213">PERF09 · Network performance</a> · <a href="#week-10-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L229">PERF09 · Network performance</a> · <a href="#week-10-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>PERF09</strong> · Measure throughput and latency separately. Correlate connection delay with application timing.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -4104,7 +4104,7 @@ Force the uncertainty from week 9 at the commit boundary. In the lab, compare th
 
 **Block 2 · PostgreSQL and recovery · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L338">PERF15 · Bottleneck isolation</a> · <a href="#week-10-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L355">PERF15 · Bottleneck isolation</a> · <a href="#week-10-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>PERF15</strong> · Change one limit, hold the workload constant and test a competing explanation.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -4345,7 +4345,7 @@ Use the measured replay throughput from week 10. Subtract current demand and pre
 
 **Block 1 · Performance · 2 h**
 
-<p><strong>Start:</strong> <a href="#week-11-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L319">PERF14 · Load testing</a> · <a href="#week-11-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="#week-11-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L336">PERF14 · Load testing</a> · <a href="#week-11-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>PERF14</strong> · Design load, stress, spike and soak tests. Detect coordinated omission and generator saturation.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -4361,7 +4361,7 @@ Use the measured replay throughput from week 10. Subtract current demand and pre
 
 **Block 2 · SRE · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L424">DS17 · Backpressure</a> · <a href="#week-11-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L496">DS17 · Backpressure</a> · <a href="#week-11-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DS17</strong> · Bound a queue and worker pool. Measure refusal, queue age and cancellation under saturation.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -4395,7 +4395,7 @@ Use the measured replay throughput from week 10. Subtract current demand and pre
 
 **Block 1 · Performance · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L356">PERF16 · Kubernetes resource controls</a> · <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L380">PERF17 · Autoscaling</a> · <a href="#week-11-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L373">PERF16 · Kubernetes resource controls</a> · <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L398">PERF17 · Autoscaling</a> · <a href="#week-11-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>PERF16</strong> · Compare CPU requests, limits, placement failure, throttling and memory termination.</li><li><strong>PERF17</strong> · Measure detection, startup, readiness, cooldown and pressure on shared dependencies.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -4411,7 +4411,7 @@ Use the measured replay throughput from week 10. Subtract current demand and pre
 
 **Block 2 · SRE · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L444">DS18 · Circuit breakers and bulkheads</a> · <a href="#week-11-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L521">DS18 · Circuit breakers and bulkheads</a> · <a href="#week-11-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DS18</strong> · Isolate dependency pools and compare closed, open and half-open recovery.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -4445,7 +4445,7 @@ Use the measured replay throughput from week 10. Subtract current demand and pre
 
 **Block 1 · Performance · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L398">PERF18 · Capacity planning</a> · <a href="#week-11-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L424">PERF18 · Capacity planning</a> · <a href="#week-11-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>PERF18</strong> · Estimate sustainable demand, headroom after node loss and backlog drain time.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -4461,7 +4461,7 @@ Use the measured replay throughput from week 10. Subtract current demand and pre
 
 **Block 2 · SRE · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L464">DS19 · Cascading failures</a> · <a href="#week-11-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L544">DS19 · Cascading failures</a> · <a href="#week-11-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DS19</strong> · Quantify retry amplification and prevent a slow dependency from exhausting healthy capacity.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -4495,7 +4495,7 @@ Use the measured replay throughput from week 10. Subtract current demand and pre
 
 **Block 1 · Performance · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L417">PERF19 · Admission control</a> · <a href="#week-11-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L446">PERF19 · Admission control</a> · <a href="#week-11-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>PERF19</strong> · Compare load shedding, concurrency caps and reserved capacity for current deliveries during replay.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -4738,7 +4738,7 @@ Start with your Week 11 decision rule, release record, and restore checklist. Wr
 
 **Block 1 · Systems troubleshooting · 2 h**
 
-<p><strong>Start:</strong> <a href="#week-12-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/e397b81b00516c17e254a9db1cf10c7a77ff2a2b/index.html#L523">DS22 · Resilience testing</a> · <a href="#week-12-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="#week-12-theory">Opening SRE decision</a> · <a href="https://github.com/fefzoman/distributed-systems-learn/blob/39d7eb45115579672472a5217430a0cf46b246e0/index.html#L628">DS22 · Resilience testing</a> · <a href="#week-12-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>DS22</strong> · Inject one failure at a time, then combine two. Capture the control, stop rule, mitigation and retest.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 
@@ -4878,7 +4878,7 @@ Start with your Week 11 decision rule, release record, and restore checklist. Wr
 
 **Block 1 · Systems troubleshooting · 2 h**
 
-<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/5f3f47d571fb3c8198149f2276c8d933e2ad89cc/index.html#L436">PERF20 · Performance regression</a> · <a href="#week-12-lab">Offline practice and controls</a></p>
+<p><strong>Start:</strong> <a href="https://github.com/fefzoman/perfomance-learn/blob/f3be3b223f951e069976797f421dd9822edf29f2/index.html#L465">PERF20 · Performance regression</a> · <a href="#week-12-lab">Offline practice and controls</a></p>
 
 <ul><li><strong>PERF20</strong> · Repeat a fixed workload against two builds and apply a latency and correctness gate with variance recorded.</li></ul><p>Use only these sections; apply the evidence to the task below, not a separate sibling submission.</p>
 

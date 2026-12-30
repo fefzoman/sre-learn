@@ -3,13 +3,13 @@
     "linux": "ca536db95bbcd011d5d1ea53d417cf435885128c",
     "c-learn": "551fb65622644b5a888488e3d5cab3757e185a85",
     "k8s-learn": "e65ac7f3aaef21a32b3e601b19d7d76113848fab",
-    "docker-learn": "7e57101f1ecc0d03e5c6559c140d0b9f7b6c8e8f",
-    "observability-learn": "8ac2fc482722210b1987f905a50780b41c06d8c7",
-    "terraform-learn": "60cb97d8a1d05fa14988e824e4bbabc74f5ada10",
-    "aws-learn": "132efff3d7760b54465c08a038cdffc43aa399d1",
-    "cicd-learn": "59c8045facf041080813620c38b737b3c849a929",
-    "distributed-systems-learn": "e397b81b00516c17e254a9db1cf10c7a77ff2a2b",
-    "perfomance-learn": "5f3f47d571fb3c8198149f2276c8d933e2ad89cc"
+    "docker-learn": "fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd",
+    "observability-learn": "901f3ee7764d0746d147f593fd46f3a5b9fff708",
+    "terraform-learn": "026ef9c3525487376e365376116980384ea3e178",
+    "aws-learn": "96c837c56d08fc3d60461b377325144c6cf49fe9",
+    "cicd-learn": "402d62bcdfca219a6770b100f23cc5eb45cfc2d8",
+    "distributed-systems-learn": "39d7eb45115579672472a5217430a0cf46b246e0",
+    "perfomance-learn": "f3be3b223f951e069976797f421dd9822edf29f2"
   },
   "lessons": {
     "L05": {
@@ -1142,7 +1142,7 @@
       "path": "index.html",
       "label": "DK01 · Hosts, VMs and containers",
       "anchor": "DK01-lab",
-      "line": 95,
+      "line": 115,
       "excerpt": "Draw macOS, the Linux VM, the engine host and the process. Verify the active Docker context and architecture before starting anything.",
       "week": 1
     },
@@ -1151,7 +1151,7 @@
       "path": "index.html",
       "label": "DK02 · Runtime architecture",
       "anchor": "DK02-lab",
-      "line": 120,
+      "line": 141,
       "excerpt": "Follow the CLI request through the daemon, containerd, shim and OCI runtime. Distinguish image specification from runtime configuration.",
       "week": 1
     },
@@ -1160,7 +1160,7 @@
       "path": "index.html",
       "label": "DK03 · Isolation",
       "anchor": "DK03-lab",
-      "line": 151,
+      "line": 173,
       "excerpt": "Compare process IDs, mount views, network namespaces and cgroup membership using ordinary inspection. Explain which kernel is shared.",
       "week": 1
     },
@@ -1169,7 +1169,7 @@
       "path": "index.html",
       "label": "DK04 · Container lifecycle",
       "anchor": "DK04-lab",
-      "line": 186,
+      "line": 209,
       "excerpt": "Create, start, inspect, exec, wait and remove a lab container. Distinguish an image error, a process failure and a clean exit.",
       "week": 1
     },
@@ -1178,7 +1178,7 @@
       "path": "index.html",
       "label": "DK05 · Images and writable layers",
       "anchor": "DK05-lab",
-      "line": 206,
+      "line": 236,
       "excerpt": "Predict what survives a stop, restart and recreation. Interpret image history, layers, copy-on-write and the build context.",
       "week": 1
     },
@@ -1187,7 +1187,7 @@
       "path": "index.html",
       "label": "DK06 · Dockerfile execution",
       "anchor": "DK06-lab",
-      "line": 239,
+      "line": 278,
       "excerpt": "Build the checker. Compare exec and shell forms, ENTRYPOINT, CMD, argument overrides, WORKDIR and USER.",
       "week": 1
     },
@@ -1196,7 +1196,7 @@
       "path": "index.html",
       "label": "DK07 · BuildKit and cache",
       "anchor": "DK07-lab",
-      "line": 266,
+      "line": 306,
       "excerpt": "Predict invalidation after a source edit. Compare COPY order, .dockerignore and cache mounts. Keep credentials out of build inputs and image layers.",
       "week": 2
     },
@@ -1205,7 +1205,7 @@
       "path": "index.html",
       "label": "DK08 · Multi-stage builds",
       "anchor": "DK08-lab",
-      "line": 306,
+      "line": 347,
       "excerpt": "Separate compiler and runtime. Demonstrate what breaks when the loader or a required library is absent. Compare image contents.",
       "week": 2
     },
@@ -1214,7 +1214,7 @@
       "path": "index.html",
       "label": "DK09 · Platform and ABI",
       "anchor": "DK09-lab",
-      "line": 336,
+      "line": 385,
       "excerpt": "Inspect an OCI image index. Distinguish OS, CPU architecture and libc compatibility. Compare native builds and emulation when available.",
       "week": null
     },
@@ -1223,7 +1223,7 @@
       "path": "index.html",
       "label": "DK10 · Storage",
       "anchor": "DK10-lab",
-      "line": 386,
+      "line": 436,
       "excerpt": "Replace a container with the same named volume. Compare a bind mount, tmpfs and writable layer. Show how a mount can obscure an image file.",
       "week": 2
     },
@@ -1232,7 +1232,7 @@
       "path": "index.html",
       "label": "DK11 · Identity and permissions",
       "anchor": "DK11-lab",
-      "line": 411,
+      "line": 462,
       "excerpt": "Compare host and container ownership, UID/GID, read-only mounts and a denied write. Verify a non-root fix.",
       "week": 2
     },
@@ -1241,7 +1241,7 @@
       "path": "index.html",
       "label": "DK12 · PID 1 and signals",
       "anchor": "DK12-lab",
-      "line": 441,
+      "line": 493,
       "excerpt": "Trace TERM, child reaping and the grace deadline. Compare exec, shell and init behavior using the C worker.",
       "week": 3
     },
@@ -1250,7 +1250,7 @@
       "path": "index.html",
       "label": "DK13 · Resource controls",
       "anchor": "DK13-lab",
-      "line": 459,
+      "line": 512,
       "excerpt": "Limit CPU, memory and PIDs in one disposable service. Separate throttling, memory termination and explicit stop using measured evidence.",
       "week": 3
     },
@@ -1259,7 +1259,7 @@
       "path": "index.html",
       "label": "DK14 · Networking",
       "anchor": "DK14-lab",
-      "line": 492,
+      "line": 552,
       "excerpt": "Trace a request through a bridge, virtual interfaces, service DNS and the receiving socket. Compare container loopback with the service name.",
       "week": 4
     },
@@ -1268,7 +1268,7 @@
       "path": "index.html",
       "label": "DK15 · Ports and reachability",
       "anchor": "DK15-lab",
-      "line": 520,
+      "line": 581,
       "excerpt": "Distinguish bind address, EXPOSE, internal ports and host publication. Reproduce successful DNS with a refused connection.",
       "week": 4
     },
@@ -1277,7 +1277,7 @@
       "path": "index.html",
       "label": "DK16 · Compose",
       "anchor": "DK16-lab",
-      "line": 554,
+      "line": 616,
       "excerpt": "Wire a reader and a verifier with isolated networking, configuration, volumes and a bounded one-shot job. Inspect the resolved configuration.",
       "week": 4
     },
@@ -1286,7 +1286,7 @@
       "path": "index.html",
       "label": "DK17 · Health and recovery",
       "anchor": "DK17-lab",
-      "line": 575,
+      "line": 642,
       "excerpt": "Compare startup order, health conditions and restart policies. Demonstrate valid HTTP with invalid records and prove independent recovery.",
       "week": 4
     },
@@ -1295,7 +1295,7 @@
       "path": "index.html",
       "label": "DK18 · Troubleshooting",
       "anchor": "DK18-lab",
-      "line": 601,
+      "line": 675,
       "excerpt": "Correlate logs, inspect, events, stats, exit status and process state. Map the evidence to Pod, Service, probe and Job behavior.",
       "week": 5
     },
@@ -1304,7 +1304,7 @@
       "path": "index.html",
       "label": "DK19 · Registries and delivery",
       "anchor": "DK19-lab",
-      "line": 621,
+      "line": 705,
       "excerpt": "Compare tags, manifests, image IDs and digests. Record, transport and verify an immutable candidate. Preserve a rollback target.",
       "week": 7
     },
@@ -1313,7 +1313,7 @@
       "path": "index.html",
       "label": "DK20 · Runtime hardening and provenance",
       "anchor": "DK20-lab",
-      "line": 649,
+      "line": 735,
       "excerpt": "Run non-root with a read-only root filesystem, minimal capabilities and explicit writable paths. Review dependencies, SBOM, scan evidence and image verification.",
       "week": 8
     },
@@ -1322,7 +1322,7 @@
       "path": "index.html",
       "label": "OBS01 · Telemetry fundamentals",
       "anchor": "OBS01-lab",
-      "line": 87,
+      "line": 110,
       "excerpt": "Map one delivery to metrics, logs, traces and an independent reader check.",
       "week": 5
     },
@@ -1331,7 +1331,7 @@
       "path": "index.html",
       "label": "OBS02 · Metric types",
       "anchor": "OBS02-lab",
-      "line": 125,
+      "line": 151,
       "excerpt": "Select counters, gauges, histograms and summaries for specific questions. Explain resets and aggregation.",
       "week": 5
     },
@@ -1340,7 +1340,7 @@
       "path": "index.html",
       "label": "OBS03 · Time series and cardinality",
       "anchor": "OBS03-lab",
-      "line": 152,
+      "line": 181,
       "excerpt": "Estimate series growth. Move batch IDs from labels into structured events.",
       "week": 5
     },
@@ -1349,7 +1349,7 @@
       "path": "index.html",
       "label": "OBS04 · Prometheus architecture",
       "anchor": "OBS04-lab",
-      "line": 180,
+      "line": 217,
       "excerpt": "Trace discovery, scrape, ingestion, storage, retention and rule evaluation.",
       "week": 5
     },
@@ -1358,7 +1358,7 @@
       "path": "index.html",
       "label": "OBS05 · PromQL",
       "anchor": "OBS05-lab",
-      "line": 213,
+      "line": 257,
       "excerpt": "Calculate rates, ratios and histogram quantiles. Test empty denominators and absent series.",
       "week": 5
     },
@@ -1367,7 +1367,7 @@
       "path": "index.html",
       "label": "OBS06 · Exporters and instrumentation",
       "anchor": "OBS06-lab",
-      "line": 246,
+      "line": 294,
       "excerpt": "Scrape application metrics, Node Exporter and Blackbox Exporter. Compare internal and external evidence.",
       "week": 5
     },
@@ -1376,7 +1376,7 @@
       "path": "index.html",
       "label": "OBS07 · Grafana",
       "anchor": "OBS07-lab",
-      "line": 280,
+      "line": 332,
       "excerpt": "Build a dashboard for demand, errors, latency, saturation, freshness and coverage.",
       "week": 6
     },
@@ -1385,7 +1385,7 @@
       "path": "index.html",
       "label": "OBS08 · Alertmanager",
       "anchor": "OBS08-lab",
-      "line": 310,
+      "line": 369,
       "excerpt": "Route, group, deduplicate and inhibit alerts. Rehearse firing and recovery locally.",
       "week": 6
     },
@@ -1394,7 +1394,7 @@
       "path": "index.html",
       "label": "OBS09 · Structured logs",
       "anchor": "OBS09-lab",
-      "line": 341,
+      "line": 404,
       "excerpt": "Correlate UTC timestamps, source, interval, attempt, stage and result across components.",
       "week": 6
     },
@@ -1403,7 +1403,7 @@
       "path": "index.html",
       "label": "OBS10 · Elastic Stack",
       "anchor": "OBS10-lab",
-      "line": 369,
+      "line": 436,
       "excerpt": "Ingest through Logstash, choose Elasticsearch mappings, search in Kibana and set retention.",
       "week": null
     },
@@ -1412,7 +1412,7 @@
       "path": "index.html",
       "label": "OBS11 · Loki",
       "anchor": "OBS11-lab",
-      "line": 402,
+      "line": 471,
       "excerpt": "Collect logs, choose bounded labels and use LogQL to isolate an affected interval.",
       "week": 6
     },
@@ -1421,7 +1421,7 @@
       "path": "index.html",
       "label": "OBS12 · Distributed tracing",
       "anchor": "OBS12-lab",
-      "line": 439,
+      "line": 514,
       "excerpt": "Propagate context through HTTP and link asynchronous producer and consumer operations.",
       "week": 6
     },
@@ -1430,7 +1430,7 @@
       "path": "index.html",
       "label": "OBS13 · OpenTelemetry",
       "anchor": "OBS13-lab",
-      "line": 467,
+      "line": 546,
       "excerpt": "Instrument a Python worker and configure Collector receivers, processors, sampling and exporters.",
       "week": 6
     },
@@ -1439,7 +1439,7 @@
       "path": "index.html",
       "label": "OBS14 · Jaeger and Tempo",
       "anchor": "OBS14-lab",
-      "line": 494,
+      "line": 577,
       "excerpt": "Compare the same slow trace in two backends. Explain a missing span.",
       "week": null
     },
@@ -1448,7 +1448,7 @@
       "path": "index.html",
       "label": "OBS15 · Kubernetes visibility",
       "anchor": "OBS15-lab",
-      "line": 524,
+      "line": 609,
       "excerpt": "Correlate restarts, requests, limits, throttling, EndpointSlices and rollout events.",
       "week": 5
     },
@@ -1457,7 +1457,7 @@
       "path": "index.html",
       "label": "OBS16 · Application and database signals",
       "anchor": "OBS16-lab",
-      "line": 562,
+      "line": 660,
       "excerpt": "Separate database lock waits, pool saturation, queue delay and execution time.",
       "week": null
     },
@@ -1466,7 +1466,7 @@
       "path": "index.html",
       "label": "OBS17 · SLIs and burn alerts",
       "anchor": "OBS17-lab",
-      "line": 587,
+      "line": 688,
       "excerpt": "Count closed intervals independently. Compare a direct sparse deadline alert with multiwindow burn alerts.",
       "week": 6
     },
@@ -1475,7 +1475,7 @@
       "path": "index.html",
       "label": "OBS18 · Scale and cost",
       "anchor": "OBS18-lab",
-      "line": 613,
+      "line": 720,
       "excerpt": "Measure telemetry volume and test a retention, sampling or label change against diagnostic coverage.",
       "week": 8
     },
@@ -1484,7 +1484,7 @@
       "path": "index.html",
       "label": "TF01 · Desired state",
       "anchor": "tf01-lab",
-      "line": 57,
+      "line": 61,
       "excerpt": "Describe the differences between declared, recorded and actual infrastructure.",
       "week": 5
     },
@@ -1493,7 +1493,7 @@
       "path": "index.html",
       "label": "TF02 · Execution model",
       "anchor": "tf02-lab",
-      "line": 89,
+      "line": 95,
       "excerpt": "Trace init, validate, plan and apply using disposable local resources.",
       "week": 5
     },
@@ -1502,7 +1502,7 @@
       "path": "index.html",
       "label": "TF03 · Providers, resources and data sources",
       "anchor": "tf03-lab",
-      "line": 112,
+      "line": 120,
       "excerpt": "Pin versions, inspect the lock file and distinguish reads from managed objects.",
       "week": 5
     },
@@ -1511,7 +1511,7 @@
       "path": "index.html",
       "label": "TF04 · HCL",
       "anchor": "tf04-lab",
-      "line": 135,
+      "line": 145,
       "excerpt": "Use types, expressions, functions, comprehensions and stable for_each keys.",
       "week": 5
     },
@@ -1520,7 +1520,7 @@
       "path": "index.html",
       "label": "TF05 · Dependency graph",
       "anchor": "tf05-lab",
-      "line": 171,
+      "line": 183,
       "excerpt": "Draw implicit dependencies and inspect ordering, unknown values and cycles.",
       "week": 5
     },
@@ -1529,7 +1529,7 @@
       "path": "index.html",
       "label": "TF06 · Module contracts",
       "anchor": "tf06-lab",
-      "line": 194,
+      "line": 213,
       "excerpt": "Validate typed inputs, expose useful outputs and test a rejected input.",
       "week": 5
     },
@@ -1538,7 +1538,7 @@
       "path": "index.html",
       "label": "TF07 · State and identity",
       "anchor": "tf07-lab",
-      "line": 217,
+      "line": 238,
       "excerpt": "Map resource addresses to objects and predict the impact of renaming a key.",
       "week": 5
     },
@@ -1547,7 +1547,7 @@
       "path": "index.html",
       "label": "TF08 · Remote state and locking",
       "anchor": "tf08-lab",
-      "line": 240,
+      "line": 263,
       "excerpt": "Design a versioned backend and rehearse concurrent-writer handling in an isolated environment.",
       "week": 7
     },
@@ -1556,7 +1556,7 @@
       "path": "index.html",
       "label": "TF09 · Module composition",
       "anchor": "tf09-lab",
-      "line": 277,
+      "line": 303,
       "excerpt": "Compose networking, IAM, S3, EKS, PostgreSQL and monitoring interfaces. Implement the storage and identity slice first.",
       "week": 7
     },
@@ -1565,7 +1565,7 @@
       "path": "index.html",
       "label": "TF10 · Environment isolation",
       "anchor": "tf10-lab",
-      "line": 304,
+      "line": 332,
       "excerpt": "Separate DEV and PROD inputs, state ownership and credentials.",
       "week": 7
     },
@@ -1574,7 +1574,7 @@
       "path": "index.html",
       "label": "TF11 · Lifecycle and replacement",
       "anchor": "tf11-lab",
-      "line": 327,
+      "line": 362,
       "excerpt": "Inspect a replacement plan and explain when lifecycle settings help or hide risk.",
       "week": 7
     },
@@ -1583,7 +1583,7 @@
       "path": "index.html",
       "label": "TF12 · Import and refactoring",
       "anchor": "tf12-lab",
-      "line": 354,
+      "line": 391,
       "excerpt": "Move an address without recreation. Compare import, moved blocks and a replacement.",
       "week": 7
     },
@@ -1592,7 +1592,7 @@
       "path": "index.html",
       "label": "TF13 · Drift",
       "anchor": "tf13-lab",
-      "line": 377,
+      "line": 416,
       "excerpt": "Introduce a controlled discrepancy and choose whether to reconcile configuration or actual state.",
       "week": 7
     },
@@ -1601,7 +1601,7 @@
       "path": "index.html",
       "label": "TF14 · Tests and mocks",
       "anchor": "tf14-lab",
-      "line": 400,
+      "line": 441,
       "excerpt": "Catch an invalid prefix and an overly broad synthetic permission with separate assertions.",
       "week": 7
     },
@@ -1610,7 +1610,7 @@
       "path": "index.html",
       "label": "TF15 · Secrets and access",
       "anchor": "tf15-lab",
-      "line": 423,
+      "line": 471,
       "excerpt": "Inspect exposure through outputs, plans, logs and state using dummy values only.",
       "week": 8
     },
@@ -1619,7 +1619,7 @@
       "path": "index.html",
       "label": "TF16 · CI/CD integration",
       "anchor": "tf16-lab",
-      "line": 446,
+      "line": 494,
       "excerpt": "Review a saved plan, gate approval and bind application of the plan to its reviewed inputs.",
       "week": 8
     },
@@ -1628,7 +1628,7 @@
       "path": "index.html",
       "label": "TF17 · Multi-account infrastructure",
       "anchor": "tf17-lab",
-      "line": 472,
+      "line": 524,
       "excerpt": "Separate provider aliases, assumed roles and state boundaries.",
       "week": null
     },
@@ -1637,7 +1637,7 @@
       "path": "index.html",
       "label": "TF18 · State recovery",
       "anchor": "tf18-lab",
-      "line": 495,
+      "line": 547,
       "excerpt": "Recover a disposable state copy and verify the next plan against known resource identities.",
       "week": 8
     },
@@ -1646,7 +1646,7 @@
       "path": "index.html",
       "label": "AWS01 · Regions and Availability Zones",
       "anchor": "aws01-lab",
-      "line": 70,
+      "line": 77,
       "excerpt": "Mark shared dependencies and trace the impact of losing one zone.",
       "week": 6
     },
@@ -1655,7 +1655,7 @@
       "path": "index.html",
       "label": "AWS02 · IAM and STS",
       "anchor": "aws02-lab",
-      "line": 95,
+      "line": 106,
       "excerpt": "Trace role assumption, temporary credentials and effective permissions to a single object.",
       "week": 6
     },
@@ -1664,7 +1664,7 @@
       "path": "index.html",
       "label": "AWS03 · Organizations and accounts",
       "anchor": "aws03-lab",
-      "line": 113,
+      "line": 125,
       "excerpt": "Separate workloads, shared services and audit access. Review organizational guardrails.",
       "week": null
     },
@@ -1673,7 +1673,7 @@
       "path": "index.html",
       "label": "AWS04 · VPC design",
       "anchor": "aws04-lab",
-      "line": 135,
+      "line": 149,
       "excerpt": "Allocate CIDRs and subnets. Derive the route taken in each direction.",
       "week": 6
     },
@@ -1682,7 +1682,7 @@
       "path": "index.html",
       "label": "AWS05 · Internet and private access",
       "anchor": "aws05-lab",
-      "line": 152,
+      "line": 168,
       "excerpt": "Compare Internet Gateway, NAT and VPC endpoint paths and recurring costs.",
       "week": 6
     },
@@ -1691,7 +1691,7 @@
       "path": "index.html",
       "label": "AWS06 · Traffic filtering",
       "anchor": "aws06-lab",
-      "line": 167,
+      "line": 185,
       "excerpt": "Explain a denied connection using security groups, network ACLs and return traffic.",
       "week": 6
     },
@@ -1700,7 +1700,7 @@
       "path": "index.html",
       "label": "AWS07 · DNS and balancing",
       "anchor": "aws07-lab",
-      "line": 185,
+      "line": 205,
       "excerpt": "Trace Route 53, load balancer, target health and the application listener.",
       "week": 6
     },
@@ -1709,7 +1709,7 @@
       "path": "index.html",
       "label": "AWS08 · EC2 and Auto Scaling",
       "anchor": "aws08-lab",
-      "line": 200,
+      "line": 221,
       "excerpt": "Design an AMI replacement and reason about instance bootstrap and warm-up.",
       "week": null
     },
@@ -1718,7 +1718,7 @@
       "path": "index.html",
       "label": "AWS09 · EBS, EFS and S3",
       "anchor": "aws09-lab",
-      "line": 217,
+      "line": 240,
       "excerpt": "Choose block, shared file or object storage by durability, access scope and recovery needs.",
       "week": 7
     },
@@ -1727,7 +1727,7 @@
       "path": "index.html",
       "label": "AWS10 · EKS, ECS and Fargate",
       "anchor": "aws10-lab",
-      "line": 234,
+      "line": 259,
       "excerpt": "Compare scheduling, workload identity, networking and operational ownership for the worker.",
       "week": 7
     },
@@ -1736,7 +1736,7 @@
       "path": "index.html",
       "label": "AWS11 · Lambda and events",
       "anchor": "aws11-lab",
-      "line": 249,
+      "line": 275,
       "excerpt": "Bound concurrency and define a retry and failure destination for an event consumer.",
       "week": null
     },
@@ -1745,7 +1745,7 @@
       "path": "index.html",
       "label": "AWS12 · RDS and Aurora",
       "anchor": "aws12-lab",
-      "line": 270,
+      "line": 298,
       "excerpt": "Distinguish failover, replicas and point-in-time recovery. Define the client reconnection test.",
       "week": 7
     },
@@ -1754,7 +1754,7 @@
       "path": "index.html",
       "label": "AWS13 · SQS, SNS, EventBridge and MSK",
       "anchor": "aws13-lab",
-      "line": 287,
+      "line": 316,
       "excerpt": "Select queueing, fan-out, event routing or retained streams by replay and ordering requirements.",
       "week": null
     },
@@ -1763,7 +1763,7 @@
       "path": "index.html",
       "label": "AWS14 · CloudWatch and CloudTrail",
       "anchor": "aws14-lab",
-      "line": 302,
+      "line": 333,
       "excerpt": "Correlate a workload metric with an API audit event and record the unanswered questions.",
       "week": 7
     },
@@ -1772,7 +1772,7 @@
       "path": "index.html",
       "label": "AWS15 · KMS and Secrets Manager",
       "anchor": "aws15-lab",
-      "line": 320,
+      "line": 353,
       "excerpt": "Trace key authorization and design secret rotation with a working rollback.",
       "week": 7
     },
@@ -1781,7 +1781,7 @@
       "path": "index.html",
       "label": "AWS16 · High availability and recovery",
       "anchor": "aws16-lab",
-      "line": 363,
+      "line": 398,
       "excerpt": "Budget detection, failover, replay and validation against recovery time and data-loss targets.",
       "week": 7
     },
@@ -1790,7 +1790,7 @@
       "path": "index.html",
       "label": "AWS17 · Cross-account and hybrid networks",
       "anchor": "aws17-lab",
-      "line": 378,
+      "line": 414,
       "excerpt": "Trace on-premises traffic, DNS and cross-account trust to a private service.",
       "week": null
     },
@@ -1799,7 +1799,7 @@
       "path": "index.html",
       "label": "AWS18 · Cost and operation",
       "anchor": "aws18-lab",
-      "line": 394,
+      "line": 432,
       "excerpt": "Estimate idle compute, NAT, storage, transfer and logging costs. Compare two designs.",
       "week": 7
     },
@@ -1808,7 +1808,7 @@
       "path": "index.html",
       "label": "CI01 · Git internals",
       "anchor": "CI01-lab",
-      "line": 38,
+      "line": 41,
       "excerpt": "Trace commits, trees, refs, tags and detached HEAD through a release.",
       "week": 7
     },
@@ -1817,7 +1817,7 @@
       "path": "index.html",
       "label": "CI02 · Integration strategies",
       "anchor": "CI02-lab",
-      "line": 62,
+      "line": 67,
       "excerpt": "Model a single main branch, selective promotion, grouped changes and a hotfix.",
       "week": 7
     },
@@ -1826,7 +1826,7 @@
       "path": "index.html",
       "label": "CI03 · Continuous integration",
       "anchor": "CI03-lab",
-      "line": 86,
+      "line": 93,
       "excerpt": "Define triggers, dependencies, failure handling and required checks.",
       "week": 7
     },
@@ -1835,7 +1835,7 @@
       "path": "index.html",
       "label": "CI04 · Reproducible builds",
       "anchor": "CI04-lab",
-      "line": 109,
+      "line": 118,
       "excerpt": "Pin dependencies and compare outputs from two clean builds.",
       "week": 7
     },
@@ -1844,7 +1844,7 @@
       "path": "index.html",
       "label": "CI05 · Container images",
       "anchor": "CI05-lab",
-      "line": 132,
+      "line": 143,
       "excerpt": "Use a multi-stage build, inspect layers and run as a non-root user.",
       "week": 7
     },
@@ -1853,7 +1853,7 @@
       "path": "index.html",
       "label": "CI06 · Artifact identity",
       "anchor": "CI06-lab",
-      "line": 157,
+      "line": 171,
       "excerpt": "Record immutable digests, build provenance, registry retention and rollback availability.",
       "week": 7
     },
@@ -1862,7 +1862,7 @@
       "path": "index.html",
       "label": "CI07 · GitHub Actions",
       "anchor": "CI07-lab",
-      "line": 181,
+      "line": 197,
       "excerpt": "Build a workflow with jobs, runners, permissions, artifacts and environment approval.",
       "week": 7
     },
@@ -1871,7 +1871,7 @@
       "path": "index.html",
       "label": "CI08 · GitLab CI/CD",
       "anchor": "CI08-lab",
-      "line": 210,
+      "line": 227,
       "excerpt": "Translate the workflow into stages, rules, protected environments and runner policies.",
       "week": null
     },
@@ -1880,7 +1880,7 @@
       "path": "index.html",
       "label": "CI09 · Quality gates",
       "anchor": "CI09-lab",
-      "line": 233,
+      "line": 252,
       "excerpt": "Exercise C fixtures, Python tests, Helm rendering and Terraform validation. Block a bad candidate.",
       "week": 7
     },
@@ -1889,7 +1889,7 @@
       "path": "index.html",
       "label": "CI10 · Environment promotion",
       "anchor": "CI10-lab",
-      "line": 259,
+      "line": 286,
       "excerpt": "Deploy main automatically to DEV and promote reviewed artifacts to prod-sim.",
       "week": 8
     },
@@ -1898,7 +1898,7 @@
       "path": "index.html",
       "label": "CI11 · Release manifest and versioning",
       "anchor": "CI11-lab",
-      "line": 286,
+      "line": 315,
       "excerpt": "Record eligible PRs, dependencies, source revisions, tested digest, configuration and release tag.",
       "week": 8
     },
@@ -1907,7 +1907,7 @@
       "path": "index.html",
       "label": "CI12 · Deployment patterns",
       "anchor": "CI12-lab",
-      "line": 315,
+      "line": 346,
       "excerpt": "Compare rolling, blue-green and canary exposure, sample sufficiency and rollback triggers.",
       "week": 8
     },
@@ -1916,7 +1916,7 @@
       "path": "index.html",
       "label": "CI13 · Helm delivery",
       "anchor": "CI13-lab",
-      "line": 339,
+      "line": 378,
       "excerpt": "Review resolved values, rendered resources, rollout status and rollback history.",
       "week": 8
     },
@@ -1925,7 +1925,7 @@
       "path": "index.html",
       "label": "CI14 · GitOps and Argo CD",
       "anchor": "CI14-lab",
-      "line": 373,
+      "line": 421,
       "excerpt": "Reconcile desired state, detect drift and rehearse reverting the declared version.",
       "week": 8
     },
@@ -1934,7 +1934,7 @@
       "path": "index.html",
       "label": "CI15 · Infrastructure delivery",
       "anchor": "CI15-lab",
-      "line": 397,
+      "line": 451,
       "excerpt": "Separate infrastructure planning and approval from application promotion.",
       "week": 8
     },
@@ -1943,7 +1943,7 @@
       "path": "index.html",
       "label": "CI16 · Supply chain controls",
       "anchor": "CI16-lab",
-      "line": 421,
+      "line": 478,
       "excerpt": "Use scoped short-lived identities, dependency checks, an SBOM and artifact verification.",
       "week": 8
     },
@@ -1952,7 +1952,7 @@
       "path": "index.html",
       "label": "CI17 · Rollback and schema changes",
       "anchor": "CI17-lab",
-      "line": 445,
+      "line": 504,
       "excerpt": "Plan compatible expansion, backfill, migration, rollback and later cleanup.",
       "week": 8
     },
@@ -1961,7 +1961,7 @@
       "path": "index.html",
       "label": "CI18 · Release incident",
       "anchor": "CI18-lab",
-      "line": 468,
+      "line": 530,
       "excerpt": "Time recovery from a bad image or configuration. Verify data as well as readiness.",
       "week": 8
     },
@@ -1970,7 +1970,7 @@
       "path": "index.html",
       "label": "DS01 · System models and partial failure",
       "anchor": "DS01-lab",
-      "line": 81,
+      "line": 97,
       "excerpt": "Draw API, queue, worker, store and verifier boundaries. Identify ambiguous outcomes.",
       "week": 9
     },
@@ -1979,7 +1979,7 @@
       "path": "index.html",
       "label": "DS02 · Time and ordering",
       "anchor": "DS02-lab",
-      "line": 106,
+      "line": 124,
       "excerpt": "Separate wall time, monotonic duration, causal ordering and logical clocks.",
       "week": 9
     },
@@ -1988,7 +1988,7 @@
       "path": "index.html",
       "label": "DS03 · Network uncertainty",
       "anchor": "DS03-lab",
-      "line": 126,
+      "line": 145,
       "excerpt": "Compare delayed, dropped and refused requests. Explain the limits of timeout-based failure detection.",
       "week": 9
     },
@@ -1997,7 +1997,7 @@
       "path": "index.html",
       "label": "DS04 · Consistency",
       "anchor": "DS04-lab",
-      "line": 148,
+      "line": 170,
       "excerpt": "Test stale reads, read-your-writes and monotonic reads against a delayed replica model.",
       "week": 9
     },
@@ -2006,7 +2006,7 @@
       "path": "index.html",
       "label": "DS05 · CAP and PACELC",
       "anchor": "DS05-lab",
-      "line": 168,
+      "line": 192,
       "excerpt": "Defend a choice during a partition and a separate latency trade-off in normal operation.",
       "week": 9
     },
@@ -2015,7 +2015,7 @@
       "path": "index.html",
       "label": "DS06 · Replication",
       "anchor": "DS06-lab",
-      "line": 188,
+      "line": 214,
       "excerpt": "Compare synchronous and asynchronous acknowledgement and measure lag after a write.",
       "week": 9
     },
@@ -2024,7 +2024,7 @@
       "path": "index.html",
       "label": "DS07 · Partitioning and sharding",
       "anchor": "DS07-lab",
-      "line": 209,
+      "line": 236,
       "excerpt": "Choose a key, provoke skew and design rebalancing without losing identity.",
       "week": null
     },
@@ -2033,7 +2033,7 @@
       "path": "index.html",
       "label": "DS08 · Quorums and consensus",
       "anchor": "DS08-lab",
-      "line": 229,
+      "line": 258,
       "excerpt": "Calculate intersecting replica sets and explain which additional guarantees the protocol needs.",
       "week": null
     },
@@ -2042,7 +2042,7 @@
       "path": "index.html",
       "label": "DS09 · Raft and leader election",
       "anchor": "DS09-lab",
-      "line": 249,
+      "line": 279,
       "excerpt": "Trace terms, log replication, majority commit and the effect of losing quorum in etcd.",
       "week": null
     },
@@ -2051,7 +2051,7 @@
       "path": "index.html",
       "label": "DS10 · Locks, leases and fencing",
       "anchor": "DS10-lab",
-      "line": 269,
+      "line": 310,
       "excerpt": "Pause a worker across lease expiry and reject its stale write with a version check.",
       "week": 10
     },
@@ -2060,7 +2060,7 @@
       "path": "index.html",
       "label": "DS11 · Transactions and isolation",
       "anchor": "DS11-lab",
-      "line": 289,
+      "line": 333,
       "excerpt": "Reproduce an anomaly in two PostgreSQL sessions. Compare isolation, locking and retry choices.",
       "week": 10
     },
@@ -2069,7 +2069,7 @@
       "path": "index.html",
       "label": "DS12 · 2PC and sagas",
       "anchor": "DS12-lab",
-      "line": 307,
+      "line": 352,
       "excerpt": "Trace a coordinator failure and design a compensating operation for a multi-service workflow.",
       "week": null
     },
@@ -2078,7 +2078,7 @@
       "path": "index.html",
       "label": "DS13 · Message delivery",
       "anchor": "DS13-lab",
-      "line": 332,
+      "line": 379,
       "excerpt": "Compare acknowledgement before and after commit. Trace Kafka offsets and consumer redelivery.",
       "week": 10
     },
@@ -2087,7 +2087,7 @@
       "path": "index.html",
       "label": "DS14 · Idempotency",
       "anchor": "DS14-lab",
-      "line": 352,
+      "line": 400,
       "excerpt": "Enforce a stable business key. Return identical results on retries and surface payload conflicts.",
       "week": 10
     },
@@ -2096,7 +2096,7 @@
       "path": "index.html",
       "label": "DS15 · Outbox and CDC",
       "anchor": "DS15-lab",
-      "line": 386,
+      "line": 436,
       "excerpt": "Commit state and publication intent together. Test redelivery at the downstream consumer.",
       "week": 10
     },
@@ -2105,7 +2105,7 @@
       "path": "index.html",
       "label": "DS16 · Timeouts and retries",
       "anchor": "DS16-lab",
-      "line": 404,
+      "line": 456,
       "excerpt": "Propagate a total deadline, cap attempts and randomize backoff. Classify permanent errors.",
       "week": 9
     },
@@ -2114,7 +2114,7 @@
       "path": "index.html",
       "label": "DS17 · Backpressure",
       "anchor": "DS17-lab",
-      "line": 424,
+      "line": 496,
       "excerpt": "Bound a queue and worker pool. Measure refusal, queue age and cancellation under saturation.",
       "week": 11
     },
@@ -2123,7 +2123,7 @@
       "path": "index.html",
       "label": "DS18 · Circuit breakers and bulkheads",
       "anchor": "DS18-lab",
-      "line": 444,
+      "line": 521,
       "excerpt": "Isolate dependency pools and compare closed, open and half-open recovery.",
       "week": 11
     },
@@ -2132,7 +2132,7 @@
       "path": "index.html",
       "label": "DS19 · Cascading failures",
       "anchor": "DS19-lab",
-      "line": 464,
+      "line": 544,
       "excerpt": "Quantify retry amplification and prevent a slow dependency from exhausting healthy capacity.",
       "week": 11
     },
@@ -2141,7 +2141,7 @@
       "path": "index.html",
       "label": "DS20 · Integrity and replay",
       "anchor": "DS20-lab",
-      "line": 484,
+      "line": 574,
       "excerpt": "Reconcile source keys, multiplicities and amounts. Repair missing intervals without erasing historical misses.",
       "week": 10
     },
@@ -2150,7 +2150,7 @@
       "path": "index.html",
       "label": "DS21 · Backup and restoration",
       "anchor": "DS21-lab",
-      "line": 505,
+      "line": 600,
       "excerpt": "Restore a clean target, replay retained inputs and measure verified recovery time and lost data.",
       "week": 10
     },
@@ -2159,7 +2159,7 @@
       "path": "index.html",
       "label": "DS22 · Resilience testing",
       "anchor": "DS22-lab",
-      "line": 523,
+      "line": 628,
       "excerpt": "Inject one failure at a time, then combine two. Capture the control, stop rule, mitigation and retest.",
       "week": 12
     },
@@ -2168,7 +2168,7 @@
       "path": "index.html",
       "label": "PERF01 · Experimental method",
       "anchor": "PERF01-lab",
-      "line": 49,
+      "line": 52,
       "excerpt": "Fix the input mix, environment, warm-up and repetition count. State a falsifiable hypothesis.",
       "week": 9
     },
@@ -2177,7 +2177,7 @@
       "path": "index.html",
       "label": "PERF02 · Latency, throughput and utilization",
       "anchor": "PERF02-lab",
-      "line": 72,
+      "line": 87,
       "excerpt": "Record offered, admitted, rejected and uniquely completed operations separately.",
       "week": 9
     },
@@ -2186,7 +2186,7 @@
       "path": "index.html",
       "label": "PERF03 · Latency distributions",
       "anchor": "PERF03-lab",
-      "line": 90,
+      "line": 105,
       "excerpt": "Calculate p50, p95 and p99 from samples. Compare tails and distinguish success from fast failures.",
       "week": 9
     },
@@ -2195,7 +2195,7 @@
       "path": "index.html",
       "label": "PERF04 · Queueing and Little’s law",
       "anchor": "PERF04-lab",
-      "line": 108,
+      "line": 123,
       "excerpt": "Estimate mean concurrency under stable load. Predict backlog growth when arrivals exceed capacity.",
       "week": 9
     },
@@ -2204,7 +2204,7 @@
       "path": "index.html",
       "label": "PERF05 · CPU scheduling",
       "anchor": "PERF05-lab",
-      "line": 126,
+      "line": 142,
       "excerpt": "Separate execution time, run-queue delay, contention and throttling.",
       "week": 9
     },
@@ -2213,7 +2213,7 @@
       "path": "index.html",
       "label": "PERF06 · Memory pressure",
       "anchor": "PERF06-lab",
-      "line": 147,
+      "line": 163,
       "excerpt": "Distinguish virtual size, RSS, page faults, reclaim and cgroup memory pressure.",
       "week": 9
     },
@@ -2222,7 +2222,7 @@
       "path": "index.html",
       "label": "PERF07 · Cache locality",
       "anchor": "PERF07-lab",
-      "line": 167,
+      "line": 183,
       "excerpt": "Benchmark sequential and strided C access with equal useful work.",
       "week": null
     },
@@ -2231,7 +2231,7 @@
       "path": "index.html",
       "label": "PERF08 · Storage and filesystem I/O",
       "anchor": "PERF08-lab",
-      "line": 190,
+      "line": 206,
       "excerpt": "Compare synchronous writes, caching and queueing using bounded disposable test files.",
       "week": 10
     },
@@ -2240,7 +2240,7 @@
       "path": "index.html",
       "label": "PERF09 · Network performance",
       "anchor": "PERF09-lab",
-      "line": 213,
+      "line": 229,
       "excerpt": "Measure throughput and latency separately. Correlate connection delay with application timing.",
       "week": 10
     },
@@ -2249,7 +2249,7 @@
       "path": "index.html",
       "label": "PERF10 · Profiling and flame graphs",
       "anchor": "PERF10-lab",
-      "line": 232,
+      "line": 248,
       "excerpt": "Compare syscall traces and CPU samples. Identify work that waits off CPU.",
       "week": 9
     },
@@ -2258,7 +2258,7 @@
       "path": "index.html",
       "label": "PERF11 · perf and eBPF",
       "anchor": "PERF11-lab",
-      "line": 251,
+      "line": 267,
       "excerpt": "Compare a sampled profile with a bounded trace of a local lab process. Record tool overhead.",
       "week": null
     },
@@ -2267,7 +2267,7 @@
       "path": "index.html",
       "label": "PERF12 · Python application profiling",
       "anchor": "PERF12-lab",
-      "line": 276,
+      "line": 292,
       "excerpt": "Use cProfile and tracemalloc on a bounded worker. Compare with the C checker baseline.",
       "week": 9
     },
@@ -2276,7 +2276,7 @@
       "path": "index.html",
       "label": "PERF13 · Database performance",
       "anchor": "PERF13-lab",
-      "line": 296,
+      "line": 312,
       "excerpt": "Read query plans and distinguish slow SQL, lock waits, connection pressure and storage latency.",
       "week": 10
     },
@@ -2285,7 +2285,7 @@
       "path": "index.html",
       "label": "PERF14 · Load testing",
       "anchor": "PERF14-lab",
-      "line": 319,
+      "line": 336,
       "excerpt": "Design load, stress, spike and soak tests. Detect coordinated omission and generator saturation.",
       "week": 11
     },
@@ -2294,7 +2294,7 @@
       "path": "index.html",
       "label": "PERF15 · Bottleneck isolation",
       "anchor": "PERF15-lab",
-      "line": 338,
+      "line": 355,
       "excerpt": "Change one limit, hold the workload constant and test a competing explanation.",
       "week": 10
     },
@@ -2303,7 +2303,7 @@
       "path": "index.html",
       "label": "PERF16 · Kubernetes resource controls",
       "anchor": "PERF16-lab",
-      "line": 356,
+      "line": 373,
       "excerpt": "Compare CPU requests, limits, placement failure, throttling and memory termination.",
       "week": 11
     },
@@ -2312,7 +2312,7 @@
       "path": "index.html",
       "label": "PERF17 · Autoscaling",
       "anchor": "PERF17-lab",
-      "line": 380,
+      "line": 398,
       "excerpt": "Measure detection, startup, readiness, cooldown and pressure on shared dependencies.",
       "week": 11
     },
@@ -2321,7 +2321,7 @@
       "path": "index.html",
       "label": "PERF18 · Capacity planning",
       "anchor": "PERF18-lab",
-      "line": 398,
+      "line": 424,
       "excerpt": "Estimate sustainable demand, headroom after node loss and backlog drain time.",
       "week": 11
     },
@@ -2330,7 +2330,7 @@
       "path": "index.html",
       "label": "PERF19 · Admission control",
       "anchor": "PERF19-lab",
-      "line": 417,
+      "line": 446,
       "excerpt": "Compare load shedding, concurrency caps and reserved capacity for current deliveries during replay.",
       "week": 11
     },
@@ -2339,17 +2339,13 @@
       "path": "index.html",
       "label": "PERF20 · Performance regression",
       "anchor": "PERF20-lab",
-      "line": 436,
+      "line": 465,
       "excerpt": "Repeat a fixed workload against two builds and apply a latency and correctness gate with variance recorded.",
       "week": 12
     }
   },
   "aliases": {
-    "perfomance-learn": [
-      "performance-learn"
-    ]
-  },
-  "audit_only": {
+    "perfomance-learn": "performance-learn",
     "c-learn": "C-lern"
   }
 }

@@ -1,29 +1,45 @@
 # Sibling audit and offline route
 
-The installed seven-course inventories match the supplied audit: 117 assigned
-IDs, 17 optional IDs, no remapping or duplicates. [The link catalog](links.json)
-records the actual pinned commits, path, exact-case fragment and source line.
-Detailed experiments and full paths remain in the sibling courses; this course
-uses the excerpt goal and one local service record, not another schedule.
+All ten published `main` tips were resolved with `git ls-remote` against
+GitHub and matched the installed checkout heads. No sibling was changed and
+no unpublished commit was selected. The untracked Kubernetes `books/`
+directory was left alone. The separate `clearn/` scratch directory has no
+commits or remote and is not a course checkout.
 
-| Published repository | Looked up locally | Result |
-|---|---|---|
-| linux | linux | Found |
-| c-learn | c-learn | Missing canonical directory. Pin, files and anchors verified read-only in the installed C checkout under a legacy folder name. The reader links to local SRE fallback instead of that folder. |
-| k8s-learn | k8s-learn | Found |
-| docker-learn | docker-learn | Found |
-| observability-learn | observability-learn | Found |
-| terraform-learn | terraform-learn | Found |
-| aws-learn | aws-learn | Found |
-| cicd-learn | cicd-learn | Found |
-| distributed-systems-learn | distributed-systems-learn | Found |
-| perfomance-learn | performance-learn | Found via explicit alias; published slug remains unchanged. |
+| Published repository / default folder | Installed folder | Verified GitHub commit | Verification |
+|---|---|---|---|
+| linux | linux | `ca536db95bbcd011d5d1ea53d417cf435885128c` | Unchanged; pinned and local links checked |
+| c-learn | C-lern | `551fb65622644b5a888488e3d5cab3757e185a85` | Unchanged; pinned and local links checked |
+| k8s-learn | k8s-learn | `e65ac7f3aaef21a32b3e601b19d7d76113848fab` | Unchanged; pinned and local links checked |
+| docker-learn | docker-learn | `fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd` | `make verify` passed |
+| observability-learn | observability-learn | `901f3ee7764d0746d147f593fd46f3a5b9fff708` | `make verify` passed |
+| terraform-learn | terraform-learn | `026ef9c3525487376e365376116980384ea3e178` | `make verify` passed |
+| aws-learn | aws-learn | `96c837c56d08fc3d60461b377325144c6cf49fe9` | `make verify` passed |
+| cicd-learn | cicd-learn | `402d62bcdfca219a6770b100f23cc5eb45cfc2d8` | `make verify` passed |
+| distributed-systems-learn | distributed-systems-learn | `39d7eb45115579672472a5217430a0cf46b246e0` | `make verify` passed |
+| perfomance-learn | performance-learn | `f3be3b223f951e069976797f421dd9822edf29f2` | `make verify` passed |
 
-`make siblings` reports the missing canonical C directory; every other pinned
-destination and local fragment passed. A web link means pinned Git source, not
-a published or reachable site check. If any sibling is unavailable, use the
-offline start, explicit excerpt objective and command sheet; do not mark an
-unexercised external lab as live-verified.
+The seven suites ran in temporary checkouts at the published commits.
+The foundation courses' own suites and optional live integrations were not run.
+
+[The link catalog](links.json) has 304 distinct pinned references. All 134
+assigned and optional excerpt lines moved. Their one-based GitHub lines come
+from the opening tags of the unique IDs in the exact pinned files. The
+117 assigned excerpts and 17 optional subjects are unchanged. Local links
+keep semantic fragments instead of GitHub line numbers.
+
+Use **Progress → Local lessons** with the published folder names by default.
+For the legacy layout, select `C-lern` and/or `performance-learn` in the
+folder overrides. The browser uses direct navigation from `file://`; it
+cannot detect an absent sibling. Use **GitHub source** or **Offline practice**
+for missing siblings. The offline route uses the excerpt objective and
+checked-in command sheet; do not mark an unexercised lab as live-verified.
+
+`make siblings` checks the generated browser and Markdown references. It
+checks exact pinned source positions and local destinations against real
+Git histories, preferring canonical folders and using the configured aliases
+when those folders are absent. A GitHub source link is not a hosted rendered
+lesson.
 
 ## Read-only contract comparison
 

@@ -32,19 +32,18 @@ def source(key, web_only=False):
     info = sources['lessons'][key]
     repo, path = info['name'], info['path']
     revision = sources['revisions'][repo]
-    folder = sources['aliases'].get(repo, [repo])[0]
-    local = f'../{folder}/{path}'
+    local = f'../{repo}/{path}'
     url = f'https://github.com/fefzoman/{repo}/blob/{revision}/{path}'
     if 'anchor' in info:
         local += '#' + info['anchor']
         url += '#L' + str(info['line'])
-    if repo in sources['audit_only']:
-        local = '#offline'
     label = e(info['label'])
     if web_only:
         return f'<a href="{e(url)}">{label}</a>'
+    alias = sources['aliases'].get(repo)
+    alternate = f' data-local-alias="{e(local.replace(repo, alias, 1))}"' if alias else ''
     return (f'<a class="ref" href="{e(url)}" data-web="{e(url)}" '
-            f'data-local="{e(local)}" target="_blank" rel="noopener">{label}</a>')
+            f'data-local="{e(local)}"{alternate} target="_blank" rel="noopener">{label}</a>')
 
 
 def expand(html, web_only=False):
