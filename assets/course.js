@@ -37,7 +37,7 @@ function validate(value) {
 
 function restore(value, preserveMode=false) {
   const kind = validate(value);
-  if (!preserveMode) $('#mode').value = value.mode;
+  if (!preserveMode) $('#mode').value = value.mode === 'web' ? 'local' : value.mode;
   if (kind !== oldDaily) value.weeks.forEach(([status,note],i) => {
     weeks[i].querySelector('select').value = status;
     weeks[i].querySelector('textarea').value = note;
@@ -84,7 +84,8 @@ function render() {
   refs.forEach(a => {
     const repo = a.dataset.local.split('/')[1];
     const alias = a.dataset.localAlias && document.getElementById(repo)?.value === 'alias';
-    a.href = x.mode === 'offline' ? '#offline' : a.dataset[x.mode === 'local' && alias ? 'localAlias' : x.mode];
+    a.href = x.mode === 'offline' ? '#offline' : a.dataset[alias ? 'localAlias' : 'local'];
+    if (a.dataset.asset) a.toggleAttribute('download', x.mode !== 'offline');
     a.target = x.mode === 'offline' ? '_self' : '_blank';
   });
 }

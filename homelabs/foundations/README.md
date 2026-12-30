@@ -1,6 +1,6 @@
 # Month one • Linux, C and Kubernetes
 
-Open [chapter 01](../../CURRICULUM.md#week-01) on GitHub or open the local index.html in your browser. Each of the first four chapters includes six study days, the command sheet and an assessment. Use Progress to choose local lessons and export one backup.
+Open [chapter 01](../../index.html#week-01) in your local browser. Each chapter includes six study days, the command sheet and an assessment. Use Progress for folder preferences and backups.
 
 ## Start on Linux
 

@@ -1,8 +1,8 @@
-"""Build the browser course and GitHub edition from one set of chapters."""
+"""Assemble the self-contained HTML study path."""
 import json
 import re
 import sys
-from html import escape as e, unescape
+from html import escape as e
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,7 +28,7 @@ assert [w['number'] for w in weeks] == [f'{n:02}' for n in range(1, 13)]
 assert len(days) == 72 and all(len(day['blocks']) == 3 for day in days)
 
 
-def source(key, web_only=False):
+def source(key):
     info = sources['lessons'][key]
     repo, path = info['name'], info['path']
     revision = sources['revisions'][repo]
@@ -38,34 +38,33 @@ def source(key, web_only=False):
         local += '#' + info['anchor']
         url += '#L' + str(info['line'])
     label = e(info['label'])
-    if web_only:
-        return f'<a href="{e(url)}">{label}</a>'
     alias = sources['aliases'].get(repo)
     alternate = f' data-local-alias="{e(local.replace(repo, alias, 1))}"' if alias else ''
-    return (f'<a class="ref" href="{e(url)}" data-web="{e(url)}" '
+    asset = '' if path.endswith('.html') else ' download data-asset="true"'
+    return (f'<a class="ref" href="{e(local)}"{asset} data-web="{e(url)}" '
             f'data-local="{e(local)}"{alternate} target="_blank" rel="noopener">{label}</a>')
 
 
-def expand(html, web_only=False):
-    return re.sub(r'{{(\w+)}}', lambda m: source(m[1], web_only), html)
+def expand(html):
+    return re.sub(r'{{(\w+)}}', lambda m: source(m[1]), html)
 
 
-def refs(keys, web_only=False):
-    return ' · '.join(source(k, web_only) for k in keys)
+def refs(keys):
+    return ' · '.join(source(k) for k in keys)
 
 
-def optional(web_only=False):
+def optional():
     parts = ['<section id="optional"><h2>Optional full courses</h2>',
              '<p>These full paths and 17 extensions do not count toward progress.</p><ul>']
-    for repo, rev in sources['revisions'].items():
+    for repo in sources['revisions']:
         extra = [k for k, v in sources['lessons'].items()
                  if v['name'] == repo and 'week' in v and v['week'] is None]
-        parts.append(f'<li><a href="https://github.com/fefzoman/{repo}/tree/{rev}">{repo}</a>'
-                     + (': ' + refs(extra, web_only) if extra else '') + '</li>')
+        parts.append('<li>' + source('home-' + repo)
+                     + (': ' + refs(extra) if extra else '') + '</li>')
     return ''.join(parts) + '</ul></section>'
 
 
-def block_instructions(index, slot, web_only=False):
+def block_instructions(index, slot):
     day = days[index]
     b = day['blocks'][slot]
     n = f'{index//6+1:02}'
@@ -73,7 +72,7 @@ def block_instructions(index, slot, web_only=False):
     lab = f'#week-{n}-lab'
     theory = f'#week-{n}-theory'
     keys = b.get('excerpts', []) + b['refs']
-    start = refs(keys, web_only) if keys else f'<a href="{theory if index % 6 == slot == 0 else lab}">Week {n} starting section</a>'
+    start = refs(keys) if keys else f'<a href="{theory if index % 6 == slot == 0 else lab}">Week {n} starting section</a>'
     excerpts = ''.join(f'<li><strong>{k}</strong> · {e(sources["lessons"][k]["excerpt"])}</li>'
                        for k in b.get('excerpts', []))
     prior = (f'<a href="#day-{num}-block-{slot}">Block {slot} evidence</a>' if slot else
@@ -157,63 +156,20 @@ def reader():
 <label>Week {n} <select aria-label="Week {n} status"><option>OPEN</option><option>IN PROGRESS</option><option>SIMULATED</option><option>BLOCKED</option><option>REPEAT</option><option>PASS</option></select></label>
 <textarea aria-label="Week {n} notes" placeholder="Decision, evidence path and what to retest"></textarea><p class="paper"></p>
 <p>{e(w["bridge"])}</p><a class="primary" href="#{following}">{e(next_text)} →</a></section>
-<footer class="footer"><a href="#{prior}">← {'Previous chapter' if i else 'Lab setup'}</a><a href="#path">Curriculum</a></footer></article>''')
+<footer class="footer"><a href="#{prior}">← {'Previous chapter' if i else 'Lab setup'}</a><a href="#path">Study path</a></footer></article>''')
     html = read('assets/shell.html')
     for key, value in [('NAV', nav), ('PATH', path), ('LESSONS', chapters), ('SETUP', [expand(read('course/setup.html'))]), ('OPTIONAL', [optional()])]:
         html = html.replace(f'<!--{key}-->', '\n'.join(value))
+    evidence = json.loads(read('homelabs/incident/evidence.json'))
+    events = ''.join(f'<tr><td>{e(when)}</td><td>{e(event)}</td></tr>' for when, event in evidence['events'])
+    html = html.replace('<!--INCIDENT_EVENTS-->', events).replace('<!--INCIDENT_SCOPE-->', e(evidence['note']))
     return html.replace('/*STYLE*/', read('assets/course.css')).replace('/*SCRIPT*/', read('assets/course.js'))
 
 
-def markdown(html):
-    """Use plain Markdown headings and fences, retaining GitHub-safe HTML tables."""
-    html = expand(html, True)
-    html = re.sub(r'<div[^>]*>|</div>', '', html)
-    html = re.sub(r'<h([23])>(.*?)</h\1>', lambda m: '\n'+'#'*(int(m[1])+1)+' '+m[2]+'\n\n', html)
-    html = re.sub(r'<pre><code[^>]*>(.*?)</code></pre>',
-                  lambda m: '\n\n```bash\n'+unescape(m[1]).rstrip()+'\n```\n\n', html, flags=re.S)
-    html = re.sub(r'(</p>|</table>|</details>|</ol>)', r'\1\n\n', html)
-    html = html.replace('</p>\n\n</details>', '</p></details>')
-    return re.sub(r'\n{3,}', '\n\n', html).strip()
-
-
-def handbook():
-    pages = ['# Site reliability engineering for a data service',
-             '**[What to study today](#day-1)** · [First SRE decision](#week-01-theory)',
-             'A buyer needs a correct report every ten minutes. Start with the service promise. End by leading a timed incident and proving the data is safe again.',
-             'Read each lesson, answer its question, then use the six-day plan and lab together. Open the downloaded **index.html** for checkboxes, daily notes and local lesson links. Both editions use the same material. [Setup and requirements](README.md) · [Lab profiles](#setup)']
-    for i, (part, aim) in enumerate(PARTS):
-        pages.append(f'**Part {i+1} · {part}** — {aim}')
-        pages.append('\n'.join(f'- [{w["number"]} · {w["title"]}](#week-{w["number"]})' for w in weeks[i*3:i*3+3]))
-    pages += ['<a id="setup"></a>', '## Prepare your lab', markdown(read('course/setup.html')), '<a id="offline"></a>', markdown(optional(True))]
-    for i, w in enumerate(weeks):
-        n = w['number']
-        pages += [f'<a id="week-{n}"></a>', f'## {n} · {w["title"]}', f'**{w["question"]}**',
-                  f'**This week’s result** · {w["deliverable"]}', f'<a id="week-{n}-theory"></a>', markdown(read(f'lessons/{n}.html')),
-                  f'[Further reading]({w["reading"]})', '### Six study days',
-                  'Start Monday with the chapter. Each block takes two hours. Use the command sheet below as you work.',
-                  '**'+w['assignment']+'**', w['application']]
-        for j, day in enumerate(days[6*i:6*i+6]):
-            index = 6*i+j
-            pages.append(f'<a id="day-{index+1}"></a>\n\n**{WEEKDAYS[j]} · Day {index+1} · {day["title"]}**')
-            for slot, b in enumerate(day['blocks']):
-                pages.append(f'<a id="day-{index+1}-block-{slot+1}"></a>\n\n'
-                             f'**Block {slot+1} · {b["label"]} · 2 h**\n\n'
-                             + markdown(block_instructions(index, slot, True)))
-        pages += ['Supporting lessons · '+refs(w['links'], True), f'<a id="week-{n}-lab"></a>', '### Homelab',
-                  'Start in the repository root unless the command sheet specifies another directory.', markdown(read(f'homelabs/{n}.html')),
-                  f'<a id="week-{n}-pass"></a>', '### Assessment', w['criteria']]
-        if i == 3:
-            pages.append(markdown(read('course/checkpoint.html')))
-        dest = f'week-{i+2:02}' if i < 11 else 'final-assessment'
-        pages.extend([w['bridge'], f'[Contents](#site-reliability-engineering-for-a-data-service) · [Continue →](#{dest})'])
-    final = read('assets/shell.html').split('<article id="finish">')[1].split('</article>')[0]
-    pages.extend(['## Final assessment', markdown(final.split('</h1>')[1])])
-    return '\n\n'.join(pages)+'\n'
-
-
-for filename, output in [('index.html', reader()), ('CURRICULUM.md', handbook())]:
+if __name__ == '__main__':
+    output = reader()
     if '--check' in sys.argv:
-        if output != read(filename):
-            raise SystemExit(f'{filename} is stale. Run make build.')
+        if output != read('index.html'):
+            raise SystemExit('index.html is stale. Run make build.')
     else:
-        (ROOT / filename).write_text(output, encoding='utf-8')
+        (ROOT / 'index.html').write_text(output, encoding='utf-8')

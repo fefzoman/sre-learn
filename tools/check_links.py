@@ -59,7 +59,7 @@ def expected_refs(sources):
 def check_siblings(parent, refs):
     errors = []
     for key, attrs in refs.values():
-        web = urlsplit(attrs['href'])
+        web = urlsplit(attrs['data-web'])
         rev, path = web.path.split('/blob/', 1)[1].split('/', 1)
         targets = [attrs['data-local'], attrs.get('data-local-alias')]
         for target in filter(None, targets):
@@ -76,14 +76,14 @@ def check_siblings(parent, refs):
                 errors.append(f'{key}: local {target} does not resolve to a unique ID')
             html = pinned(checkout, rev, unquote(path))
             if html is None:
-                errors.append(f'{key}: {attrs["href"]} unavailable in {checkout}')
+                errors.append(f'{key}: {attrs["data-web"]} unavailable in {checkout}')
             elif anchor and html.ids.get(anchor, []) != [int(web.fragment[1:])]:
-                errors.append(f'{key}: {attrs["href"]} expected unique #{anchor}, '
+                errors.append(f'{key}: {attrs["data-web"]} expected unique #{anchor}, '
                               f'found at lines {html.ids.get(anchor, [])}')
             break
         else:
             errors.append(f'{key}: missing checkout for {" or ".join(filter(None, targets))}; '
-                          f'cannot check {attrs["href"]}')
+                          f'cannot check {attrs["data-web"]}')
     return errors
 
 
@@ -108,22 +108,25 @@ def main():
                 dest = BASE / unquote(u.path) if u.path else path
                 if not dest.is_file() or u.fragment and unquote(u.fragment) not in page(dest).ids:
                     errors.append(f'{name}: missing {href}')
+            if name != 'index.html':
+                continue
             href = attrs['href']
-            if name == 'index.html' and ('ref' in attrs.get('class', '').split()
-                                         or 'data-local' in attrs or href in expected):
-                if href not in expected:
-                    errors.append(f'{name}: unexpected reference {href}')
-                    continue
-                key, local, alias = expected[href]
-                for attr, value in [('data-web', href), ('data-local', local), ('data-local-alias', alias)]:
-                    if attrs.get(attr) != value:
-                        errors.append(f'{name}: {key} {attr}={attrs.get(attr)!r}, expected {value!r}')
-                refs[href] = key, attrs
-    book = {a['href'] for a in page(BASE / 'CURRICULUM.md').links
-            if a['href'].startswith(GITHUB) and '/blob/' in a['href']}
-    for name, actual in [('index.html', refs.keys()), ('CURRICULUM.md', book)]:
-        errors.extend(f'{name}: missing {expected[href][0]} {href}' for href in sorted(expected.keys() - actual))
-        errors.extend(f'{name}: unexpected reference {href}' for href in sorted(actual - expected.keys()))
+            if href.split('#')[0].lower().endswith('.md') and not urlsplit(href).scheme:
+                errors.append(f'{name}: unexpected Markdown route {href}')
+            if 'data-local' not in attrs and 'ref' not in attrs.get('class', '').split():
+                continue
+            web = attrs.get('data-web')
+            if web not in expected:
+                errors.append(f'{name}: unrecognized pin for {href}')
+                continue
+            key, local, alias = expected[web]
+            for attr, value in [('href', local), ('data-local', local), ('data-local-alias', alias)]:
+                if attrs.get(attr) != value:
+                    errors.append(f'{name}: {key} {attr}={attrs.get(attr)!r}, expected {value!r}')
+            if not urlsplit(href).path.endswith('.html') and 'download' not in attrs:
+                errors.append(f'{name}: non-HTML lesson link {href}')
+            refs[web] = key, attrs
+    errors.extend(f'index.html: missing {expected[url][0]} {url}' for url in sorted(expected.keys() - refs.keys()))
     if args.siblings and not errors:
         errors.extend(check_siblings(args.siblings, refs))
     if errors:

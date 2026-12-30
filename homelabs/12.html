@@ -1,2 +1,42 @@
-<p>Open the <a href="homelabs/incident/BRIEF.md">90-minute participant brief</a> and <a href="homelabs/incident/evidence.json">initial evidence</a>. Ask a facilitator to run the controller, or use the solo prompts. Save your independent reconciliation, release decision, draft status, timeline and owned review. Do not open the solution early.</p>
-<details><summary>Facilitator only · controller and solution</summary><p>Use the <a href="homelabs/incident/SOLUTION.md">controller guide and rubric notes</a>. The lab is a simulation and resets on every invocation; it does not replace an independent disposable-cluster retest.</p></details>
+<section id="participant-brief"><h3>Participant brief · 90 minutes · simulated</h3>
+<p>You own the inventory report. A buyer reports seeing old stock shortly after a release. Use the initial evidence below and the v1 delivery contract. Don't read the controller source or solution before submitting. Ask a facilitator for evidence; solo, use the prompts below without previewing later outputs.</p>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr class="header">
+<th>Minutes</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–15</td>
+<td>Take command. Assign incident lead, investigator and scribe (rotate hats solo). State known impact, unknowns, and next update time.</td>
+</tr>
+<tr class="even">
+<td>15–35</td>
+<td>Reconcile the expected 09:00 key from evidence. Draw two hypotheses and request one disconfirming observation each. Ask for the controller's baseline.</td>
+</tr>
+<tr class="odd">
+<td>35–55</td>
+<td>Freeze, hold or roll back with a specific rollback target. Justify which action you want tested first, then ask the controller for the result of that action. Draft a status update, not a notification.</td>
+</tr>
+<tr class="even">
+<td>55–75</td>
+<td>Propose any second action. Reconcile again; verify the late repair and both new opportunities independently. Preserve the original result.</td>
+</tr>
+<tr class="odd">
+<td>75–90</td>
+<td>Submit UTC timeline, release decision, blameless review, named owners and two reproducible regression tests.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Solo commands from the repository root: <code>python3 homelabs/incident/controller.py baseline</code>; then select <code>reader</code> (restore reader), <code>rollback</code> (revert digest), or <code>both</code> only after you have justified both actions. Each invocation resets to the same inputs and simulates only your chosen actions. Save evidence in local-evidence/; the controller writes nothing. No live changes.</p>
+<p>Score 0–4 each for impact/key reconciliation, causal discrimination, reversible action plus status, fresh verification plus retained miss, and owned/testable review. Four requires concrete evidence, two a supported partial result, zero absent. Target 16/20 with at least 3 each for mitigation and verification. This independent tabletop score does not certify live cluster recovery.</p>
+<h3>Initial evidence</h3><p><!--INCIDENT_SCOPE--></p>
+<div class="table-scroll"><table><thead><tr><th>UTC</th><th>Observation</th></tr></thead>
+<tbody><!--INCIDENT_EVENTS--></tbody></table></div></section>
+<details id="incident-debrief"><summary>Controller and debrief · open after submitting your answer</summary>
+<p>The first fault is B republishing the 08:50 payload under a healthy endpoint. The second is an independent reader restart with no successful sample afterwards. The valid 09:02 body does not rule out stale data. Lack of subsequent samples does not mean success or prove the publisher stayed broken. Offer the baseline after the learner asks for source/schedule metadata and reader coverage.</p>
+<p>Run the controller with the requested action. Either action alone fails to produce two <em>verified</em> fresh deliveries. With both repaired, the 09:22 read is a manual late repair of 09:00; only 09:30 and 09:40 are good. The 09:10 scheduled key remains unknown without additional independent history. Never replace 09:00's miss. A good decision freezes B, verifies the rollback artifact A and restores the reader, then releases only after reconciling new observations. Example status: “09:00 inventory missed its deadline; stale data was served. Release held. The old interval is repaired late; fresh delivery not yet verified. Next update 09:41 UTC.” Do not count a health check as coverage.</p>
+<p>Regression follow-ups: publisher owner adds a stale metadata test against correct bytes before promotion; observer owner asserts reader loss is unknown, surfaces coverage loss, and tests recovery with two new on-time keys. Reset by running the baseline again, not deleting any work.</p>
+</details>

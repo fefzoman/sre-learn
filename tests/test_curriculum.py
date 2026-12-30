@@ -1,4 +1,4 @@
-"""Structural guarantees for both course editions, without browser dependencies."""
+"""Structural guarantees for the HTML reader, without browser dependencies."""
 import json
 import re
 import unittest
@@ -11,23 +11,23 @@ class Curriculum(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.page = (ROOT / 'index.html').read_text()
-        cls.book = (ROOT / 'CURRICULUM.md').read_text()
         cls.weeks = json.loads((ROOT / 'course/weeks.json').read_text())
         cls.days = json.loads((ROOT / 'course/days.json').read_text())
 
-    def test_every_chapter_is_reachable_in_both_editions(self):
+    def test_every_chapter_is_reachable_in_reader(self):
         for week in self.weeks:
             name = 'week-' + week['number']
-            self.assertEqual(self.book.count(f'id="{name}"'), 1)
-            self.assertIn(f'](#{name})', self.book)
+            self.assertIn(f'href="#{name}"', self.page)
             for suffix in ['', '-theory', '-days', '-lab', '-pass']:
                 self.assertEqual(self.page.count(f'id="{name}{suffix}"'), 1)
             for field in ['question', 'assignment', 'application', 'deliverable', 'criteria', 'bridge']:
                 self.assertTrue(week[field].strip())
-        for text in [self.book, self.page]:
-            self.assertEqual(text.count('<summary>Compare your answer</summary>'), 12)
-            self.assertNotRegex(text, r'{{\w+}}')
-            self.assertNotIn('course/plan.txt', text)
+        self.assertEqual(self.page.count('<summary>Compare your answer</summary>'), 12)
+        self.assertNotRegex(self.page, r'{{\w+}}')
+        self.assertNotIn('course/plan.txt', self.page)
+        self.assertFalse([p.name for p in ROOT.iterdir() if p.stem.lower() == 'curriculum'])
+        self.assertIn('id="participant-brief"', self.page)
+        self.assertIn('id="incident-debrief"', self.page)
 
     def test_daily_records_stay_in_order(self):
         self.assertEqual(len(self.days), 72)
@@ -45,7 +45,7 @@ class Curriculum(unittest.TestCase):
         links = json.loads((ROOT / 'course/links.json').read_text())
         for name, revision in links['revisions'].items():
             self.assertRegex(revision, '^[0-9a-f]{40}$')
-            self.assertIn(f'/{name}/blob/{revision}/', self.book)
+            self.assertIn(f'/{name}/blob/{revision}/', self.page)
         for lesson in links['lessons'].values():
             if 'anchor' in lesson:
                 self.assertGreater(lesson['line'], 0)
@@ -78,10 +78,9 @@ class Curriculum(unittest.TestCase):
         self.assertEqual(len(re.findall(r'<strong>Budget:</strong>', self.page)), 216)
         self.assertEqual(self.page.count(' · 2 h</strong>')*2, 432)
         for i in range(1, 73):
-            self.assertEqual(self.book.count(f'id="day-{i}"'), 1)
+            self.assertEqual(self.page.count(f'id="day-{i}"'), 1)
             for slot in range(1,4):
-                for edition in [self.book, self.page]:
-                    self.assertEqual(edition.count(f'id="day-{i}-block-{slot}"'), 1)
+                self.assertEqual(self.page.count(f'id="day-{i}-block-{slot}"'), 1)
         self.assertIn('data-local="../c-learn/lessons/03-expressions.html"', self.page)
         self.assertIn('data-local-alias="../C-lern/lessons/03-expressions.html"', self.page)
         self.assertIn('data-local="../perfomance-learn/index.html#PERF01-lab"', self.page)

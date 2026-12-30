@@ -1,6 +1,6 @@
 // Run against a disposable Chromium profile with remote debugging enabled.
 import assert from 'node:assert/strict';
-import {readFile, mkdtemp, rm} from 'node:fs/promises';
+import {readFile, mkdir, mkdtemp, rm} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -38,10 +38,12 @@ async function until(check) {
   assert.fail('Condition not met');
 }
 const course = pathToFileURL(resolve('index.html')).href;
+await mkdir('local-evidence', {recursive:true});
 const downloads = await mkdtemp(resolve('local-evidence/browser-downloads-'));
 try {
   await cmd('Page.navigate', {url: course});
   await until(() => js("typeof state === 'function' && document.querySelector('#home.active') !== null"));
+  assert.equal(await js("state().mode"), 'local');
   await js("localStorage.clear(); restore({key,mode:'web',weeks:weeks.map(()=>['OPEN','']),blocks:boxes.map(()=>false),notes:days.map(()=>'')}); render()");
   assert.equal(await js("document.querySelector('#resume').hash"), '#day-1');
   assert.deepEqual(await js(`(() => {
@@ -49,14 +51,17 @@ try {
       .map(label => refs.find(a => a.textContent === label));
     const hrefs = () => links.map(a => a.getAttribute('href'));
     const mode = value => { $('#mode').value = value; render(); return hrefs(); };
-    if (hrefs().some((href,i) => href !== links[i].dataset.web)) throw Error('Expected pinned source links');
+    if (state().mode !== 'local' || refs.some(a => a.getAttribute('href') !== a.dataset.local))
+      throw Error('Legacy web preferences must open local HTML');
+    if (refs.some(a => !a.hasAttribute('download') && !a.pathname.endsWith('.html')))
+      throw Error('Expected HTML lessons and downloadable lab inputs');
     const canonical = mode('local');
     $('#c-learn').value = $('#perfomance-learn').value = 'alias';
     const aliases = mode('local');
     if (mode('offline').some(href => href !== '#offline') || links.some(a => a.target !== '_self'))
       throw Error('Expected same-tab offline fallback');
     $('#c-learn').value = $('#perfomance-learn').value = '';
-    mode('web');
+    mode('local');
     return [canonical, aliases];
   })()`), [
     ['../c-learn/lessons/03-expressions.html', '../docker-learn/index.html#DK17-lab',

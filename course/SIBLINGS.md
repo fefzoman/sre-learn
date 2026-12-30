@@ -1,45 +1,23 @@
-# Sibling audit and offline route
+# Sibling verification
 
-All ten published `main` tips were resolved with `git ls-remote` against
-GitHub and matched the installed checkout heads. No sibling was changed and
-no unpublished commit was selected. The untracked Kubernetes `books/`
-directory was left alone. The separate `clearn/` scratch directory has no
-commits or remote and is not a course checkout.
+The reader opens local HTML directly. The catalog stores the published revisions and source positions used to verify those links.
 
-| Published repository / default folder | Installed folder | Verified GitHub commit | Verification |
-|---|---|---|---|
-| linux | linux | `ca536db95bbcd011d5d1ea53d417cf435885128c` | Unchanged; pinned and local links checked |
-| c-learn | C-lern | `551fb65622644b5a888488e3d5cab3757e185a85` | Unchanged; pinned and local links checked |
-| k8s-learn | k8s-learn | `e65ac7f3aaef21a32b3e601b19d7d76113848fab` | Unchanged; pinned and local links checked |
-| docker-learn | docker-learn | `fb7e1d90ae4d18d4c2f09e30512092d33a84dbdd` | `make verify` passed |
-| observability-learn | observability-learn | `901f3ee7764d0746d147f593fd46f3a5b9fff708` | `make verify` passed |
-| terraform-learn | terraform-learn | `026ef9c3525487376e365376116980384ea3e178` | `make verify` passed |
-| aws-learn | aws-learn | `96c837c56d08fc3d60461b377325144c6cf49fe9` | `make verify` passed |
-| cicd-learn | cicd-learn | `402d62bcdfca219a6770b100f23cc5eb45cfc2d8` | `make verify` passed |
-| distributed-systems-learn | distributed-systems-learn | `39d7eb45115579672472a5217430a0cf46b246e0` | `make verify` passed |
-| perfomance-learn | performance-learn | `f3be3b223f951e069976797f421dd9822edf29f2` | `make verify` passed |
+| Repository and default folder | Optional folder override | Pinned commit |
+|---|---|---|
+| linux | — | `ca536db95bbcd011d5d1ea53d417cf435885128c` |
+| c-learn | C-lern | `551fb65622644b5a888488e3d5cab3757e185a85` |
+| k8s-learn | — | `e65ac7f3aaef21a32b3e601b19d7d76113848fab` |
+| docker-learn | — | `c2c0cc5d16081c2b0681a60ad4dd9a15d96ae4a8` |
+| observability-learn | — | `b76e119d4a644a9b1d8edd218eb307688915722c` |
+| terraform-learn | — | `8bf2a857179a4768d9e35a990fe57506fc4a803b` |
+| aws-learn | — | `7a6723d795a808e01fbf643deac1dc9d4c94f43f` |
+| cicd-learn | — | `cd09358b35b90db3f64f496d02c9f61c21752528` |
+| distributed-systems-learn | — | `4d1b4cbecff662a6bdb340a07c6dc2c43e79839e` |
+| perfomance-learn | performance-learn | `57af4b436f0a53fb222b9dd709e3821d80766c86` |
 
-The seven suites ran in temporary checkouts at the published commits.
-The foundation courses' own suites and optional live integrations were not run.
+Choose **Progress → Offline practice** if you are missing sibling folders. File URLs cannot discover unavailable checkouts. The local exercises remain usable on their own.
 
-[The link catalog](links.json) has 304 distinct pinned references. All 134
-assigned and optional excerpt lines moved. Their one-based GitHub lines come
-from the opening tags of the unique IDs in the exact pinned files. The
-117 assigned excerpts and 17 optional subjects are unchanged. Local links
-keep semantic fragments instead of GitHub line numbers.
-
-Use **Progress → Local lessons** with the published folder names by default.
-For the legacy layout, select `C-lern` and/or `performance-learn` in the
-folder overrides. The browser uses direct navigation from `file://`; it
-cannot detect an absent sibling. Use **GitHub source** or **Offline practice**
-for missing siblings. The offline route uses the excerpt objective and
-checked-in command sheet; do not mark an unexercised lab as live-verified.
-
-`make siblings` checks the generated browser and Markdown references. It
-checks exact pinned source positions and local destinations against real
-Git histories, preferring canonical folders and using the configured aliases
-when those folders are absent. A GitHub source link is not a hosted rendered
-lesson.
+Run `make siblings` with all ten repositories and their pinned Git histories. It checks the browser links, folder overrides, and the unique HTML element at each pinned line. The 117 assigned excerpts and 17 optional modules retain their original IDs. After updating a pin, resolve its anchors again before rebuilding.
 
 ## Read-only contract comparison
 
